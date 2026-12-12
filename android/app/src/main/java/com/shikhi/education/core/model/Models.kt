@@ -57,4 +57,7 @@ data class Chapter(
     val number: Int,
     val title: LocalizedText,
     val order: Int = 0,
+    val bundleVersion: String? = null,
+    val mcqCount: Int = 0,
+    val writtenCount: Int = 0,
 )

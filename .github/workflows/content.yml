@@ -1,0 +1,53 @@
+name: Content
+
+# Validates repository content on every change; publishes to Firestore from main.
+# Only items reviewed by a named human (review.method = "human") become visible to students.
+on:
+  push:
+    branches: [main]
+    paths: ['content/subjects/**', 'scripts/content/**', 'scripts/publish-content.mjs', 'content-pipeline/**', '.github/workflows/content.yml']
+  pull_request:
+    paths: ['content/subjects/**', 'scripts/content/**', 'scripts/publish-content.mjs', 'content-pipeline/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-publish
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: content-pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests
+        run: node --test scripts/content/lib.test.mjs
+      - name: Validate (dry run)
+        run: node scripts/publish-content.mjs --dry-run
+      - name: Publish to Firestore
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          npm install --no-save --no-audit --no-fund firebase-admin@13
+          node scripts/publish-content.mjs

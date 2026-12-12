@@ -121,6 +121,7 @@ private fun SubjectBadge(name: String) {
 fun ChapterListScreen(
     subjectName: String,
     onBack: () -> Unit,
+    onChapterClick: (chapterId: String, title: String) -> Unit,
     viewModel: ChapterListViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -142,8 +143,23 @@ fun ChapterListScreen(
                     )
                     else -> LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
                         items(state.items, key = { it.id }) { chapter ->
+                            val title = chapter.title.resolve(state.language)
+                            val hasContent = chapter.mcqCount + chapter.writtenCount > 0 || chapter.bundleVersion != null
                             ListItem(
-                                headlineContent = { Text(chapter.title.resolve(state.language)) },
+                                headlineContent = { Text(title) },
+                                supportingContent = {
+                                    Text(
+                                        if (chapter.mcqCount + chapter.writtenCount > 0) {
+                                            stringResource(
+                                                R.string.chapter_counts,
+                                                localizedNumber(chapter.mcqCount),
+                                                localizedNumber(chapter.writtenCount),
+                                            )
+                                        } else {
+                                            stringResource(R.string.chapter_content_soon_short)
+                                        },
+                                    )
+                                },
                                 overlineContent = {
                                     Text(stringResource(R.string.chapter_number, localizedNumber(chapter.number)))
                                 },
@@ -151,7 +167,10 @@ fun ChapterListScreen(
                                 // Chapter detail (topics, MCQ, written questions) arrives with the content module.
                                 modifier = Modifier
                                     .padding(horizontal = 4.dp)
-                                    .clickable { scope.launch { snackbar.showSnackbar(comingSoon) } },
+                                    .clickable {
+                                        if (hasContent) onChapterClick(chapter.id, title)
+                                        else scope.launch { snackbar.showSnackbar(comingSoon) }
+                                    },
                             )
                         }
                     }

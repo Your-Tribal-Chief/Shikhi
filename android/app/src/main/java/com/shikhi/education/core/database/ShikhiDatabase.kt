@@ -36,8 +36,44 @@ data class ChapterEntity(
     val titleBn: String,
     val titleEn: String?,
     val sortOrder: Int,
+    val bundleVersion: String?,
+    val mcqCount: Int,
+    val writtenCount: Int,
     val cachedAt: Long,
 )
+
+/** Cached chapter bundle JSON (kotlinx.serialization of ChapterBundle). */
+@Entity(tableName = "bundles", primaryKeys = ["chapterId"])
+data class BundleEntity(val chapterId: String, val version: String, val json: String, val cachedAt: Long)
+
+@Entity(tableName = "question_stats", primaryKeys = ["questionId"])
+data class QuestionStatEntity(
+    val questionId: String,
+    val chapterId: String,
+    val attempts: Int,
+    val correct: Int,
+    val lastCorrect: Boolean?,
+    val lastAnsweredAt: Long,
+)
+
+/** Offline practice results. Always unverified; synced later as users/{uid}/practice_results. */
+@Entity(tableName = "practice_results", primaryKeys = ["id"])
+data class PracticeResultEntity(
+    val id: String,
+    val subjectId: String,
+    val chapterId: String,
+    val mode: String,
+    val total: Int,
+    val correct: Int,
+    val incorrect: Int,
+    val unanswered: Int,
+    val durationSec: Int,
+    val completedAt: Long,
+    val synced: Boolean = false,
+)
+
+@Entity(tableName = "written_drafts", primaryKeys = ["questionId"])
+data class WrittenDraftEntity(val questionId: String, val text: String, val updatedAt: Long)
 
 fun encodeList(values: List<Any>): String = if (values.isEmpty()) "," else values.joinToString(",", ",", ",")
 fun decodeList(csv: String): List<String> = csv.split(',').filter { it.isNotBlank() }
@@ -64,8 +100,10 @@ fun SubjectEntity.toModel() = Subject(
     icon = icon,
 )
 
-fun Chapter.toEntity(now: Long) = ChapterEntity(id, subjectId, number, title.bn, title.en, order, now)
-fun ChapterEntity.toModel() = Chapter(id, subjectId, number, LocalizedText(titleBn, titleEn), sortOrder)
+fun Chapter.toEntity(now: Long) =
+    ChapterEntity(id, subjectId, number, title.bn, title.en, order, bundleVersion, mcqCount, writtenCount, now)
+fun ChapterEntity.toModel() =
+    Chapter(id, subjectId, number, LocalizedText(titleBn, titleEn), sortOrder, bundleVersion, mcqCount, writtenCount)
 
 @Dao
 interface CurriculumDao {
@@ -109,13 +147,62 @@ interface CurriculumDao {
 
     @Query("DELETE FROM chapters")
     suspend fun clearChapters()
+
+    @Query("SELECT * FROM chapters WHERE id = :chapterId")
+    suspend fun chapter(chapterId: String): ChapterEntity?
+}
+
+@Dao
+interface StudyDao {
+    @Query("SELECT * FROM bundles WHERE chapterId = :chapterId")
+    fun observeBundle(chapterId: String): Flow<BundleEntity?>
+
+    @Query("SELECT * FROM bundles WHERE chapterId = :chapterId")
+    suspend fun bundle(chapterId: String): BundleEntity?
+
+    @Upsert
+    suspend fun upsertBundle(bundle: BundleEntity)
+
+    @Query("SELECT * FROM question_stats WHERE chapterId = :chapterId")
+    suspend fun statsForChapter(chapterId: String): List<QuestionStatEntity>
+
+    @Upsert
+    suspend fun upsertStats(stats: List<QuestionStatEntity>)
+
+    @Upsert
+    suspend fun insertPracticeResult(result: PracticeResultEntity)
+
+    @Query("SELECT * FROM practice_results WHERE chapterId = :chapterId ORDER BY completedAt DESC LIMIT :limit")
+    suspend fun recentResults(chapterId: String, limit: Int): List<PracticeResultEntity>
+
+    @Query("SELECT * FROM written_drafts WHERE questionId = :questionId")
+    fun observeDraft(questionId: String): Flow<WrittenDraftEntity?>
+
+    @Upsert
+    suspend fun upsertDraft(draft: WrittenDraftEntity)
+
+    @Query("DELETE FROM bundles")
+    suspend fun clearBundles()
+
+    @Query("DELETE FROM question_stats")
+    suspend fun clearStats()
+
+    @Query("DELETE FROM practice_results")
+    suspend fun clearResults()
+
+    @Query("DELETE FROM written_drafts")
+    suspend fun clearDrafts()
 }
 
 @Database(
-    entities = [SubjectEntity::class, ChapterEntity::class],
-    version = 1,
+    entities = [
+        SubjectEntity::class, ChapterEntity::class, BundleEntity::class, QuestionStatEntity::class,
+        PracticeResultEntity::class, WrittenDraftEntity::class,
+    ],
+    version = 2,
     exportSchema = true,
 )
 abstract class ShikhiDatabase : RoomDatabase() {
     abstract fun curriculumDao(): CurriculumDao
+    abstract fun studyDao(): StudyDao
 }

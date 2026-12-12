@@ -45,6 +45,9 @@ object AppModule {
     @Provides
     fun provideCurriculumDao(db: ShikhiDatabase): CurriculumDao = db.curriculumDao()
 
+    @Provides
+    fun provideStudyDao(db: ShikhiDatabase): com.shikhi.education.core.database.StudyDao = db.studyDao()
+
     @Provides @Singleton
     fun provideDataStore(@ApplicationContext context: Context): DataStore<Preferences> = context.settingsDataStore
 }
@@ -56,4 +59,5 @@ abstract class RepositoryModule {
     @Binds abstract fun bindProfile(impl: FirestoreProfileRepository): ProfileRepository
     @Binds abstract fun bindCurriculum(impl: DefaultCurriculumRepository): CurriculumRepository
     @Binds abstract fun bindSettings(impl: DefaultSettingsRepository): SettingsRepository
+    @Binds abstract fun bindStudy(impl: com.shikhi.education.core.data.DefaultStudyRepository): com.shikhi.education.core.data.StudyRepository
 }

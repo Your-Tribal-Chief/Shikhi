@@ -34,7 +34,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.shikhi.education.R
 import com.shikhi.education.core.model.UserProfile
+import com.shikhi.education.feature.chapter.ChapterDetailScreen
 import com.shikhi.education.feature.exams.ExamsScreen
+import com.shikhi.education.feature.practice.PracticeScreen
+import com.shikhi.education.feature.written.WrittenDetailScreen
 import com.shikhi.education.feature.home.HomeScreen
 import com.shikhi.education.feature.learn.ChapterListScreen
 import com.shikhi.education.feature.learn.SubjectListScreen
@@ -51,6 +54,9 @@ import kotlin.reflect.KClass
 @Serializable data object TutorRoute
 @Serializable data object ProfileRoute
 @Serializable data class ChaptersRoute(val subjectId: String, val subjectName: String)
+@Serializable data class ChapterDetailRoute(val chapterId: String, val subjectId: String, val title: String)
+@Serializable data class PracticeRoute(val chapterId: String, val subjectId: String, val mode: String, val count: Int)
+@Serializable data class WrittenDetailRoute(val chapterId: String, val questionId: String)
 @Serializable data object EditProfileRoute
 @Serializable data object SettingsRoute
 
@@ -125,7 +131,29 @@ fun MainScaffold(profile: UserProfile, onSignOut: () -> Unit) {
             }
             composable<ChaptersRoute> { entry ->
                 val route = entry.toRoute<ChaptersRoute>()
-                ChapterListScreen(subjectName = route.subjectName, onBack = { navController.popBackStack() })
+                ChapterListScreen(
+                    subjectName = route.subjectName,
+                    onBack = { navController.popBackStack() },
+                    onChapterClick = { chapterId, title ->
+                        navController.navigate(ChapterDetailRoute(chapterId, route.subjectId, title))
+                    },
+                )
+            }
+            composable<ChapterDetailRoute> { entry ->
+                val route = entry.toRoute<ChapterDetailRoute>()
+                ChapterDetailScreen(
+                    onBack = { navController.popBackStack() },
+                    onStartPractice = { mode, count ->
+                        navController.navigate(PracticeRoute(route.chapterId, route.subjectId, mode.name, count))
+                    },
+                    onOpenWritten = { qid -> navController.navigate(WrittenDetailRoute(route.chapterId, qid)) },
+                )
+            }
+            composable<PracticeRoute> {
+                PracticeScreen(onClose = { navController.popBackStack() })
+            }
+            composable<WrittenDetailRoute> {
+                WrittenDetailScreen(onBack = { navController.popBackStack() })
             }
             composable<ExamsRoute> { ExamsScreen() }
             composable<TutorRoute> { TutorScreen() }

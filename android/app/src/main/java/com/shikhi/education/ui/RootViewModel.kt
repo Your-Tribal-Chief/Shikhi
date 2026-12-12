@@ -35,6 +35,7 @@ class RootViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     profileRepository: ProfileRepository,
     private val curriculumRepository: CurriculumRepository,
+    private val studyRepository: com.shikhi.education.core.data.StudyRepository,
     settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
@@ -62,6 +63,7 @@ class RootViewModel @Inject constructor(
     fun signOut() {
         viewModelScope.launch {
             curriculumRepository.clearCache()
+            studyRepository.clearAll()
             authRepository.signOut()
         }
     }

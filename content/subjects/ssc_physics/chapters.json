@@ -1,0 +1,170 @@
+{
+ "subjectId": "ssc_physics",
+ "classLevels": [
+  9,
+  10
+ ],
+ "curriculum": {
+  "board": "NCTB",
+  "academicYear": 2026
+ },
+ "note": "Chapters 2–14 are listed from the editor's knowledge of the 2012-curriculum SSC Physics textbook and must be checked against the NCTB 2026 book before publishing.",
+ "chapters": [
+  {
+   "id": "ssc_physics_ch01",
+   "number": 1,
+   "title": {
+    "bn": "ভৌত রাশি ও পরিমাপ",
+    "en": "Physical Quantities and Measurement"
+   },
+   "review": {
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://www.teachers.gov.bd/content/details/1727180"
+   }
+  },
+  {
+   "id": "ssc_physics_ch02",
+   "number": 2,
+   "title": {
+    "bn": "গতি",
+    "en": "Motion"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch03",
+   "number": 3,
+   "title": {
+    "bn": "বল",
+    "en": "Force"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch04",
+   "number": 4,
+   "title": {
+    "bn": "কাজ, ক্ষমতা ও শক্তি",
+    "en": "Work, Power and Energy"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch05",
+   "number": 5,
+   "title": {
+    "bn": "পদার্থের অবস্থা ও চাপ",
+    "en": "States of Matter and Pressure"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch06",
+   "number": 6,
+   "title": {
+    "bn": "বস্তুর উপর তাপের প্রভাব",
+    "en": "Effect of Heat on Matter"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch07",
+   "number": 7,
+   "title": {
+    "bn": "তরঙ্গ ও শব্দ",
+    "en": "Waves and Sound"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch08",
+   "number": 8,
+   "title": {
+    "bn": "আলোর প্রতিফলন",
+    "en": "Reflection of Light"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch09",
+   "number": 9,
+   "title": {
+    "bn": "আলোর প্রতিসরণ",
+    "en": "Refraction of Light"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch10",
+   "number": 10,
+   "title": {
+    "bn": "স্থির তড়িৎ",
+    "en": "Static Electricity"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch11",
+   "number": 11,
+   "title": {
+    "bn": "চল তড়িৎ",
+    "en": "Current Electricity"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch12",
+   "number": 12,
+   "title": {
+    "bn": "তড়িতের চৌম্বক ক্রিয়া",
+    "en": "Magnetic Effects of Current"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch13",
+   "number": 13,
+   "title": {
+    "bn": "আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স",
+    "en": "Modern Physics and Electronics"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch14",
+   "number": 14,
+   "title": {
+    "bn": "জীবন বাঁচাতে পদার্থবিজ্ঞান",
+    "en": "Physics to Save Life"
+   },
+   "review": {
+    "method": "pending"
+   }
+  }
+ ]
+}

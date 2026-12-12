@@ -1,0 +1,786 @@
+{
+ "subjectId": "ssc_physics",
+ "chapterId": "ssc_physics_ch01",
+ "questions": [
+  {
+   "id": "ssc_physics_ch01_q001",
+   "text": {
+    "bn": "নিচের কোনটি মৌলিক রাশি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "বেগ"
+    },
+    {
+     "key": "b",
+     "bn": "বল"
+    },
+    {
+     "key": "c",
+     "bn": "ভর"
+    },
+    {
+     "key": "d",
+     "bn": "ক্ষেত্রফল"
+    }
+   ],
+   "answer": "c",
+   "explanation": {
+    "bn": "ভর একটি মৌলিক রাশি; এটি অন্য কোনো রাশির উপর নির্ভর করে না। বেগ, বল ও ক্ষেত্রফল মৌলিক রাশি থেকে গঠিত বলে লব্ধ রাশি।"
+   },
+   "difficulty": "easy",
+   "topic": "মৌলিক ও লব্ধ রাশি",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q002",
+   "text": {
+    "bn": "নিচের কোনটি লব্ধ রাশি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "দৈর্ঘ্য"
+    },
+    {
+     "key": "b",
+     "bn": "সময়"
+    },
+    {
+     "key": "c",
+     "bn": "ঘনত্ব"
+    },
+    {
+     "key": "d",
+     "bn": "তাপমাত্রা"
+    }
+   ],
+   "answer": "c",
+   "explanation": {
+    "bn": "ঘনত্ব = ভর ÷ আয়তন; অর্থাৎ এটি ভর ও দৈর্ঘ্য থেকে গঠিত, তাই লব্ধ রাশি।"
+   },
+   "difficulty": "easy",
+   "topic": "মৌলিক ও লব্ধ রাশি",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q003",
+   "text": {
+    "bn": "আন্তর্জাতিক পদ্ধতিতে (SI) মৌলিক রাশি কয়টি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "৫টি"
+    },
+    {
+     "key": "b",
+     "bn": "৬টি"
+    },
+    {
+     "key": "c",
+     "bn": "৭টি"
+    },
+    {
+     "key": "d",
+     "bn": "৯টি"
+    }
+   ],
+   "answer": "c",
+   "explanation": {
+    "bn": "SI-তে ৭টি মৌলিক রাশি: দৈর্ঘ্য, ভর, সময়, তাপমাত্রা, তড়িৎ প্রবাহ, দীপন তীব্রতা ও পদার্থের পরিমাণ।"
+   },
+   "difficulty": "easy",
+   "topic": "SI একক",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q004",
+   "text": {
+    "bn": "ভরের SI একক কোনটি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "গ্রাম"
+    },
+    {
+     "key": "b",
+     "bn": "কিলোগ্রাম"
+    },
+    {
+     "key": "c",
+     "bn": "নিউটন"
+    },
+    {
+     "key": "d",
+     "bn": "পাউন্ড"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "ভরের SI একক কিলোগ্রাম (kg)। নিউটন হলো বলের একক।"
+   },
+   "difficulty": "easy",
+   "topic": "SI একক",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q005",
+   "text": {
+    "bn": "তড়িৎ প্রবাহের SI একক কোনটি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "ভোল্ট"
+    },
+    {
+     "key": "b",
+     "bn": "ওহম"
+    },
+    {
+     "key": "c",
+     "bn": "অ্যাম্পিয়ার"
+    },
+    {
+     "key": "d",
+     "bn": "কুলম্ব"
+    }
+   ],
+   "answer": "c",
+   "explanation": {
+    "bn": "তড়িৎ প্রবাহ একটি মৌলিক রাশি এবং এর SI একক অ্যাম্পিয়ার (A)। ভোল্ট বিভব পার্থক্যের, ওহম রোধের এবং কুলম্ব আধানের একক।"
+   },
+   "difficulty": "easy",
+   "topic": "SI একক",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q006",
+   "text": {
+    "bn": "দীপন তীব্রতার SI একক কোনটি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "ক্যান্ডেলা"
+    },
+    {
+     "key": "b",
+     "bn": "লুমেন"
+    },
+    {
+     "key": "c",
+     "bn": "লাক্স"
+    },
+    {
+     "key": "d",
+     "bn": "ওয়াট"
+    }
+   ],
+   "answer": "a",
+   "explanation": {
+    "bn": "দীপন তীব্রতা মৌলিক রাশি; এর SI একক ক্যান্ডেলা (cd)।"
+   },
+   "difficulty": "medium",
+   "topic": "SI একক",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q007",
+   "text": {
+    "bn": "পদার্থের পরিমাণের SI একক কোনটি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "কিলোগ্রাম"
+    },
+    {
+     "key": "b",
+     "bn": "মোল"
+    },
+    {
+     "key": "c",
+     "bn": "লিটার"
+    },
+    {
+     "key": "d",
+     "bn": "কেলভিন"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "পদার্থের পরিমাণের SI একক মোল (mol)।"
+   },
+   "difficulty": "easy",
+   "topic": "SI একক",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q008",
+   "text": {
+    "bn": "তাপমাত্রার SI একক কোনটি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "ডিগ্রি সেলসিয়াস"
+    },
+    {
+     "key": "b",
+     "bn": "ডিগ্রি ফারেনহাইট"
+    },
+    {
+     "key": "c",
+     "bn": "কেলভিন"
+    },
+    {
+     "key": "d",
+     "bn": "জুল"
+    }
+   ],
+   "answer": "c",
+   "explanation": {
+    "bn": "তাপমাত্রার SI একক কেলভিন (K)। সেলসিয়াস ও ফারেনহাইট ব্যবহারিক স্কেল; জুল শক্তির একক।"
+   },
+   "difficulty": "easy",
+   "topic": "SI একক",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q009",
+   "text": {
+    "bn": "১ মাইক্রোমিটার সমান কত মিটার?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "10⁻³ m"
+    },
+    {
+     "key": "b",
+     "bn": "10⁻⁶ m"
+    },
+    {
+     "key": "c",
+     "bn": "10⁻⁹ m"
+    },
+    {
+     "key": "d",
+     "bn": "10⁻¹² m"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "'মাইক্রো' (μ) উপসর্গ দিয়ে 10⁻⁶ বোঝায়। তাই 1 μm = 10⁻⁶ m।"
+   },
+   "difficulty": "medium",
+   "topic": "এককের উপসর্গ",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q010",
+   "text": {
+    "bn": "'মেগা' উপসর্গটি কত নির্দেশ করে?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "10³"
+    },
+    {
+     "key": "b",
+     "bn": "10⁶"
+    },
+    {
+     "key": "c",
+     "bn": "10⁹"
+    },
+    {
+     "key": "d",
+     "bn": "10⁻⁶"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "মেগা (M) = 10⁶। কিলো = 10³, গিগা = 10⁹।"
+   },
+   "difficulty": "easy",
+   "topic": "এককের উপসর্গ",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q011",
+   "text": {
+    "bn": "বলের মাত্রা কোনটি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "MLT⁻¹"
+    },
+    {
+     "key": "b",
+     "bn": "MLT⁻²"
+    },
+    {
+     "key": "c",
+     "bn": "ML²T⁻²"
+    },
+    {
+     "key": "d",
+     "bn": "ML⁻¹T⁻²"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "বল = ভর × ত্বরণ। ত্বরণের মাত্রা LT⁻², তাই বলের মাত্রা MLT⁻²।"
+   },
+   "difficulty": "medium",
+   "topic": "মাত্রা",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q012",
+   "text": {
+    "bn": "বেগের মাত্রা কোনটি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "LT⁻¹"
+    },
+    {
+     "key": "b",
+     "bn": "LT⁻²"
+    },
+    {
+     "key": "c",
+     "bn": "MLT⁻¹"
+    },
+    {
+     "key": "d",
+     "bn": "L²T⁻¹"
+    }
+   ],
+   "answer": "a",
+   "explanation": {
+    "bn": "বেগ = সরণ ÷ সময়, তাই মাত্রা LT⁻¹।"
+   },
+   "difficulty": "easy",
+   "topic": "মাত্রা",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q013",
+   "text": {
+    "bn": "কাজের মাত্রা কোনটি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "MLT⁻²"
+    },
+    {
+     "key": "b",
+     "bn": "ML²T⁻¹"
+    },
+    {
+     "key": "c",
+     "bn": "ML²T⁻²"
+    },
+    {
+     "key": "d",
+     "bn": "ML⁻¹T⁻²"
+    }
+   ],
+   "answer": "c",
+   "explanation": {
+    "bn": "কাজ = বল × সরণ = MLT⁻² × L = ML²T⁻²।"
+   },
+   "difficulty": "hard",
+   "topic": "মাত্রা",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q014",
+   "text": {
+    "bn": "স্লাইড ক্যালিপার্সে দৈর্ঘ্যের সূক্ষ্ম অংশ পরিমাপ করা হয় কোন স্কেলের সাহায্যে?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "প্রধান স্কেল"
+    },
+    {
+     "key": "b",
+     "bn": "ভার্নিয়ার স্কেল"
+    },
+    {
+     "key": "c",
+     "bn": "বৃত্তাকার স্কেল"
+    },
+    {
+     "key": "d",
+     "bn": "মিটার স্কেল"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "প্রধান স্কেলের ক্ষুদ্রতম ভাগের চেয়ে ছোট অংশ ভার্নিয়ার স্কেল দিয়ে মাপা হয়।"
+   },
+   "difficulty": "medium",
+   "topic": "পরিমাপের যন্ত্র",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q015",
+   "text": {
+    "bn": "স্ক্রু গজের লঘিষ্ঠ গণন নির্ণয়ের সঠিক সূত্র কোনটি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "পিচ × বৃত্তাকার স্কেলের ভাগসংখ্যা"
+    },
+    {
+     "key": "b",
+     "bn": "পিচ ÷ বৃত্তাকার স্কেলের ভাগসংখ্যা"
+    },
+    {
+     "key": "c",
+     "bn": "বৃত্তাকার স্কেলের ভাগসংখ্যা ÷ পিচ"
+    },
+    {
+     "key": "d",
+     "bn": "পিচ + বৃত্তাকার স্কেলের ভাগসংখ্যা"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "লঘিষ্ঠ গণন = পিচ ÷ বৃত্তাকার স্কেলের মোট ভাগসংখ্যা। যেমন পিচ 1 mm ও ভাগসংখ্যা 100 হলে লঘিষ্ঠ গণন 0.01 mm।"
+   },
+   "difficulty": "medium",
+   "topic": "পরিমাপের যন্ত্র",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q016",
+   "text": {
+    "bn": "একই রাশি বারবার পরিমাপ করে গড় নিলে কোন ধরনের ত্রুটি কমে?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "যান্ত্রিক ত্রুটি"
+    },
+    {
+     "key": "b",
+     "bn": "দৈব ত্রুটি"
+    },
+    {
+     "key": "c",
+     "bn": "শূন্য ত্রুটি"
+    },
+    {
+     "key": "d",
+     "bn": "যন্ত্রের ক্যালিব্রেশন ত্রুটি"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "দৈব ত্রুটি কখনো বেশি, কখনো কম হয়; তাই অনেকবার মেপে গড় নিলে এর প্রভাব কমে যায়। যান্ত্রিক বা শূন্য ত্রুটি গড় নিয়ে দূর হয় না।"
+   },
+   "difficulty": "medium",
+   "topic": "পরিমাপের ত্রুটি",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q017",
+   "text": {
+    "bn": "১ ঘনমিটার সমান কত লিটার?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "১০ লিটার"
+    },
+    {
+     "key": "b",
+     "bn": "১০০ লিটার"
+    },
+    {
+     "key": "c",
+     "bn": "১০০০ লিটার"
+    },
+    {
+     "key": "d",
+     "bn": "১০০০০ লিটার"
+    }
+   ],
+   "answer": "c",
+   "explanation": {
+    "bn": "1 m³ = 1000 L, কারণ 1 L = 1000 cm³ এবং 1 m³ = 10⁶ cm³।"
+   },
+   "difficulty": "medium",
+   "topic": "এককের রূপান্তর",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q018",
+   "text": {
+    "bn": "ঘনত্বের SI একক কোনটি?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "kg m⁻²"
+    },
+    {
+     "key": "b",
+     "bn": "kg m⁻³"
+    },
+    {
+     "key": "c",
+     "bn": "g cm⁻²"
+    },
+    {
+     "key": "d",
+     "bn": "N m⁻³"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "ঘনত্ব = ভর ÷ আয়তন, তাই SI একক kg m⁻³।"
+   },
+   "difficulty": "easy",
+   "topic": "SI একক",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q019",
+   "text": {
+    "bn": "আলোকবর্ষ কোন রাশির একক?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "সময়"
+    },
+    {
+     "key": "b",
+     "bn": "দূরত্ব"
+    },
+    {
+     "key": "c",
+     "bn": "বেগ"
+    },
+    {
+     "key": "d",
+     "bn": "দীপন তীব্রতা"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "আলো এক বছরে যে দূরত্ব অতিক্রম করে তাকে আলোকবর্ষ বলে; তাই এটি দূরত্বের (দৈর্ঘ্যের) একক।"
+   },
+   "difficulty": "medium",
+   "topic": "দৈর্ঘ্যের একক",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_q020",
+   "text": {
+    "bn": "স্লাইড ক্যালিপার্সের প্রধান স্কেলের ১ ভাগ = 1 mm এবং ভার্নিয়ার স্কেলের ১০ ভাগ = প্রধান স্কেলের ৯ ভাগ হলে ভার্নিয়ার ধ্রুবক কত?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "0.01 mm"
+    },
+    {
+     "key": "b",
+     "bn": "0.1 mm"
+    },
+    {
+     "key": "c",
+     "bn": "0.9 mm"
+    },
+    {
+     "key": "d",
+     "bn": "1 mm"
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "bn": "ভার্নিয়ার ধ্রুবক = প্রধান স্কেলের ১ ভাগ − ভার্নিয়ার স্কেলের ১ ভাগ = 1 mm − 0.9 mm = 0.1 mm।"
+   },
+   "difficulty": "hard",
+   "topic": "পরিমাপের যন্ত্র",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "original",
+    "title": "Shikhi editorial — AI-assisted draft (requires subject-expert review)"
+   },
+   "review": {
+    "method": "pending"
+   }
+  }
+ ]
+}

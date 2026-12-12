@@ -35,6 +35,7 @@ Bangla-first (English supported), built to run on free tiers.
 - [Firestore schema](docs/FIRESTORE_SCHEMA.md)
 - [Firebase setup (বাংলা)](docs/FIREBASE_SETUP.md)
 - [Test report](docs/TEST_REPORT.md)
+- [Content guide](docs/CONTENT_GUIDE.md)
 
 ## Building
 
