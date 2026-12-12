@@ -1,0 +1,60 @@
+# ---------- Secrets (never commit) ----------
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+service-account*.json
+*-service-account.json
+*firebase-adminsdk*.json
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+secrets/
+*.pem
+*.p12
+*.key
+
+# ---------- Android / Gradle ----------
+.gradle/
+build/
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# ---------- IDE ----------
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---------- Node / Web ----------
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+npm-debug.log*
+.wrangler/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# ---------- Python (content pipeline) ----------
+__pycache__/
+*.pyc
+.venv/
+venv/
+content-pipeline/work/
+content-pipeline/downloads/

@@ -1,0 +1,44 @@
+# শিখি · Shikhi
+
+A Class 1–12 learning, examination and AI-tutor platform for students in Bangladesh.
+Bangla-first (English supported), built to run on free tiers.
+
+> **Status:** Phase 1 — architecture and repository setup. Not yet usable.
+> See [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+## Features (planned)
+
+- Class → Group → Subject → Chapter → Topic content hierarchy (NCTB curriculum)
+- Chapter-wise MCQ bank, board questions, important questions, written / creative (সৃজনশীল) Q&A
+- Randomized exams with server-side, tamper-proof grading
+- Personal analytics (daily / weekly / monthly) and privacy-conscious leaderboards
+- AI Tutor (Groq) behind a secure Cloudflare Worker, with per-student limits
+- Offline practice with Room, synced when online
+- Web admin dashboard for content, verification, exams and students
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `android/` | Android app — Kotlin, Jetpack Compose, Material 3 |
+| `worker/` | Cloudflare Worker — auth verification, exam engine, AI proxy |
+| `admin/` | Admin dashboard — React + TypeScript |
+| `firebase/` | Firestore Security Rules, indexes, rules tests |
+| `content-pipeline/` | Content ingestion and verification tools |
+| `docs/` | Architecture, schema, setup and test reports |
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+
+## Security
+
+No secrets live in this repository. The Groq API key, Firebase service-account key and
+signing keys are stored only as GitHub Actions / Cloudflare Worker secrets.
+The Firebase client config (`google-services.json`) is public by design; data is protected by
+Firestore Security Rules and server-side validation.
+
+## License
+
+[Apache License 2.0](LICENSE)
