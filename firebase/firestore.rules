@@ -1,0 +1,255 @@
+rules_version = '2';
+
+// Shikhi Firestore Security Rules
+// Principles:
+//  - Clients are untrusted. Scores, progress, leaderboards, AI usage and attempts are written
+//    only by the Cloudflare Worker (service account, which bypasses these rules).
+//  - Roles come only from Firebase Auth custom claims (token.role), never from documents.
+//  - Exam answer keys are never readable by students.
+//  - Only verified content can be published.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function role() { return signedIn() ? request.auth.token.get('role', '') : ''; }
+    function isAdmin() { return role() == 'admin'; }
+    function isEditor() { return role() in ['admin', 'editor']; }
+    function isOwner(userId) { return signedIn() && uid() == userId; }
+    function ownsDoc() { return signedIn() && resource.data.get('userId', '') == uid(); }
+    function isPublished() { return resource.data.get('status', '') == 'published'; }
+
+    function optStr(d, k, maxLen) {
+      return !(k in d) || d[k] == null || (d[k] is string && d[k].size() <= maxLen);
+    }
+    function strLen(v, minLen, maxLen) {
+      return v is string && v.size() >= minLen && v.size() <= maxLen;
+    }
+    function intIn(v, lo, hi) { return v is int && v >= lo && v <= hi; }
+    function validStatus(s) { return s in ['draft', 'pending_review', 'published', 'archived']; }
+
+    // ---------- users (private profile) ----------
+    function validGroup(d) {
+      return (d.classLevel >= 9 && d.group in ['science', 'humanities', 'business'])
+          || (d.classLevel < 9 && d.group == null);
+    }
+    function validProfile(d) {
+      return d.keys().hasAll(['fullName', 'displayName', 'classLevel', 'group',
+                              'leaderboardOptIn', 'language', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['fullName', 'displayName', 'classLevel', 'group', 'institution',
+                             'photoUrl', 'leaderboardOptIn', 'language', 'notificationPrefs',
+                             'createdAt', 'updatedAt'])
+        && strLen(d.fullName, 2, 80)
+        && strLen(d.displayName, 2, 30)
+        && intIn(d.classLevel, 1, 12)
+        && validGroup(d)
+        && d.leaderboardOptIn is bool
+        && d.language in ['bn', 'en']
+        && optStr(d, 'institution', 120)
+        && optStr(d, 'photoUrl', 500)
+        && (!('notificationPrefs' in d) || d.notificationPrefs is map)
+        && d.updatedAt == request.time;
+    }
+
+    function validPractice(d) {
+      return d.keys().hasOnly(['subjectId', 'chapterId', 'total', 'correct', 'incorrect',
+                               'unanswered', 'durationSec', 'completedAt', 'syncedAt',
+                               'verified', 'source', 'clientAttemptId'])
+        && d.verified == false
+        && d.source == 'offline_practice'
+        && d.subjectId is string
+        && intIn(d.total, 1, 200)
+        && intIn(d.correct, 0, d.total)
+        && intIn(d.incorrect, 0, d.total)
+        && intIn(d.unanswered, 0, d.total)
+        && d.correct + d.incorrect + d.unanswered == d.total
+        && intIn(d.durationSec, 0, 86400)
+        && d.completedAt is timestamp
+        && d.syncedAt == request.time
+        && strLen(d.clientAttemptId, 8, 64);
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+                    && validProfile(request.resource.data)
+                    && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(userId)
+                    && validProfile(request.resource.data)
+                    && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false; // account deletion goes through the Worker
+
+      // Offline practice results: client-written, always unverified.
+      match /practice_results/{resultId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && validPractice(request.resource.data);
+        allow update, delete: if false;
+      }
+
+      // AI tutor history: written by the Worker; owner may read and delete.
+      match /ai_conversations/{convId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if false;
+        match /messages/{msgId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if false;
+        }
+      }
+    }
+
+    // ---------- curriculum ----------
+    match /classes/{classId} {
+      allow read: if signedIn();
+      allow write: if isEditor();
+    }
+    match /groups/{groupId} {
+      allow read: if signedIn();
+      allow write: if isEditor();
+    }
+    match /subjects/{subjectId} {
+      allow read: if (signedIn() && isPublished()) || isEditor();
+      allow create, update: if isEditor() && validStatus(request.resource.data.get('status', ''));
+      allow delete: if isAdmin();
+    }
+    match /chapters/{chapterId} {
+      allow read: if (signedIn() && isPublished()) || isEditor();
+      allow create, update: if isEditor() && validStatus(request.resource.data.get('status', ''));
+      allow delete: if isAdmin();
+    }
+    match /topics/{topicId} {
+      allow read: if (signedIn() && isPublished()) || isEditor();
+      allow create, update: if isEditor() && validStatus(request.resource.data.get('status', ''));
+      allow delete: if isAdmin();
+    }
+
+    // ---------- MCQ bank ----------
+    function validMcq(d) {
+      return d.keys().hasAll(['classLevel', 'subjectId', 'chapterId', 'text', 'options',
+                              'difficulty', 'visibility', 'status', 'verified'])
+        && intIn(d.classLevel, 1, 12)
+        && d.subjectId is string && d.chapterId is string
+        && d.text is map
+        && d.options is list && d.options.size() >= 2 && d.options.size() <= 6
+        && d.difficulty in ['easy', 'medium', 'hard']
+        && d.visibility in ['practice', 'exam']
+        && validStatus(d.status)
+        && d.verified is bool
+        // Only verified questions can be published.
+        && (d.status != 'published' || d.verified == true)
+        // Exam questions must never carry their answer in a client-readable doc.
+        && (d.visibility == 'practice' || !d.keys().hasAny(['correctOption', 'explanation']))
+        // Practice questions must carry their answer for offline self-grading.
+        && (d.visibility == 'exam' || d.get('correctOption', null) is string);
+    }
+    match /questions/{questionId} {
+      allow read: if (signedIn() && isPublished()) || isEditor();
+      allow create, update: if isEditor() && validMcq(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Exam answer keys: never readable by students. The Worker reads them with the
+    // service account; editors manage them from the admin dashboard.
+    match /answer_keys/{chapterId} {
+      allow read, write: if isEditor();
+    }
+    // Compact per-chapter question index maintained for the Worker's random selection.
+    match /question_index/{chapterId} {
+      allow read, write: if isEditor();
+    }
+    // Downloadable offline content bundles (practice content only).
+    match /content_bundles/{bundleId} {
+      allow read: if signedIn();
+      allow write: if isEditor();
+    }
+
+    // ---------- written questions ----------
+    function validWritten(d) {
+      return d.keys().hasAll(['classLevel', 'subjectId', 'chapterId', 'question', 'marks',
+                              'qType', 'status', 'verified', 'answerSource'])
+        && intIn(d.classLevel, 1, 12)
+        && d.question is map
+        && (d.marks is int || d.marks is float) && d.marks > 0 && d.marks <= 100
+        && d.qType in ['short', 'broad', 'creative', 'knowledge', 'comprehension', 'application', 'higher_order']
+        && validStatus(d.status)
+        && d.verified is bool
+        && d.answerSource in ['verified_model', 'ai_suggestion', 'none']
+        && (d.status != 'published' || d.verified == true)
+        // AI suggestions are never published as model answers.
+        && (d.status != 'published' || d.answerSource != 'ai_suggestion');
+    }
+    match /written_questions/{wqId} {
+      allow read: if (signedIn() && isPublished()) || isEditor();
+      allow create, update: if isEditor() && validWritten(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // ---------- exams (configuration) ----------
+    match /exams/{examId} {
+      allow read: if (signedIn() && isPublished()) || isEditor();
+      allow create, update: if isEditor() && validStatus(request.resource.data.get('status', ''));
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Worker-owned data (read-only for clients) ----------
+    match /exam_attempts/{attemptId} {
+      allow read: if ownsDoc() || isEditor();
+      allow write: if false;
+    }
+    match /exam_results/{attemptId} {
+      allow read: if ownsDoc() || isEditor();
+      allow write: if false;
+    }
+    match /student_progress/{userId} {
+      allow read: if isOwner(userId) || isEditor();
+      allow write: if false;
+    }
+    match /daily_stats/{statId} {
+      allow read: if ownsDoc() || isEditor();
+      allow write: if false;
+    }
+    match /leaderboards/{boardId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /ai_usage/{usageId} {
+      allow read: if ownsDoc() || isAdmin();
+      allow write: if false;
+    }
+
+    // ---------- reports from students ----------
+    match /ai_reports/{reportId} {
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly(['reporterUid', 'kind', 'refId', 'reason', 'createdAt', 'status'])
+                    && request.resource.data.reporterUid == uid()
+                    && request.resource.data.kind in ['ai_answer', 'question', 'written_answer']
+                    && strLen(request.resource.data.refId, 1, 128)
+                    && strLen(request.resource.data.reason, 1, 1000)
+                    && request.resource.data.status == 'open'
+                    && request.resource.data.createdAt == request.time;
+      allow read, update: if isEditor();
+      allow delete: if isAdmin();
+    }
+
+    // ---------- admin / content operations ----------
+    match /content_sources/{sourceId} {
+      allow read, write: if isEditor();
+    }
+    match /import_queue/{itemId} {
+      allow read, write: if isEditor();
+    }
+    match /admin_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isEditor()
+                    && request.resource.data.actorUid == uid()
+                    && request.resource.data.at == request.time;
+      allow update, delete: if false;
+    }
+    match /app_config/{configId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Everything else is denied by default.
+  }
+}

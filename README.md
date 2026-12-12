@@ -31,6 +31,8 @@ Bangla-first (English supported), built to run on free tiers.
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Firestore schema](docs/FIRESTORE_SCHEMA.md)
+- [Firebase setup (বাংলা)](docs/FIREBASE_SETUP.md)
 
 ## Security
 

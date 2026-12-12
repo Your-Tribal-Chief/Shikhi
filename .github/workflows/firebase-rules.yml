@@ -1,0 +1,44 @@
+name: Firestore rules tests
+
+on:
+  push:
+    branches: [main]
+    paths: ['firebase/**', '.github/workflows/firebase-rules.yml']
+  pull_request:
+    paths: ['firebase/**', '.github/workflows/firebase-rules.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: firebase
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: firebase/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Cache Firebase emulators
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('firebase/package-lock.json') }}
+
+      - run: npm ci
+
+      - name: Run Security Rules tests
+        run: npm test
