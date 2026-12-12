@@ -62,15 +62,19 @@ jobs:
       - name: Check APK for secrets
         run: |
           set -e
+          # Real secrets only: Groq keys, or PEM private keys that actually contain key material.
+          # (Libraries legitimately contain the bare "BEGIN PRIVATE KEY" header string for PEM parsing.)
+          PATTERN='gsk_[A-Za-z0-9]{20,}|BEGIN (RSA |EC )?PRIVATE KEY-----[[:space:]\\n]*[A-Za-z0-9+/]{40,}|"private_key"[[:space:]]*:'
+          found=0
           for apk in app/build/outputs/apk/*/*.apk; do
             echo "Scanning $apk"
-            unzip -o -q "$apk" -d /tmp/apkscan
-            if grep -rIl --binary-files=text -E 'gsk_[A-Za-z0-9]{20,}|BEGIN PRIVATE KEY' /tmp/apkscan; then
-              echo "::error::Secret-like content found in $apk"; exit 1
+            rm -rf /tmp/apkscan && unzip -o -q "$apk" -d /tmp/apkscan
+            if grep -raoE "$PATTERN" /tmp/apkscan | cut -c1-120; then
+              echo "::error::Secret-like content found in $apk"; found=1
             fi
-            rm -rf /tmp/apkscan
           done
-          echo "No secrets found in APKs."
+          [ "$found" = 0 ] && echo "No secrets found in APKs."
+          exit $found
 
       - name: APK info
         run: |
