@@ -39,7 +39,7 @@ object AppModule {
     @Provides @Singleton
     fun provideDatabase(@ApplicationContext context: Context): ShikhiDatabase =
         Room.databaseBuilder(context, ShikhiDatabase::class.java, "shikhi.db")
-            .fallbackToDestructiveMigration() // cache only; safe to rebuild
+            .fallbackToDestructiveMigration(dropAllTables = true) // cache only; safe to rebuild
             .build()
 
     @Provides
