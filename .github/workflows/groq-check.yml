@@ -26,8 +26,10 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
+          KEY=$(printf '%s' "$GROQ_API_KEY" | tr -d '\r\n\t ')
+          if [ "$KEY" != "$GROQ_API_KEY" ]; then echo "::warning::GROQ_API_KEY secret contains whitespace/newline; it was trimmed. Consider re-saving the secret."; fi
           code=$(curl -sS -o models.json -w '%{http_code}' \
-            -H "Authorization: Bearer $GROQ_API_KEY" \
+            -H "Authorization: Bearer $KEY" \
             https://api.groq.com/openai/v1/models)
           echo "GET /models -> HTTP $code"
           if [ "$code" != "200" ]; then
@@ -41,35 +43,31 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          # Prefer a known general-purpose model; fall back to the first non-audio, non-guard model.
-          model=""
-          for m in llama-3.3-70b-versatile openai/gpt-oss-120b llama-3.1-8b-instant; do
-            if grep -qx "$m" model_ids.txt; then model="$m"; break; fi
+          KEY=$(printf '%s' "$GROQ_API_KEY" | tr -d '\r\n\t ')
+          status=0
+          for model in openai/gpt-oss-120b qwen/qwen3.8-27b openai/gpt-oss-20b; do
+            grep -qx "$model" model_ids.txt || { echo "skip $model (not available)"; continue; }
+            echo "================ $model ================"
+            jq -n --arg m "$model" '{
+              model: $m,
+              max_tokens: 600,
+              temperature: 0.3,
+              messages: [
+                {role: "system", content: "You are a friendly Bangla-speaking teacher for school students. Answer in Bangla."},
+                {role: "user", content: "সালোকসংশ্লেষণ কী? দুই লাইনে সহজ বাংলায় বলো।"}
+              ]} + (if ($m | startswith("openai/gpt-oss")) then {reasoning_effort: "low"} else {} end)' > body.json
+            code=$(curl -sS -D headers.txt -o chat.json -w '%{http_code}' \
+              -H "Authorization: Bearer $KEY" \
+              -H "Content-Type: application/json" \
+              --data-binary @body.json https://api.groq.com/openai/v1/chat/completions)
+            echo "POST /chat/completions -> HTTP $code"
+            grep -i '^x-ratelimit\|^retry-after' headers.txt || echo "(no rate-limit headers)"
+            if [ "$code" != "200" ]; then
+              jq -r '.error.message // .' chat.json || cat chat.json
+              status=1; continue
+            fi
+            echo "--- reply ---"
+            jq -r '.choices[0].message.content' chat.json
+            jq -c '{usage: .usage | {prompt_tokens, completion_tokens, total_tokens}, time: .usage.total_time}' chat.json
           done
-          if [ -z "$model" ]; then
-            model=$(grep -viE 'whisper|guard|tts|playai|orpheus' model_ids.txt | head -1)
-          fi
-          echo "Using model: $model"
-          body=$(jq -n --arg m "$model" '{
-            model: $m,
-            max_tokens: 120,
-            temperature: 0.2,
-            messages: [
-              {role: "system", content: "You are a friendly Bangla-speaking teacher for school students."},
-              {role: "user", content: "সালোকসংশ্লেষণ কী? দুই লাইনে সহজ বাংলায় বলো।"}
-            ]}')
-          code=$(curl -sS -D headers.txt -o chat.json -w '%{http_code}' \
-            -H "Authorization: Bearer $GROQ_API_KEY" \
-            -H "Content-Type: application/json" \
-            -d "$body" https://api.groq.com/openai/v1/chat/completions)
-          echo "POST /chat/completions -> HTTP $code"
-          echo "--- rate-limit headers ---"
-          grep -i '^x-ratelimit\|^retry-after' headers.txt || echo "(none returned)"
-          echo "--- reply ---"
-          if [ "$code" != "200" ]; then
-            jq -r '.error.message // .' chat.json || cat chat.json
-            exit 1
-          fi
-          jq -r '.choices[0].message.content' chat.json
-          echo "--- usage ---"
-          jq -c '.usage | {prompt_tokens, completion_tokens, total_tokens}' chat.json
+          exit $status

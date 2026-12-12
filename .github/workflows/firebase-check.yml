@@ -1,0 +1,26 @@
+name: Firebase setup check
+
+# Manually triggered, read-only. Verifies the Firebase secrets and project configuration.
+# Prints only non-secret values (project ID, package names, region, rules match).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install firebase-admin
+        run: npm install --no-save --no-audit --no-fund firebase-admin@13
+      - name: Check configuration
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: node scripts/firebase-check.mjs
