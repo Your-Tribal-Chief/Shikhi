@@ -4,9 +4,9 @@ Each phase ends with: CI green on GitHub Actions, a push to `main`, and a short 
 
 | # | Phase | Key deliverables | Needs owner action |
 |---|---|---|---|
-| 1 | Audit & architecture | Repo skeleton, docs, licence, CI, Groq key check | Add `GROQ_API_KEY` secret (done by Claude on request) |
-| 2 | Firebase | Project `shikhi-education` (Spark), Auth, Firestore `asia-southeast1`, schema doc, Security Rules + emulator tests, indexes | Sign in to Firebase console; download `google-services.json`; create service-account key and add it as a GitHub/Worker secret yourself |
-| 3 | Android foundation | Gradle project, theme (Bangla font, light/dark), navigation, auth, registration, profile, class/subject browsing | — |
+| ✅ 1 | Audit & architecture | Repo skeleton, docs, licence, CI, Groq key check | Add `GROQ_API_KEY` secret (done by Claude on request) |
+| ✅ 2 | Firebase | Project `shikhi-education` (Spark), Auth, Firestore `asia-southeast1`, schema doc, Security Rules + emulator tests, indexes | Sign in to Firebase console; download `google-services.json`; create service-account key and add it as a GitHub/Worker secret yourself |
+| ✅ 3 | Android foundation | Gradle project, theme (Bangla font, light/dark), navigation, auth, registration, profile, class/subject browsing | — |
 | 4 | Learning content | Chapters, MCQ bank, written Q&A, content bundles, ingestion pipeline, seed verified content | Review imported content |
 | 5 | Exam engine | Worker `/exam/start` + `/exam/submit`, randomization, timer, review, history | Cloudflare account + API token as GitHub secret |
 | 6 | Analytics & leaderboards | Dashboard charts, insights from real data, privacy-safe leaderboards with opt-out | — |

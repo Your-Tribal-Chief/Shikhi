@@ -1,0 +1,35 @@
+name: Seed curriculum structure
+
+# Manually triggered. Writes classes, groups and subjects (idempotent, merge) to Firestore.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate only, do not write
+        type: boolean
+        default: false
+  pull_request:
+    paths: ['content/curriculum/**', 'scripts/seed-curriculum.mjs']
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund firebase-admin@13
+      - name: Seed (or validate)
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" != "true" ]; then
+            node scripts/seed-curriculum.mjs
+          else
+            node scripts/seed-curriculum.mjs --dry-run
+          fi

@@ -1,0 +1,1475 @@
+{
+ "curriculum": {
+  "board": "NCTB",
+  "academicYear": 2026,
+  "reviewNote": "Initial subject structure for review by an administrator. Verify against the NCTB 2026 textbook list; NCTB has announced textbook revisions for 2027."
+ },
+ "subjects": [
+  {
+   "id": "c01_bangla",
+   "name": {
+    "bn": "বাংলা",
+    "en": "Bangla"
+   },
+   "code": "bangla",
+   "classLevels": [
+    1
+   ],
+   "groups": [],
+   "order": 1
+  },
+  {
+   "id": "c01_english",
+   "name": {
+    "bn": "ইংরেজি",
+    "en": "English"
+   },
+   "code": "english",
+   "classLevels": [
+    1
+   ],
+   "groups": [],
+   "order": 2
+  },
+  {
+   "id": "c01_math",
+   "name": {
+    "bn": "গণিত",
+    "en": "Mathematics"
+   },
+   "code": "math",
+   "classLevels": [
+    1
+   ],
+   "groups": [],
+   "order": 3
+  },
+  {
+   "id": "c02_bangla",
+   "name": {
+    "bn": "বাংলা",
+    "en": "Bangla"
+   },
+   "code": "bangla",
+   "classLevels": [
+    2
+   ],
+   "groups": [],
+   "order": 1
+  },
+  {
+   "id": "c02_english",
+   "name": {
+    "bn": "ইংরেজি",
+    "en": "English"
+   },
+   "code": "english",
+   "classLevels": [
+    2
+   ],
+   "groups": [],
+   "order": 2
+  },
+  {
+   "id": "c02_math",
+   "name": {
+    "bn": "গণিত",
+    "en": "Mathematics"
+   },
+   "code": "math",
+   "classLevels": [
+    2
+   ],
+   "groups": [],
+   "order": 3
+  },
+  {
+   "id": "c03_bangla",
+   "name": {
+    "bn": "বাংলা",
+    "en": "Bangla"
+   },
+   "code": "bangla",
+   "classLevels": [
+    3
+   ],
+   "groups": [],
+   "order": 1
+  },
+  {
+   "id": "c03_english",
+   "name": {
+    "bn": "ইংরেজি",
+    "en": "English"
+   },
+   "code": "english",
+   "classLevels": [
+    3
+   ],
+   "groups": [],
+   "order": 2
+  },
+  {
+   "id": "c03_math",
+   "name": {
+    "bn": "গণিত",
+    "en": "Mathematics"
+   },
+   "code": "math",
+   "classLevels": [
+    3
+   ],
+   "groups": [],
+   "order": 3
+  },
+  {
+   "id": "c03_bgs",
+   "name": {
+    "bn": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "en": "Bangladesh and Global Studies"
+   },
+   "code": "bgs",
+   "classLevels": [
+    3
+   ],
+   "groups": [],
+   "order": 4
+  },
+  {
+   "id": "c03_primary_science",
+   "name": {
+    "bn": "প্রাথমিক বিজ্ঞান",
+    "en": "Primary Science"
+   },
+   "code": "primary_science",
+   "classLevels": [
+    3
+   ],
+   "groups": [],
+   "order": 5
+  },
+  {
+   "id": "c03_islam",
+   "name": {
+    "bn": "ইসলাম ও নৈতিক শিক্ষা",
+    "en": "Islam and Moral Education"
+   },
+   "code": "islam",
+   "classLevels": [
+    3
+   ],
+   "groups": [],
+   "order": 6
+  },
+  {
+   "id": "c03_hindu",
+   "name": {
+    "bn": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "en": "Hindu Religion and Moral Education"
+   },
+   "code": "hindu",
+   "classLevels": [
+    3
+   ],
+   "groups": [],
+   "order": 7
+  },
+  {
+   "id": "c04_bangla",
+   "name": {
+    "bn": "বাংলা",
+    "en": "Bangla"
+   },
+   "code": "bangla",
+   "classLevels": [
+    4
+   ],
+   "groups": [],
+   "order": 1
+  },
+  {
+   "id": "c04_english",
+   "name": {
+    "bn": "ইংরেজি",
+    "en": "English"
+   },
+   "code": "english",
+   "classLevels": [
+    4
+   ],
+   "groups": [],
+   "order": 2
+  },
+  {
+   "id": "c04_math",
+   "name": {
+    "bn": "গণিত",
+    "en": "Mathematics"
+   },
+   "code": "math",
+   "classLevels": [
+    4
+   ],
+   "groups": [],
+   "order": 3
+  },
+  {
+   "id": "c04_bgs",
+   "name": {
+    "bn": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "en": "Bangladesh and Global Studies"
+   },
+   "code": "bgs",
+   "classLevels": [
+    4
+   ],
+   "groups": [],
+   "order": 4
+  },
+  {
+   "id": "c04_primary_science",
+   "name": {
+    "bn": "প্রাথমিক বিজ্ঞান",
+    "en": "Primary Science"
+   },
+   "code": "primary_science",
+   "classLevels": [
+    4
+   ],
+   "groups": [],
+   "order": 5
+  },
+  {
+   "id": "c04_islam",
+   "name": {
+    "bn": "ইসলাম ও নৈতিক শিক্ষা",
+    "en": "Islam and Moral Education"
+   },
+   "code": "islam",
+   "classLevels": [
+    4
+   ],
+   "groups": [],
+   "order": 6
+  },
+  {
+   "id": "c04_hindu",
+   "name": {
+    "bn": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "en": "Hindu Religion and Moral Education"
+   },
+   "code": "hindu",
+   "classLevels": [
+    4
+   ],
+   "groups": [],
+   "order": 7
+  },
+  {
+   "id": "c05_bangla",
+   "name": {
+    "bn": "বাংলা",
+    "en": "Bangla"
+   },
+   "code": "bangla",
+   "classLevels": [
+    5
+   ],
+   "groups": [],
+   "order": 1
+  },
+  {
+   "id": "c05_english",
+   "name": {
+    "bn": "ইংরেজি",
+    "en": "English"
+   },
+   "code": "english",
+   "classLevels": [
+    5
+   ],
+   "groups": [],
+   "order": 2
+  },
+  {
+   "id": "c05_math",
+   "name": {
+    "bn": "গণিত",
+    "en": "Mathematics"
+   },
+   "code": "math",
+   "classLevels": [
+    5
+   ],
+   "groups": [],
+   "order": 3
+  },
+  {
+   "id": "c05_bgs",
+   "name": {
+    "bn": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "en": "Bangladesh and Global Studies"
+   },
+   "code": "bgs",
+   "classLevels": [
+    5
+   ],
+   "groups": [],
+   "order": 4
+  },
+  {
+   "id": "c05_primary_science",
+   "name": {
+    "bn": "প্রাথমিক বিজ্ঞান",
+    "en": "Primary Science"
+   },
+   "code": "primary_science",
+   "classLevels": [
+    5
+   ],
+   "groups": [],
+   "order": 5
+  },
+  {
+   "id": "c05_islam",
+   "name": {
+    "bn": "ইসলাম ও নৈতিক শিক্ষা",
+    "en": "Islam and Moral Education"
+   },
+   "code": "islam",
+   "classLevels": [
+    5
+   ],
+   "groups": [],
+   "order": 6
+  },
+  {
+   "id": "c05_hindu",
+   "name": {
+    "bn": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "en": "Hindu Religion and Moral Education"
+   },
+   "code": "hindu",
+   "classLevels": [
+    5
+   ],
+   "groups": [],
+   "order": 7
+  },
+  {
+   "id": "c06_bangla_1",
+   "name": {
+    "bn": "বাংলা ১ম পত্র",
+    "en": "Bangla 1st Paper"
+   },
+   "code": "bangla_1",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 1
+  },
+  {
+   "id": "c06_bangla_2",
+   "name": {
+    "bn": "বাংলা ২য় পত্র",
+    "en": "Bangla 2nd Paper"
+   },
+   "code": "bangla_2",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 2
+  },
+  {
+   "id": "c06_english_1",
+   "name": {
+    "bn": "ইংরেজি ১ম পত্র",
+    "en": "English 1st Paper"
+   },
+   "code": "english_1",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 3
+  },
+  {
+   "id": "c06_english_2",
+   "name": {
+    "bn": "ইংরেজি ২য় পত্র",
+    "en": "English 2nd Paper"
+   },
+   "code": "english_2",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 4
+  },
+  {
+   "id": "c06_math",
+   "name": {
+    "bn": "গণিত",
+    "en": "Mathematics"
+   },
+   "code": "math",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 5
+  },
+  {
+   "id": "c06_science",
+   "name": {
+    "bn": "বিজ্ঞান",
+    "en": "Science"
+   },
+   "code": "science",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 6
+  },
+  {
+   "id": "c06_bgs",
+   "name": {
+    "bn": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "en": "Bangladesh and Global Studies"
+   },
+   "code": "bgs",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 7
+  },
+  {
+   "id": "c06_ict",
+   "name": {
+    "bn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+    "en": "ICT"
+   },
+   "code": "ict",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 8
+  },
+  {
+   "id": "c06_agriculture",
+   "name": {
+    "bn": "কৃষিশিক্ষা",
+    "en": "Agriculture Studies"
+   },
+   "code": "agriculture",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 9
+  },
+  {
+   "id": "c06_home_science",
+   "name": {
+    "bn": "গার্হস্থ্য বিজ্ঞান",
+    "en": "Home Science"
+   },
+   "code": "home_science",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 10
+  },
+  {
+   "id": "c06_islam",
+   "name": {
+    "bn": "ইসলাম ও নৈতিক শিক্ষা",
+    "en": "Islam and Moral Education"
+   },
+   "code": "islam",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 11
+  },
+  {
+   "id": "c06_hindu",
+   "name": {
+    "bn": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "en": "Hindu Religion and Moral Education"
+   },
+   "code": "hindu",
+   "classLevels": [
+    6
+   ],
+   "groups": [],
+   "order": 12
+  },
+  {
+   "id": "c07_bangla_1",
+   "name": {
+    "bn": "বাংলা ১ম পত্র",
+    "en": "Bangla 1st Paper"
+   },
+   "code": "bangla_1",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 1
+  },
+  {
+   "id": "c07_bangla_2",
+   "name": {
+    "bn": "বাংলা ২য় পত্র",
+    "en": "Bangla 2nd Paper"
+   },
+   "code": "bangla_2",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 2
+  },
+  {
+   "id": "c07_english_1",
+   "name": {
+    "bn": "ইংরেজি ১ম পত্র",
+    "en": "English 1st Paper"
+   },
+   "code": "english_1",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 3
+  },
+  {
+   "id": "c07_english_2",
+   "name": {
+    "bn": "ইংরেজি ২য় পত্র",
+    "en": "English 2nd Paper"
+   },
+   "code": "english_2",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 4
+  },
+  {
+   "id": "c07_math",
+   "name": {
+    "bn": "গণিত",
+    "en": "Mathematics"
+   },
+   "code": "math",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 5
+  },
+  {
+   "id": "c07_science",
+   "name": {
+    "bn": "বিজ্ঞান",
+    "en": "Science"
+   },
+   "code": "science",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 6
+  },
+  {
+   "id": "c07_bgs",
+   "name": {
+    "bn": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "en": "Bangladesh and Global Studies"
+   },
+   "code": "bgs",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 7
+  },
+  {
+   "id": "c07_ict",
+   "name": {
+    "bn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+    "en": "ICT"
+   },
+   "code": "ict",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 8
+  },
+  {
+   "id": "c07_agriculture",
+   "name": {
+    "bn": "কৃষিশিক্ষা",
+    "en": "Agriculture Studies"
+   },
+   "code": "agriculture",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 9
+  },
+  {
+   "id": "c07_home_science",
+   "name": {
+    "bn": "গার্হস্থ্য বিজ্ঞান",
+    "en": "Home Science"
+   },
+   "code": "home_science",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 10
+  },
+  {
+   "id": "c07_islam",
+   "name": {
+    "bn": "ইসলাম ও নৈতিক শিক্ষা",
+    "en": "Islam and Moral Education"
+   },
+   "code": "islam",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 11
+  },
+  {
+   "id": "c07_hindu",
+   "name": {
+    "bn": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "en": "Hindu Religion and Moral Education"
+   },
+   "code": "hindu",
+   "classLevels": [
+    7
+   ],
+   "groups": [],
+   "order": 12
+  },
+  {
+   "id": "c08_bangla_1",
+   "name": {
+    "bn": "বাংলা ১ম পত্র",
+    "en": "Bangla 1st Paper"
+   },
+   "code": "bangla_1",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 1
+  },
+  {
+   "id": "c08_bangla_2",
+   "name": {
+    "bn": "বাংলা ২য় পত্র",
+    "en": "Bangla 2nd Paper"
+   },
+   "code": "bangla_2",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 2
+  },
+  {
+   "id": "c08_english_1",
+   "name": {
+    "bn": "ইংরেজি ১ম পত্র",
+    "en": "English 1st Paper"
+   },
+   "code": "english_1",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 3
+  },
+  {
+   "id": "c08_english_2",
+   "name": {
+    "bn": "ইংরেজি ২য় পত্র",
+    "en": "English 2nd Paper"
+   },
+   "code": "english_2",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 4
+  },
+  {
+   "id": "c08_math",
+   "name": {
+    "bn": "গণিত",
+    "en": "Mathematics"
+   },
+   "code": "math",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 5
+  },
+  {
+   "id": "c08_science",
+   "name": {
+    "bn": "বিজ্ঞান",
+    "en": "Science"
+   },
+   "code": "science",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 6
+  },
+  {
+   "id": "c08_bgs",
+   "name": {
+    "bn": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "en": "Bangladesh and Global Studies"
+   },
+   "code": "bgs",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 7
+  },
+  {
+   "id": "c08_ict",
+   "name": {
+    "bn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+    "en": "ICT"
+   },
+   "code": "ict",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 8
+  },
+  {
+   "id": "c08_agriculture",
+   "name": {
+    "bn": "কৃষিশিক্ষা",
+    "en": "Agriculture Studies"
+   },
+   "code": "agriculture",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 9
+  },
+  {
+   "id": "c08_home_science",
+   "name": {
+    "bn": "গার্হস্থ্য বিজ্ঞান",
+    "en": "Home Science"
+   },
+   "code": "home_science",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 10
+  },
+  {
+   "id": "c08_islam",
+   "name": {
+    "bn": "ইসলাম ও নৈতিক শিক্ষা",
+    "en": "Islam and Moral Education"
+   },
+   "code": "islam",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 11
+  },
+  {
+   "id": "c08_hindu",
+   "name": {
+    "bn": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "en": "Hindu Religion and Moral Education"
+   },
+   "code": "hindu",
+   "classLevels": [
+    8
+   ],
+   "groups": [],
+   "order": 12
+  },
+  {
+   "id": "ssc_bangla_1",
+   "name": {
+    "bn": "বাংলা ১ম পত্র",
+    "en": "Bangla 1st Paper"
+   },
+   "code": "bangla_1",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [],
+   "order": 1
+  },
+  {
+   "id": "ssc_bangla_2",
+   "name": {
+    "bn": "বাংলা ২য় পত্র",
+    "en": "Bangla 2nd Paper"
+   },
+   "code": "bangla_2",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [],
+   "order": 2
+  },
+  {
+   "id": "ssc_english_1",
+   "name": {
+    "bn": "ইংরেজি ১ম পত্র",
+    "en": "English 1st Paper"
+   },
+   "code": "english_1",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [],
+   "order": 3
+  },
+  {
+   "id": "ssc_english_2",
+   "name": {
+    "bn": "ইংরেজি ২য় পত্র",
+    "en": "English 2nd Paper"
+   },
+   "code": "english_2",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [],
+   "order": 4
+  },
+  {
+   "id": "ssc_math",
+   "name": {
+    "bn": "গণিত",
+    "en": "Mathematics"
+   },
+   "code": "math",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [],
+   "order": 5
+  },
+  {
+   "id": "ssc_ict",
+   "name": {
+    "bn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+    "en": "ICT"
+   },
+   "code": "ict",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [],
+   "order": 6
+  },
+  {
+   "id": "ssc_islam",
+   "name": {
+    "bn": "ইসলাম ও নৈতিক শিক্ষা",
+    "en": "Islam and Moral Education"
+   },
+   "code": "islam",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [],
+   "order": 7
+  },
+  {
+   "id": "ssc_hindu",
+   "name": {
+    "bn": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "en": "Hindu Religion and Moral Education"
+   },
+   "code": "hindu",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [],
+   "order": 8
+  },
+  {
+   "id": "ssc_physics",
+   "name": {
+    "bn": "পদার্থবিজ্ঞান",
+    "en": "Physics"
+   },
+   "code": "physics",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "science"
+   ],
+   "order": 9
+  },
+  {
+   "id": "ssc_chemistry",
+   "name": {
+    "bn": "রসায়ন",
+    "en": "Chemistry"
+   },
+   "code": "chemistry",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "science"
+   ],
+   "order": 10
+  },
+  {
+   "id": "ssc_biology",
+   "name": {
+    "bn": "জীববিজ্ঞান",
+    "en": "Biology"
+   },
+   "code": "biology",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "science"
+   ],
+   "order": 11
+  },
+  {
+   "id": "ssc_higher_math",
+   "name": {
+    "bn": "উচ্চতর গণিত",
+    "en": "Higher Mathematics"
+   },
+   "code": "higher_math",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "science"
+   ],
+   "order": 12
+  },
+  {
+   "id": "ssc_bgs",
+   "name": {
+    "bn": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "en": "Bangladesh and Global Studies"
+   },
+   "code": "bgs",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "science"
+   ],
+   "order": 13
+  },
+  {
+   "id": "ssc_history_world",
+   "name": {
+    "bn": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা",
+    "en": "History of Bangladesh and World Civilisation"
+   },
+   "code": "history_world",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 14
+  },
+  {
+   "id": "ssc_geography",
+   "name": {
+    "bn": "ভূগোল ও পরিবেশ",
+    "en": "Geography and Environment"
+   },
+   "code": "geography",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 15
+  },
+  {
+   "id": "ssc_civics",
+   "name": {
+    "bn": "পৌরনীতি ও নাগরিকতা",
+    "en": "Civics and Citizenship"
+   },
+   "code": "civics",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 16
+  },
+  {
+   "id": "ssc_economics",
+   "name": {
+    "bn": "অর্থনীতি",
+    "en": "Economics"
+   },
+   "code": "economics",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 17
+  },
+  {
+   "id": "ssc_accounting",
+   "name": {
+    "bn": "হিসাববিজ্ঞান",
+    "en": "Accounting"
+   },
+   "code": "accounting",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "business"
+   ],
+   "order": 18
+  },
+  {
+   "id": "ssc_finance_banking",
+   "name": {
+    "bn": "ফিন্যান্স ও ব্যাংকিং",
+    "en": "Finance and Banking"
+   },
+   "code": "finance_banking",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "business"
+   ],
+   "order": 19
+  },
+  {
+   "id": "ssc_business_ent",
+   "name": {
+    "bn": "ব্যবসায় উদ্যোগ",
+    "en": "Business Entrepreneurship"
+   },
+   "code": "business_ent",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "business"
+   ],
+   "order": 20
+  },
+  {
+   "id": "ssc_science",
+   "name": {
+    "bn": "বিজ্ঞান",
+    "en": "Science"
+   },
+   "code": "science",
+   "classLevels": [
+    9,
+    10
+   ],
+   "groups": [
+    "humanities",
+    "business"
+   ],
+   "order": 21
+  },
+  {
+   "id": "hsc_bangla_1",
+   "name": {
+    "bn": "বাংলা ১ম পত্র",
+    "en": "Bangla 1st Paper"
+   },
+   "code": "bangla_1",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [],
+   "order": 1
+  },
+  {
+   "id": "hsc_bangla_2",
+   "name": {
+    "bn": "বাংলা ২য় পত্র",
+    "en": "Bangla 2nd Paper"
+   },
+   "code": "bangla_2",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [],
+   "order": 2
+  },
+  {
+   "id": "hsc_english_1",
+   "name": {
+    "bn": "ইংরেজি ১ম পত্র",
+    "en": "English 1st Paper"
+   },
+   "code": "english_1",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [],
+   "order": 3
+  },
+  {
+   "id": "hsc_english_2",
+   "name": {
+    "bn": "ইংরেজি ২য় পত্র",
+    "en": "English 2nd Paper"
+   },
+   "code": "english_2",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [],
+   "order": 4
+  },
+  {
+   "id": "hsc_ict",
+   "name": {
+    "bn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+    "en": "ICT"
+   },
+   "code": "ict",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [],
+   "order": 5
+  },
+  {
+   "id": "hsc_physics",
+   "name": {
+    "bn": "পদার্থবিজ্ঞান",
+    "en": "Physics"
+   },
+   "code": "physics",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "science"
+   ],
+   "order": 6
+  },
+  {
+   "id": "hsc_chemistry",
+   "name": {
+    "bn": "রসায়ন",
+    "en": "Chemistry"
+   },
+   "code": "chemistry",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "science"
+   ],
+   "order": 7
+  },
+  {
+   "id": "hsc_biology",
+   "name": {
+    "bn": "জীববিজ্ঞান",
+    "en": "Biology"
+   },
+   "code": "biology",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "science"
+   ],
+   "order": 8
+  },
+  {
+   "id": "hsc_higher_math",
+   "name": {
+    "bn": "উচ্চতর গণিত",
+    "en": "Higher Mathematics"
+   },
+   "code": "higher_math",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "science"
+   ],
+   "order": 9
+  },
+  {
+   "id": "hsc_economics",
+   "name": {
+    "bn": "অর্থনীতি",
+    "en": "Economics"
+   },
+   "code": "economics",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 10
+  },
+  {
+   "id": "hsc_civics_gov",
+   "name": {
+    "bn": "পৌরনীতি ও সুশাসন",
+    "en": "Civics and Good Governance"
+   },
+   "code": "civics_gov",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 11
+  },
+  {
+   "id": "hsc_history",
+   "name": {
+    "bn": "ইতিহাস",
+    "en": "History"
+   },
+   "code": "history",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 12
+  },
+  {
+   "id": "hsc_islamic_history",
+   "name": {
+    "bn": "ইসলামের ইতিহাস ও সংস্কৃতি",
+    "en": "Islamic History and Culture"
+   },
+   "code": "islamic_history",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 13
+  },
+  {
+   "id": "hsc_geography_hsc",
+   "name": {
+    "bn": "ভূগোল",
+    "en": "Geography"
+   },
+   "code": "geography_hsc",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 14
+  },
+  {
+   "id": "hsc_logic",
+   "name": {
+    "bn": "যুক্তিবিদ্যা",
+    "en": "Logic"
+   },
+   "code": "logic",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 15
+  },
+  {
+   "id": "hsc_sociology",
+   "name": {
+    "bn": "সমাজবিজ্ঞান",
+    "en": "Sociology"
+   },
+   "code": "sociology",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 16
+  },
+  {
+   "id": "hsc_social_work",
+   "name": {
+    "bn": "সমাজকর্ম",
+    "en": "Social Work"
+   },
+   "code": "social_work",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "humanities"
+   ],
+   "order": 17
+  },
+  {
+   "id": "hsc_accounting",
+   "name": {
+    "bn": "হিসাববিজ্ঞান",
+    "en": "Accounting"
+   },
+   "code": "accounting",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "business"
+   ],
+   "order": 18
+  },
+  {
+   "id": "hsc_bom",
+   "name": {
+    "bn": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা",
+    "en": "Business Organisation and Management"
+   },
+   "code": "bom",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "business"
+   ],
+   "order": 19
+  },
+  {
+   "id": "hsc_fbi",
+   "name": {
+    "bn": "ফিন্যান্স, ব্যাংকিং ও বিমা",
+    "en": "Finance, Banking and Insurance"
+   },
+   "code": "fbi",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "business"
+   ],
+   "order": 20
+  },
+  {
+   "id": "hsc_pmm",
+   "name": {
+    "bn": "উৎপাদন ব্যবস্থাপনা ও বিপণন",
+    "en": "Production Management and Marketing"
+   },
+   "code": "pmm",
+   "classLevels": [
+    11,
+    12
+   ],
+   "groups": [
+    "business"
+   ],
+   "order": 21
+  }
+ ]
+}

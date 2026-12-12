@@ -3,7 +3,8 @@
 A Class 1–12 learning, examination and AI-tutor platform for students in Bangladesh.
 Bangla-first (English supported), built to run on free tiers.
 
-> **Status:** Phase 1 — architecture and repository setup. Not yet usable.
+> **Status:** Phase 3 — Android foundation (auth, profile, navigation, subject browsing) builds and passes CI.
+> Exams, AI tutor and admin dashboard are in progress.
 > See [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Features (planned)
@@ -33,6 +34,13 @@ Bangla-first (English supported), built to run on free tiers.
 - [Roadmap](docs/ROADMAP.md)
 - [Firestore schema](docs/FIRESTORE_SCHEMA.md)
 - [Firebase setup (বাংলা)](docs/FIREBASE_SETUP.md)
+- [Test report](docs/TEST_REPORT.md)
+
+## Building
+
+The Android app is built by GitHub Actions (`.github/workflows/android.yml`). Locally:
+put `google-services.json` in `android/app/`, then run `./gradlew :app:assembleDebug` from `android/`.
+Debug APKs from CI are available under each workflow run's **Artifacts** (`shikhi-debug-apk`).
 
 ## Security
 
