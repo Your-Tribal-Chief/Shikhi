@@ -114,6 +114,7 @@ class ChapterDetailViewModel @Inject constructor(
 
 private enum class ChapterTab(val label: Int) { LESSON(R.string.tab_lesson), MCQ(R.string.tab_mcq), WRITTEN(R.string.tab_written) }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun ChapterDetailScreen(
     onBack: () -> Unit,
