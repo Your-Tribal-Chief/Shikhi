@@ -69,7 +69,9 @@ jobs:
           for apk in app/build/outputs/apk/*/*.apk; do
             echo "Scanning $apk"
             rm -rf /tmp/apkscan && unzip -o -q "$apk" -d /tmp/apkscan
-            if grep -raoE "$PATTERN" /tmp/apkscan | cut -c1-120; then
+            matches=$(grep -raoE "$PATTERN" /tmp/apkscan | cut -c1-120 || true)
+            if [ -n "$matches" ]; then
+              echo "$matches"
               echo "::error::Secret-like content found in $apk"; found=1
             fi
           done
