@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shikhi</string>
+    <string name="app_tagline">Class 1–12 lessons, questions and exams — in one place</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_exams">Exams</string>
+    <string name="nav_tutor">AI Tutor</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="action_retry">Try again</string>
+    <string name="action_back">Back</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="or">or</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="error_title">Something went wrong</string>
+    <string name="error_check_connection">Check your internet connection and try again.</string>
+    <string name="error_profile_load">Couldn\'t load your profile</string>
+    <string name="error_save_failed">Couldn\'t save. Check your internet connection and try again.</string>
+    <string name="offline_cached">Offline — showing saved content</string>
+
+    <string name="class_label">Class %1$s</string>
+    <string name="group_science">Science</string>
+    <string name="group_humanities">Humanities</string>
+    <string name="group_business">Business Studies</string>
+
+    <string name="login_title">Sign in</string>
+    <string name="register_title">Create an account</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="field_confirm_password">Confirm password</string>
+    <string name="password_hint">At least 8 characters with letters and numbers</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="reset_sent">A password reset link has been sent to your email.</string>
+    <string name="action_login">Sign in</string>
+    <string name="action_register">Create account</string>
+    <string name="action_create_account">Create account</string>
+    <string name="action_google">Continue with Google</string>
+    <string name="no_account">No account?</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="auth_error_invalid">Incorrect email or password.</string>
+    <string name="auth_error_email_in_use">An account already exists with this email.</string>
+    <string name="auth_error_weak_password">Please choose a stronger password.</string>
+    <string name="auth_error_network">No internet connection. Try again.</string>
+    <string name="auth_error_too_many">Too many attempts. Please try again later.</string>
+    <string name="auth_error_unknown">Couldn\'t sign in. Try again.</string>
+
+    <string name="v_required">This field is required</string>
+    <string name="v_invalid_email">Enter a valid email</string>
+    <string name="v_password_short">Password must be at least 8 characters</string>
+    <string name="v_password_weak">Use both letters and numbers</string>
+    <string name="v_password_mismatch">Passwords don\'t match</string>
+    <string name="v_too_short">Too short</string>
+    <string name="v_too_long">Too long</string>
+    <string name="v_invalid_class">Choose a valid class</string>
+    <string name="v_group_required">Choose your group</string>
+    <string name="v_group_not_allowed">Groups don\'t apply to this class</string>
+
+    <string name="field_full_name">Full name</string>
+    <string name="field_display_name">Nickname (shown on leaderboards)</string>
+    <string name="display_name_hint">Your email and full name are never shown to others</string>
+    <string name="field_class">Which class are you in?</string>
+    <string name="field_group">Group</string>
+    <string name="field_institution">School / college name (optional)</string>
+    <string name="leaderboard_opt_in">Show me on leaderboards</string>
+    <string name="leaderboard_opt_in_hint">If off, others won\'t see your name or marks</string>
+    <string name="setup_title">Set up your profile</string>
+    <string name="setup_subtitle">Subjects and questions are shown for your class.</string>
+
+    <string name="home_greeting">Welcome, %1$s!</string>
+    <string name="home_today_title">Today\'s progress</string>
+    <string name="home_today_empty">No exams taken today yet. Start with a short practice!</string>
+    <string name="home_quick_actions">What would you like to do?</string>
+    <string name="home_action_learn">Subjects and chapters</string>
+    <string name="home_action_learn_desc">See all subjects for your class</string>
+    <string name="home_action_exam">Take an exam</string>
+    <string name="home_action_exam_desc">MCQ practice and model tests</string>
+    <string name="home_action_tutor">Ask the AI Tutor</string>
+    <string name="home_action_tutor_desc">Understand difficult topics simply</string>
+
+    <string name="learn_title">Learn — %1$s</string>
+    <string name="learn_empty_title">No subjects added yet</string>
+    <string name="learn_empty_message">Content will appear here once teachers add it.</string>
+    <string name="chapters_empty_title">No chapters in this subject yet</string>
+    <string name="chapter_number">Chapter %1$s</string>
+    <string name="chapter_content_soon">Lessons and questions for this chapter are coming soon</string>
+
+    <string name="exams_soon_message">Chapter MCQs, model tests and daily challenges will appear here.</string>
+    <string name="tutor_soon_message">Your Bangla-speaking AI teacher will be here soon.</string>
+
+    <string name="profile_stats_title">My statistics</string>
+    <string name="profile_stats_empty">Your marks, accuracy and streak will appear here once you take exams.</string>
+    <string name="action_edit_profile">Edit profile</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="language_bn">বাংলা</string>
+    <string name="language_en">English</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">Follow phone setting</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="sign_out_confirm_title">Sign out?</string>
+    <string name="sign_out_confirm_message">Saved study content on this phone will be cleared. It comes back when you sign in again.</string>
+</resources>

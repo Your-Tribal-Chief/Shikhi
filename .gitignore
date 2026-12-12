@@ -58,3 +58,6 @@ __pycache__/
 venv/
 content-pipeline/work/
 content-pipeline/downloads/
+
+# Firebase Android config is injected by CI from a secret
+android/app/google-services.json

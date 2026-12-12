@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Open book with a rising spark: learning. 108dp adaptive-icon canvas, safe zone 66dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- left page -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,44 C48,39 40,37 32,38 L32,70 C40,69 48,71 54,76 Z" />
+    <!-- right page -->
+    <path
+        android:fillColor="#FFDEE0FF"
+        android:pathData="M54,44 C60,39 68,37 76,38 L76,70 C68,69 60,71 54,76 Z" />
+    <!-- spark -->
+    <path
+        android:fillColor="#FFFFB870"
+        android:pathData="M54,24 L56.5,31 L63.5,33.5 L56.5,36 L54,43 L51.5,36 L44.5,33.5 L51.5,31 Z" />
+</vector>

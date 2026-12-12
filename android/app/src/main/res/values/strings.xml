@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default language: Bangla. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="bn">
+    <string name="app_name">শিখি</string>
+    <string name="app_tagline">ক্লাস ১–১২ এর পড়া, প্রশ্ন আর পরীক্ষা — এক জায়গায়</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_learn">পড়া</string>
+    <string name="nav_exams">পরীক্ষা</string>
+    <string name="nav_tutor">AI টিউটর</string>
+    <string name="nav_profile">প্রোফাইল</string>
+
+    <!-- Common -->
+    <string name="action_retry">আবার চেষ্টা করো</string>
+    <string name="action_back">ফিরে যাও</string>
+    <string name="action_refresh">রিফ্রেশ</string>
+    <string name="action_continue">এগিয়ে যাও</string>
+    <string name="action_save">সংরক্ষণ করো</string>
+    <string name="action_cancel">বাতিল</string>
+    <string name="action_sign_out">লগআউট</string>
+    <string name="or">অথবা</string>
+    <string name="coming_soon">শীঘ্রই আসছে</string>
+    <string name="error_title">কিছু একটা সমস্যা হয়েছে</string>
+    <string name="error_check_connection">ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।</string>
+    <string name="error_profile_load">প্রোফাইল লোড করা যায়নি</string>
+    <string name="error_save_failed">সংরক্ষণ করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।</string>
+    <string name="offline_cached">অফলাইন — আগে সংরক্ষিত তথ্য দেখানো হচ্ছে</string>
+
+    <!-- Classes and groups -->
+    <string name="class_label">শ্রেণি %1$s</string>
+    <string name="group_science">বিজ্ঞান</string>
+    <string name="group_humanities">মানবিক</string>
+    <string name="group_business">ব্যবসায় শিক্ষা</string>
+
+    <!-- Auth -->
+    <string name="login_title">লগইন করো</string>
+    <string name="register_title">নতুন অ্যাকাউন্ট খোলো</string>
+    <string name="field_email">ইমেইল</string>
+    <string name="field_password">পাসওয়ার্ড</string>
+    <string name="field_confirm_password">পাসওয়ার্ড আবার লেখো</string>
+    <string name="password_hint">কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা দুটোই থাকবে</string>
+    <string name="show_password">পাসওয়ার্ড দেখাও</string>
+    <string name="hide_password">পাসওয়ার্ড লুকাও</string>
+    <string name="forgot_password">পাসওয়ার্ড ভুলে গেছ?</string>
+    <string name="reset_sent">পাসওয়ার্ড রিসেটের লিংক তোমার ইমেইলে পাঠানো হয়েছে।</string>
+    <string name="action_login">লগইন</string>
+    <string name="action_register">অ্যাকাউন্ট খোলো</string>
+    <string name="action_create_account">অ্যাকাউন্ট তৈরি করো</string>
+    <string name="action_google">Google দিয়ে চালিয়ে যাও</string>
+    <string name="no_account">অ্যাকাউন্ট নেই?</string>
+    <string name="have_account">আগে থেকেই অ্যাকাউন্ট আছে?</string>
+    <string name="auth_error_invalid">ইমেইল বা পাসওয়ার্ড সঠিক নয়।</string>
+    <string name="auth_error_email_in_use">এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে।</string>
+    <string name="auth_error_weak_password">পাসওয়ার্ডটি আরও শক্তিশালী করো।</string>
+    <string name="auth_error_network">ইন্টারনেট সংযোগ নেই। আবার চেষ্টা করো।</string>
+    <string name="auth_error_too_many">অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করো।</string>
+    <string name="auth_error_unknown">লগইন করা যায়নি। আবার চেষ্টা করো।</string>
+
+    <!-- Validation -->
+    <string name="v_required">এই ঘরটি পূরণ করো</string>
+    <string name="v_invalid_email">সঠিক ইমেইল লেখো</string>
+    <string name="v_password_short">পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে</string>
+    <string name="v_password_weak">পাসওয়ার্ডে অক্ষর ও সংখ্যা দুটোই রাখো</string>
+    <string name="v_password_mismatch">দুটি পাসওয়ার্ড মেলেনি</string>
+    <string name="v_too_short">আরেকটু বড় করে লেখো</string>
+    <string name="v_too_long">লেখাটি অনেক বড় হয়ে গেছে</string>
+    <string name="v_invalid_class">সঠিক শ্রেণি বেছে নাও</string>
+    <string name="v_group_required">তোমার বিভাগ বেছে নাও</string>
+    <string name="v_group_not_allowed">এই শ্রেণিতে বিভাগ প্রযোজ্য নয়</string>
+
+    <!-- Profile form -->
+    <string name="field_full_name">পূর্ণ নাম</string>
+    <string name="field_display_name">ডাকনাম (লিডারবোর্ডে দেখাবে)</string>
+    <string name="display_name_hint">তোমার ইমেইল বা পূর্ণ নাম কাউকে দেখানো হবে না</string>
+    <string name="field_class">তুমি কোন শ্রেণিতে পড়ো?</string>
+    <string name="field_group">বিভাগ</string>
+    <string name="field_institution">শিক্ষাপ্রতিষ্ঠানের নাম (ঐচ্ছিক)</string>
+    <string name="leaderboard_opt_in">লিডারবোর্ডে আমাকে দেখাও</string>
+    <string name="leaderboard_opt_in_hint">বন্ধ করলে অন্যরা তোমার নাম ও নম্বর দেখতে পাবে না</string>
+    <string name="setup_title">তোমার প্রোফাইল সাজাও</string>
+    <string name="setup_subtitle">তোমার শ্রেণি অনুযায়ী বিষয় ও প্রশ্ন দেখানো হবে।</string>
+
+    <!-- Home -->
+    <string name="home_greeting">স্বাগতম, %1$s!</string>
+    <string name="home_today_title">আজকের অগ্রগতি</string>
+    <string name="home_today_empty">আজ এখনো কোনো পরীক্ষা দাওনি। একটা ছোট অনুশীলন দিয়ে শুরু করো!</string>
+    <string name="home_quick_actions">কী করতে চাও?</string>
+    <string name="home_action_learn">বিষয় ও অধ্যায়</string>
+    <string name="home_action_learn_desc">তোমার শ্রেণির সব বিষয় দেখো</string>
+    <string name="home_action_exam">পরীক্ষা দাও</string>
+    <string name="home_action_exam_desc">MCQ অনুশীলন ও মডেল টেস্ট</string>
+    <string name="home_action_tutor">AI টিউটরকে জিজ্ঞেস করো</string>
+    <string name="home_action_tutor_desc">কঠিন বিষয় সহজ করে বুঝে নাও</string>
+
+    <!-- Learn -->
+    <string name="learn_title">পড়া — %1$s</string>
+    <string name="learn_empty_title">এখনো কোনো বিষয় যোগ করা হয়নি</string>
+    <string name="learn_empty_message">শিক্ষকরা কনটেন্ট যোগ করলে এখানে দেখা যাবে।</string>
+    <string name="chapters_empty_title">এই বিষয়ে এখনো কোনো অধ্যায় নেই</string>
+    <string name="chapter_number">অধ্যায় %1$s</string>
+    <string name="chapter_content_soon">এই অধ্যায়ের পাঠ ও প্রশ্ন শীঘ্রই যুক্ত হবে</string>
+
+    <!-- Exams and tutor -->
+    <string name="exams_soon_message">অধ্যায়ভিত্তিক MCQ, মডেল টেস্ট আর ডেইলি চ্যালেঞ্জ এখানে আসবে।</string>
+    <string name="tutor_soon_message">তোমার বাংলা ভাষী AI শিক্ষক খুব শীঘ্রই এখানে থাকবে।</string>
+
+    <!-- Profile and settings -->
+    <string name="profile_stats_title">আমার পরিসংখ্যান</string>
+    <string name="profile_stats_empty">পরীক্ষা দেওয়া শুরু করলে তোমার নম্বর, নির্ভুলতা আর ধারাবাহিকতা এখানে দেখাবে।</string>
+    <string name="action_edit_profile">প্রোফাইল সম্পাদনা</string>
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_bn">বাংলা</string>
+    <string name="language_en">English</string>
+    <string name="settings_theme">থিম</string>
+    <string name="theme_system">ফোনের সেটিং অনুযায়ী</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_dark">ডার্ক</string>
+    <string name="sign_out_confirm_title">লগআউট করবে?</string>
+    <string name="sign_out_confirm_message">এই ফোনে সংরক্ষিত পাঠ্য তথ্য মুছে যাবে। আবার লগইন করলে ফিরে পাবে।</string>
+</resources>

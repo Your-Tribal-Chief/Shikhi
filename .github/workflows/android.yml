@@ -1,0 +1,95 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  pull_request:
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Write google-services.json from secret
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::GOOGLE_SERVICES_JSON secret is missing"; exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          jq -e '.project_info.project_id' app/google-services.json > /dev/null
+
+      - name: Unit tests
+        run: ./gradlew --stacktrace :app:testDebugUnitTest
+
+      - name: Lint
+        run: ./gradlew :app:lintDebug
+
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug
+
+      - name: Assemble release (unsigned, R8)
+        run: ./gradlew :app:assembleRelease
+
+      - name: Check APK for secrets
+        run: |
+          set -e
+          for apk in app/build/outputs/apk/*/*.apk; do
+            echo "Scanning $apk"
+            unzip -o -q "$apk" -d /tmp/apkscan
+            if grep -rIl --binary-files=text -E 'gsk_[A-Za-z0-9]{20,}|BEGIN PRIVATE KEY' /tmp/apkscan; then
+              echo "::error::Secret-like content found in $apk"; exit 1
+            fi
+            rm -rf /tmp/apkscan
+          done
+          echo "No secrets found in APKs."
+
+      - name: APK info
+        run: |
+          AAPT=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)aapt2
+          for apk in app/build/outputs/apk/*/*.apk; do
+            echo "== $apk ($(du -h "$apk" | cut -f1))"
+            $AAPT dump badging "$apk" | grep -E "^package:|sdkVersion|targetSdkVersion|application-label:" || true
+          done
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shikhi-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-reports
+          path: |
+            android/app/build/reports/
+            android/app/build/test-results/
+          retention-days: 14
