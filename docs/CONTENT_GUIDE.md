@@ -70,5 +70,14 @@ answers (`উত্তর: গ`) and answer tables (`১.গ ২.ক ৩.খ`), 
 existing questions, and legacy ANSI-font (Bijoy/SutonnyMJ) text, which must be converted or OCR'd.
 Every item is `review: pending` and flagged `answer_unverified`.
 
+### Running ingestion in GitHub Actions
+Actions → **Ingest source** → Run workflow, with the PDF URL (must be on an allowlisted domain), subject,
+chapter, title and optional page range. The output (review JSON + extracted text) is pushed to a branch
+`ingest/<chapter>[-p<pages>]`. PDFs without a text layer (e.g. the NCTB 2026 books) are OCR'd automatically
+with Tesseract (`ben+eng`); OCR'd items are flagged `ocr` and need careful correction.
+
+Legacy Bijoy/SutonnyMJ text is converted to Unicode automatically (`converted_from_legacy`); items containing
+glyphs the converter does not know are flagged `conversion_partial`.
+
 Respect each site's terms and licence. Do not import copyrighted guidebooks or paid question banks;
 store a reference in `content_sources` instead.

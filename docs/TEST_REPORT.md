@@ -1,6 +1,6 @@
 # Test Report
 
-Updated: 2026-12-13 · Commit range: Phase 1–4
+Updated: 2026-12-16 · Commit range: Phase 1–4 + limitation fixes
 
 All builds and tests run on GitHub Actions (the development workspace cannot reach Google's
 Maven/SDK servers).
@@ -53,10 +53,34 @@ admin-only config, append-only admin logs, report spoofing blocked, default deny
 
 Bug fixed: pipeline swallowed the last question when an answer table followed it; Android compile error from an experimental Material API (opted in).
 
+## Limitation fixes (2026-12-16)
+
+| Area | Change | Verified by |
+|---|---|---|
+| Math notation | `$…$` LaTeX subset (powers, subscripts, \frac, \sqrt, Greek, operators, accents) rendered as styled text in lessons, questions, options, explanations and written answers | 6 new unit tests (`MathFormatTest`) ✅ |
+| Legacy Bangla fonts | Own Bijoy/SutonnyMJ → Unicode converter (letters, vowel signs with reordering, reph, common conjuncts); unconverted glyphs counted and flagged `conversion_partial` | 13 converter/parser tests ✅ (pipeline total 25) |
+| Scanned PDFs | OCR fallback (Tesseract `ben+eng`) when a PDF has no usable text layer | Real run on the NCTB 2026 Physics book ✅ |
+| Ingestion where sources are reachable | `ingest-source.yml` runs fetch → OCR/extract → parse in GitHub Actions and pushes `ingest/<chapter>` review branches | 3 real runs ✅ |
+| Offline practice sync | Results upload to `users/{uid}/practice_results` (always `verified: false`), retried on next sign-in; create-only rule respected | Unit test for rule-permitted fields ✅ |
+| Removed content | Items deleted from the repo are archived (hidden), never hard-deleted | Content test ✅ (13/13) |
+| Google Sign-In on CI builds | CI signs debug/release with a shared key from secrets and prints SHA-1/SHA-256 | Needs owner to add the key secrets |
+| On-device check | Emulator smoke test: install, launch, no crash, Bangla login screen in UI hierarchy, screenshot | API 30 emulator ✅ |
+
+### Findings from the official NCTB 2026 Physics textbook
+- The PDF has no usable text layer (≈800 characters for the whole book), so OCR is required.
+- Its table of contents lists **13 chapters**; the earlier 14-chapter draft list was wrong in several titles.
+  The chapter list was corrected and published with the NCTB source link; the old chapter 14 is archived.
+- Chapter 1 exercises (MCQ, creative, short questions) were OCR'd into a review branch. The textbook prints no
+  answers, so every item is flagged `missing_answer`; nothing was published.
+
+Bugs found and fixed: downloaded PDFs without a `.pdf` extension were read as text; the first Compose
+instrumented test hung waiting for UI idleness (replaced with a time-bounded adb smoke test).
+
 ## Not yet tested (known gaps)
-- Mathematical notation uses Unicode (10⁻⁶, MLT⁻²); LaTeX rendering is not implemented yet.
-- Legacy ANSI Bangla (Bijoy/SutonnyMJ) PDFs are detected and flagged but not converted.
-- Removing an item from the repository does not yet delete its Firestore document.
+- Math rendering covers common notation only (no matrices, multi-line equations or true stacked fractions).
+- The Bijoy converter covers common glyphs; rarer conjunct glyphs are flagged for manual correction.
+- Bangla OCR quality is moderate; OCR'd items need careful human correction.
+- Emulator test covers launch and the login screen; signed-in flows still need a test account.
 - On-device / emulator UI tests (registration, login, navigation) — planned for Phase 9–10.
 - Google Sign-In on CI-built APKs: each CI run uses a fresh debug keystore, so its SHA-1 is not
   registered in Firebase. Email/Password works; Google Sign-In needs a fixed signing key (Phase 10).
