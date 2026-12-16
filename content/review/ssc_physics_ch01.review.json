@@ -1,0 +1,66 @@
+{
+ "subjectId": "ssc_physics",
+ "chapterId": "ssc_physics_ch01",
+ "note": "Pipeline output. Nothing here is verified. Fix flagged items, then set review to {method: human, by, at} only after checking every answer against an authoritative source.",
+ "questions": [
+  {
+   "id": "ssc_physics_ch01_x001",
+   "text": {
+    "bn": "০২ সময় ( ) বাদে অন্য : /ংবসরপড়ষড়হ.০০১ ৭ ৭ ৭ তরল (      )(          ) ১ ধঃস ও হয়তো ঘটে রি� প, ঈ হ হ হ হ"
+   },
+   "options": [],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন)",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 1,
+    "confidence": 0.3,
+    "flags": [
+     "converted_from_legacy",
+     "missing_answer",
+     "option_count_0",
+     "answer_unverified"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x002",
+   "text": {
+    "bn": "১.২ এবং যাওয়ার যাওয়ার রশি¥ , , , র র য় ণ ইলেকট্রন ইলেকট্রন মহাকর্ষ মহাকর্ষ ণ ১০৮ ১০২০ ১০৮ ;"
+   },
+   "options": [],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন)",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 9,
+    "confidence": 0.1,
+    "flags": [
+     "converted_from_legacy",
+     "conversion_partial",
+     "missing_answer",
+     "option_count_0",
+     "answer_unverified"
+    ]
+   }
+  }
+ ]
+}
