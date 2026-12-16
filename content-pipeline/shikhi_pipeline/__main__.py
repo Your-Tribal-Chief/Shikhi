@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from .dedupe import find_duplicate
-from .extract import extract_text
+from .extract import extract_text_info
 from .fetch import fetch, load_allowlist
 from .parse_mcq import parse_mcqs
 
@@ -67,13 +67,14 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--out", required=True)
     g.add_argument("--pages", default=None, help="PDF page range, e.g. 12-30")
     g.add_argument("--text-out", default=None, help="also save the (converted) extracted text")
+    g.add_argument("--ocr", choices=["auto", "always", "never"], default="auto")
 
     a = ap.parse_args(argv)
     if a.cmd == "fetch":
         print(json.dumps(fetch(a.url, load_allowlist(a.allowlist), a.out), ensure_ascii=False, indent=1))
         return 0
 
-    text = extract_text(a.input, a.pages)
+    text, used_ocr = extract_text_info(a.input, a.pages, a.ocr)
     if a.text_out:
         from .bijoy import bijoy_to_unicode
         from .text import looks_like_legacy_bangla
@@ -85,6 +86,10 @@ def main(argv: list[str] | None = None) -> int:
     if a.source_url:
         source["url"] = a.source_url
     items = build_review_items(parsed, a.chapter, source, existing_questions(Path(a.content_root)), a.start)
+    if used_ocr:
+        for item in items:
+            item["pipeline"]["flags"].append("ocr")
+            item["pipeline"]["confidence"] = round(max(item["pipeline"]["confidence"] - 0.2, 0.0), 2)
     review = {
         "subjectId": a.subject,
         "chapterId": a.chapter,
@@ -94,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     Path(a.out).write_text(json.dumps(review, ensure_ascii=False, indent=1), encoding="utf-8")
     flagged = sum(1 for i in items if len(i["pipeline"]["flags"]) > 1)
+    print(f"text: {len(text)} chars, OCR used: {used_ocr}")
     print(f"parsed {len(items)} MCQs ({flagged} need attention beyond answer verification) -> {a.out}")
     return 0
 

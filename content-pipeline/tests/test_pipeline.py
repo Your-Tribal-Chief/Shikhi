@@ -127,3 +127,10 @@ def test_pdf_detected_by_header(tmp_path):
     g = tmp_path / "notes.txt"
     g.write_text("১. প্রশ্ন", encoding="utf-8")
     assert not is_pdf(g)
+
+
+def test_needs_ocr_for_empty_text_layer():
+    from shikhi_pipeline.extract import needs_ocr
+    assert needs_ocr("১.০২\n\n৭\n", page_count=10)
+    assert not needs_ocr("ক" * 2000, page_count=10)
+    assert not needs_ocr("", page_count=0)

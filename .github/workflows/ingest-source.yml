@@ -21,6 +21,11 @@ on:
         description: Optional page range to keep, e.g. 12-30 (1-based, inclusive)
         required: false
         default: ''
+      ocr:
+        description: OCR mode (auto = only when the PDF has no usable text layer)
+        type: choice
+        options: [auto, always, never]
+        default: auto
 
 permissions:
   contents: write
@@ -35,6 +40,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r content-pipeline/requirements.txt
+      - name: Install OCR tools (Tesseract + Bangla model, poppler)
+        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr tesseract-ocr-ben poppler-utils
       - name: Validate inputs
         env:
           SUBJECT: ${{ inputs.subject }}
@@ -60,20 +67,23 @@ jobs:
           TITLE: ${{ inputs.source_title }}
           URL: ${{ inputs.url }}
           PAGES: ${{ inputs.pages }}
+          OCR: ${{ inputs.ocr }}
           SRC: ${{ steps.fetch.outputs.path }}
         run: |
           mkdir -p ../content/review
-          python -m shikhi_pipeline ingest --input "$SRC" ${PAGES:+--pages "$PAGES"} \
+          python -m shikhi_pipeline ingest --input "$SRC" ${PAGES:+--pages "$PAGES"} --ocr "${OCR:-auto}" \
             --subject "$SUBJECT" --chapter "$CHAPTER" --source-title "$TITLE" --source-url "$URL" \
             --content-root ../content/subjects --out "../content/review/${CHAPTER}.review.json" \
             --text-out "../content/review/${CHAPTER}.extracted.txt"
       - name: Push review branch
         env:
           CHAPTER: ${{ inputs.chapter }}
+          PAGES: ${{ inputs.pages }}
         run: |
           git config user.name "shikhi-ingest-bot"
           git config user.email "actions@users.noreply.github.com"
-          git checkout -b "ingest/${CHAPTER}"
+          BRANCH="ingest/${CHAPTER}${PAGES:+-p$PAGES}"
+          git checkout -b "$BRANCH"
           git add content/review
           git commit -m "content(review): pipeline output for ${CHAPTER} (unverified)"
-          git push -f origin "ingest/${CHAPTER}"
+          git push -f origin "$BRANCH"
