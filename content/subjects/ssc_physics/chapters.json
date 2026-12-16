@@ -8,19 +8,21 @@
   "board": "NCTB",
   "academicYear": 2026
  },
- "note": "Chapters 2–14 are listed from the editor's knowledge of the 2012-curriculum SSC Physics textbook and must be checked against the NCTB 2026 book before publishing.",
+ "note": "Chapter list verified against the table of contents of the NCTB 2026 SSC Physics textbook (Bangla version). The book is a 2024 revision based on the 2012 curriculum.",
  "chapters": [
   {
    "id": "ssc_physics_ch01",
    "number": 1,
    "title": {
-    "bn": "ভৌত রাশি ও পরিমাপ",
-    "en": "Physical Quantities and Measurement"
+    "bn": "ভৌত রাশি এবং তাদের পরিমাপ",
+    "en": "Physical Quantities and Their Measurement"
    },
+   "bookPage": 1,
    "review": {
     "method": "source_check",
     "by": "claude",
-    "url": "https://www.teachers.gov.bd/content/details/1727180"
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
@@ -30,8 +32,12 @@
     "bn": "গতি",
     "en": "Motion"
    },
+   "bookPage": 32,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
@@ -41,8 +47,12 @@
     "bn": "বল",
     "en": "Force"
    },
+   "bookPage": 62,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
@@ -52,8 +62,12 @@
     "bn": "কাজ, ক্ষমতা ও শক্তি",
     "en": "Work, Power and Energy"
    },
+   "bookPage": 98,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
@@ -63,19 +77,27 @@
     "bn": "পদার্থের অবস্থা ও চাপ",
     "en": "States of Matter and Pressure"
    },
+   "bookPage": 127,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
    "id": "ssc_physics_ch06",
    "number": 6,
    "title": {
-    "bn": "বস্তুর উপর তাপের প্রভাব",
+    "bn": "বস্তুর ওপর তাপের প্রভাব",
     "en": "Effect of Heat on Matter"
    },
+   "bookPage": 159,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
@@ -85,8 +107,12 @@
     "bn": "তরঙ্গ ও শব্দ",
     "en": "Waves and Sound"
    },
+   "bookPage": 186,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
@@ -96,8 +122,12 @@
     "bn": "আলোর প্রতিফলন",
     "en": "Reflection of Light"
    },
+   "bookPage": 210,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
@@ -107,64 +137,77 @@
     "bn": "আলোর প্রতিসরণ",
     "en": "Refraction of Light"
    },
+   "bookPage": 241,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
    "id": "ssc_physics_ch10",
    "number": 10,
    "title": {
-    "bn": "স্থির তড়িৎ",
+    "bn": "স্থির বিদ্যুৎ",
     "en": "Static Electricity"
    },
+   "bookPage": 270,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
    "id": "ssc_physics_ch11",
    "number": 11,
    "title": {
-    "bn": "চল তড়িৎ",
+    "bn": "চল বিদ্যুৎ",
     "en": "Current Electricity"
    },
+   "bookPage": 298,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
    "id": "ssc_physics_ch12",
    "number": 12,
    "title": {
-    "bn": "তড়িতের চৌম্বক ক্রিয়া",
+    "bn": "বিদ্যুতের চৌম্বক ক্রিয়া",
     "en": "Magnetic Effects of Current"
    },
+   "bookPage": 329,
    "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   },
   {
    "id": "ssc_physics_ch13",
    "number": 13,
    "title": {
-    "bn": "আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স",
-    "en": "Modern Physics and Electronics"
+    "bn": "তেজস্ক্রিয়তা ও ইলেকট্রনিকস",
+    "en": "Radioactivity and Electronics"
    },
+   "bookPage": 346,
    "review": {
-    "method": "pending"
-   }
-  },
-  {
-   "id": "ssc_physics_ch14",
-   "number": 14,
-   "title": {
-    "bn": "জীবন বাঁচাতে পদার্থবিজ্ঞান",
-    "en": "Physics to Save Life"
-   },
-   "review": {
-    "method": "pending"
+    "method": "source_check",
+    "by": "claude",
+    "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "note": "Table of contents of the official NCTB 2026 Bangla-version textbook (OCR of PDF page 5), linked from this NCTB page"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "পদার্থবিজ্ঞান, নবম-দশম শ্রেণি (২০২৬), জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড",
+  "url": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612"
+ }
 }
