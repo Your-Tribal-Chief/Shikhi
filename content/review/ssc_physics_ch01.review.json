@@ -1,0 +1,459 @@
+{
+ "subjectId": "ssc_physics",
+ "chapterId": "ssc_physics_ch01",
+ "note": "Pipeline output. Nothing here is verified. Fix flagged items, then set review to {method: human, by, at} only after checking every answer against an authoritative source.",
+ "questions": [
+  {
+   "id": "ssc_physics_ch01_x001",
+   "text": {
+    "bn": "625 cm? থেকে 200 cm? হচ্ছে 200 cm? — 149.625 cm? = 50.375 cm? 200 cm? থেকে 259.875 cm? হচ্ছে 259.875 cm? _ 200 cm? = 59.875 cm? আমরা বড়টি নিই: অর্থাৎ চূড়ান্ত ত্রুটি 59.875 cm? আপেক্ষিক ত্রুটি: 59.875 cm3/200 cm? x 100% = 29.9375% = 30% ===== page 034 ===== ভৌত রাশি এবং তাদের পরিমাপ Qs aera পরশ সঠিক উত্তরটির পাশে টিক (২) fox দাও:"
+   },
+   "options": [],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 149,
+    "confidence": 0.2,
+    "flags": [
+     "missing_answer",
+     "option_count_0",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x002",
+   "text": {
+    "bn": "কোয়ান্টাম তত্ব প্রথম কে প্রদান করেন?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "প্ল্যাঙ্ক"
+    },
+    {
+     "key": "b",
+     "bn": "আইনস্টাইন"
+    },
+    {
+     "key": "c",
+     "bn": "রাদারফোর্ড"
+    },
+    {
+     "key": "d",
+     "bn": "হাইজেনবার্"
+    }
+   ],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 1,
+    "confidence": 0.5,
+    "flags": [
+     "missing_answer",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x003",
+   "text": {
+    "bn": "বোজন কার নাম থেকে এসেছে?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "জগদীশচন্দ্র বসু"
+    },
+    {
+     "key": "b",
+     "bn": "সুভাষচন্দ্র বসু"
+    },
+    {
+     "key": "c",
+     "bn": "সত্যেন্দ্রনাথ বসু"
+    },
+    {
+     "key": "d",
+     "bn": "শরৎচন্দ্র বসু"
+    },
+    {
+     "key": "a",
+     "bn": "ভর"
+    },
+    {
+     "key": "b",
+     "bn": "তাপ"
+    },
+    {
+     "key": "c",
+     "bn": "তড়িৎ প্রবাহ"
+    },
+    {
+     "key": "d",
+     "bn": "পদার্থের পরিমাণ ২৯ ===== page 035 ===== ৩০ পদার্থবিজ্ঞান"
+    }
+   ],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 2,
+    "confidence": 0.2,
+    "flags": [
+     "missing_answer",
+     "option_count_8",
+     "duplicate_option_labels",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x004",
+   "text": {
+    "bn": "একটি NOH স্লাইড ক্যালিপার্সে স্থাপনের পর যে পাঠ পাওয়া গেল তা হচ্ছে প্রধান স্কেল পাঠ 4 ০, ভার্নিয়ার সমপাতন ? এবং ভার্নিয়ার ধুবক 0.1 mm, দণ্ডটির দৈর্ঘ্য কত?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "4.07 cm (2) 4.7 cm"
+    },
+    {
+     "key": "c",
+     "bn": "4.07 cm"
+    },
+    {
+     "key": "d",
+     "bn": "4.7 mm নিচের তথ্য ও চিত্র থেকে ৫ এবং ৬ নম্বর প্রশ্নের উত্তর দাও: রফিক স্কেল দিয়ে একটি পেন্সিলের দৈর্ঘ্য 15 cm পরিমাপ করল। [দৈর্ঘ্য মাপার চুড়ান্ত ত্ুটি 0.5 cm]"
+    }
+   ],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 8,
+    "confidence": 0.2,
+    "flags": [
+     "missing_answer",
+     "option_count_3",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x005",
+   "text": {
+    "bn": "রফিকের দৈর্ঘ্য পরিমাপের আপেক্ষিক ত্রুটি কত?"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "15.5%"
+    },
+    {
+     "key": "b",
+     "bn": "14.5%"
+    },
+    {
+     "key": "c",
+     "bn": "3.44%"
+    },
+    {
+     "key": "d",
+     "bn": "3.33%"
+    }
+   ],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 5,
+    "confidence": 0.5,
+    "flags": [
+     "missing_answer",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x006",
+   "text": {
+    "bn": "ক ও খ চিত্রের আয়তনের অনুপাত: 6 cm"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "1 : 0.673 (2) 1 : 0.0673 adi"
+    },
+    {
+     "key": "c",
+     "bn": "1 : 0.763"
+    },
+    {
+     "key": "a",
+     "bn": ""
+    },
+    {
+     "key": "b",
+     "bn": ""
+    },
+    {
+     "key": "d",
+     "bn": "1 : 0.637 চিত্র১.১৩ : একটি ব্লক এবং একটি গোলক। ===== page 036 ===== ভৌত রাশি এবং তাদের পরিমাপ ৩১ @ wre"
+    }
+   ],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 6,
+    "confidence": 0.2,
+    "flags": [
+     "missing_answer",
+     "option_count_5",
+     "duplicate_option_labels",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x007",
+   "text": {
+    "bn": "রাশেদ তার সদ্য কেনা স্কেল দিয়ে পেনসিলের দৈর্ঘ্য মেপে বলল, পেনসিলটির দৈর্ঘ্য 11.73 cm! তার বন্ধু সুজন বলল এই পরিমাপ সঠিক না-ও হতে পারে। রাশেদ বলল যে এই স্কেল দিয়ে কয়েকবার পরিমাপ করে একই ফল পেয়েছে। তারা শিক্ষকের কাছে গেলে শিক্ষক তাদের 0.005 cm ভার্নিয়ার ধুবকবিশিষ্ট ভার্নিয়ার স্কেল ব্যবহার করতে বললেন। রাশেদ ভার্নিয়ার স্কেলের সাহায্যে সঠিক দৈর্ঘ্য পরিমাপ করল। প্রধান স্কেলের ক্ষুদ্রতম এক ভাগের মান 1 mm FA"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "ভার্নিয়ার ধুবক কী?"
+    },
+    {
+     "key": "b",
+     "bn": "কোনো রাশির পরিমাণ প্রকাশ করতে এককের প্রয়োজন হয় কেন?"
+    },
+    {
+     "key": "c",
+     "bn": "ব্যবহৃত ভার্নিয়ার স্কেলের এক ভাগ প্রধান স্কেলের কত ভাগের সমান নির্ণয় করো।"
+    },
+    {
+     "key": "d",
+     "bn": "রাশেদের প্রথম দৈর্ঘ্য পরিমাপ সঠিক পরিমাপের সাথে সংগতিপূর্ণ ছিল না যুস্তি সহকারে লেখো।"
+    }
+   ],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 1,
+    "confidence": 0.5,
+    "flags": [
+     "missing_answer",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x008",
+   "text": {
+    "bn": "বিজ্ঞান শিক্ষক রশিদ সাহেব পদার্থবিজ্ঞান ক্লাসে ছাত্র-ছাত্রীদের একটি বাক্স এবং একটি রুলার দিয়ে বাক্সটির আয়তন নির্ণয় করতে বললেন। ছাত্র-ছাত্রীরা লক্ষ করল, রুলারে শুধু cm পর্যন্ত মাপা A ছাত্র-ছাত্রীরা রুলার দিয়ে বাঝ্সটির দৈর্ঘ্য, প্রস্থ এবং উচ্চতা হিসেবে যথাক্রমে 20 cm, 15 cm এবং 10 cm পেল।"
+   },
+   "options": [
+    {
+     "key": "a",
+     "bn": "মাত্রা কী?"
+    },
+    {
+     "key": "b",
+     "bn": "ওজন ও ভর কেন একই ধরনের রাশি নয়?"
+    },
+    {
+     "key": "c",
+     "bn": "বাক্সটির আয়তন পরিমাপে আপেক্ষিক ত্রুটি কত শতাংশ নির্ণয় করো।"
+    },
+    {
+     "key": "d",
+     "bn": "এই রুলারটি বইয়ের ক্ষেত্রফল মাপার জন্য ঠিক আছে, কিন্তু ঘরের ক্ষেত্রফল মাপার জন্য ঠিক নেই, Cele বিশ্লেষণ করো। সংক্ষিপ্ত উত্তর প্রশ্ন"
+    }
+   ],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 2,
+    "confidence": 0.5,
+    "flags": [
+     "missing_answer",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x009",
+   "text": {
+    "bn": "রাশি বলতে কী বোঝায়?"
+   },
+   "options": [],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 1,
+    "confidence": 0.2,
+    "flags": [
+     "missing_answer",
+     "option_count_0",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x010",
+   "text": {
+    "bn": "মৌলিক ও লব্ধ রাশির মধ্যে দুইটি পার্থক্য লিখ। ©. MSG ক্যালিপার্সে প্রধান স্কেলের সাথে ভার্নিয়ার স্কেল সংযুক্ত করা হয় কেন?"
+   },
+   "options": [],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 2,
+    "confidence": 0.2,
+    "flags": [
+     "missing_answer",
+     "option_count_0",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  },
+  {
+   "id": "ssc_physics_ch01_x011",
+   "text": {
+    "bn": "ভার্নিয়ার ধুবকের মান 0.1 mm বলতে কি বোঝায়? ===== page 037 ===== দ্বিতীয় অধ্যায় গতি (Motion) আমাদের চারপাশে অনেক ধরনের গতি রয়েছে। একজন যখন সাইকেল চালিয়ে যায়, সেটি একধরনের গতি, যখন একটি গাড়ি যায় সেটিও, একধরনের গতি। যখন প্লেন উড়ে যায় সেটিও গতি, পৃথিবী যখন সূর্যের চারদিকে ঘোরে সেটিও একটি গতি। ঝুলন্ত একটি বাতি যখন দুলতে থাকে, সেটিও গতি, রাইফেল থেকে যখন বুলেট বের হয় সেটিও গতি। আপাতদৃষ্টিতে মনে হয়, এই নানা ধরনের গতি সব ভিন্ন ভিন্ন ধরনের গতি; কিন্তু তোমরা জেনে খুবই অবাক এবং খুশি হবে যে একেবারে অল্প কয়েকটি রাশি দিয়ে এই সবগুলোকে ব্যাখ্যা করা সম্ভব। সেই রাশিগুলো, তাদের একক, মাত্রা এবং একের সাথে অন্যের কী সম্পর্ক এই অধ্যায়ে তা আলোচনা করা হবে।"
+   },
+   "options": [],
+   "answer": null,
+   "difficulty": "medium",
+   "visibility": "practice",
+   "qKind": "general",
+   "source": {
+    "type": "extracted",
+    "title": "NCTB পদার্থবিজ্ঞান নবম-দশম শ্রেণি (২০২৬, বাংলা ভার্সন), অধ্যায় ১ অনুশীলনী",
+    "url": "https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download"
+   },
+   "review": {
+    "method": "pending"
+   },
+   "pipeline": {
+    "number": 4,
+    "confidence": 0.2,
+    "flags": [
+     "missing_answer",
+     "option_count_0",
+     "answer_unverified",
+     "ocr"
+    ]
+   }
+  }
+ ]
+}
