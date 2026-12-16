@@ -89,3 +89,22 @@ class MappersTest {
         assertEquals("১২৩", 123.toBanglaDigits())
     }
 }
+
+class PracticeSyncTest {
+    @Test fun `practice upload contains only rule-permitted fields and is unverified`() {
+        val r = com.shikhi.education.core.database.PracticeResultEntity(
+            id = "123e4567-e89b-12d3-a456-426614174000", subjectId = "ssc_physics", chapterId = "ssc_physics_ch01",
+            mode = "RANDOM", total = 10, correct = 6, incorrect = 3, unanswered = 1, durationSec = 300, completedAt = 1_700_000_000_000,
+        )
+        val map = com.shikhi.education.core.data.PracticeSync.toFirestore(r)
+        val allowed = setOf(
+            "subjectId", "chapterId", "total", "correct", "incorrect", "unanswered", "durationSec",
+            "completedAt", "syncedAt", "verified", "source", "clientAttemptId",
+        )
+        assertTrue(allowed.containsAll(map.keys))
+        assertEquals(false, map["verified"])
+        assertEquals("offline_practice", map["source"])
+        assertFalse("mode" in map)
+        assertEquals(10, (map["correct"] as Int) + (map["incorrect"] as Int) + (map["unanswered"] as Int))
+    }
+}

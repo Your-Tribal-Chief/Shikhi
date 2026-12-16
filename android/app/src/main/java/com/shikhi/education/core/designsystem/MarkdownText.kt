@@ -13,10 +13,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 
 /** Block types understood by [MarkdownText] (a deliberately small, safe subset). */
@@ -59,13 +55,8 @@ object Markdown {
         return blocks
     }
 
-    /** Converts **bold** spans; everything else is plain text. */
-    fun inline(text: String): AnnotatedString = buildAnnotatedString {
-        val parts = text.split("**")
-        parts.forEachIndexed { i, part ->
-            if (i % 2 == 1) withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(part) } else append(part)
-        }
-    }
+    /** **bold** and `$math$` spans. */
+    fun inline(text: String): AnnotatedString = RichText.annotate(text)
 }
 
 @Composable

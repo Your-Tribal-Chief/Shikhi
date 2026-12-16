@@ -55,6 +55,7 @@ import com.shikhi.education.core.designsystem.LoadingState
 import com.shikhi.education.core.designsystem.MarkdownText
 import com.shikhi.education.core.designsystem.MessageState
 import com.shikhi.education.core.designsystem.OfflineBanner
+import com.shikhi.education.core.designsystem.RichTextView
 import com.shikhi.education.core.designsystem.ScreenScaffold
 import com.shikhi.education.core.designsystem.localizedNumber
 import com.shikhi.education.core.model.AppLanguage
@@ -273,7 +274,7 @@ private fun WrittenTab(bundle: ChapterBundle, language: AppLanguage, onOpen: (St
                         AssistChip(onClick = { onOpen(q.id) }, label = { Text(stringResource(writtenTypeLabel(q.qType))) })
                         AssistChip(onClick = { onOpen(q.id) }, label = { Text(stringResource(R.string.marks_label, localizedNumber(q.marks.toInt()))) })
                     }
-                    Text(
+                    RichTextView(
                         (q.stimulus ?: q.question).resolve(language),
                         style = MaterialTheme.typography.bodyLarge,
                         maxLines = 3,

@@ -172,6 +172,12 @@ interface StudyDao {
     @Upsert
     suspend fun insertPracticeResult(result: PracticeResultEntity)
 
+    @Query("SELECT * FROM practice_results WHERE synced = 0 ORDER BY completedAt LIMIT 50")
+    suspend fun unsyncedResults(): List<PracticeResultEntity>
+
+    @Query("UPDATE practice_results SET synced = 1 WHERE id = :id")
+    suspend fun markSynced(id: String)
+
     @Query("SELECT * FROM practice_results WHERE chapterId = :chapterId ORDER BY completedAt DESC LIMIT :limit")
     suspend fun recentResults(chapterId: String, limit: Int): List<PracticeResultEntity>
 

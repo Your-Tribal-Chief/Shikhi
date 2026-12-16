@@ -14,9 +14,15 @@ def parse_pages(spec: str | None) -> tuple[int, int] | None:
     return a, b
 
 
+def is_pdf(path: str | Path) -> bool:
+    """Detects PDFs by their header, so downloads without a .pdf extension work."""
+    with open(path, "rb") as f:
+        return f.read(5) == b"%PDF-"
+
+
 def extract_text(path: str | Path, pages: str | None = None) -> str:
     p = Path(path)
-    if p.suffix.lower() == ".pdf":
+    if p.suffix.lower() == ".pdf" or is_pdf(p):
         from pypdf import PdfReader  # imported lazily so tests do not need it
 
         reader = PdfReader(str(p))

@@ -117,3 +117,13 @@ def test_page_range_parsing():
     assert parse_pages("") is None
     with pytest.raises(ValueError):
         parse_pages("5-2")
+
+
+def test_pdf_detected_by_header(tmp_path):
+    from shikhi_pipeline.extract import is_pdf
+    f = tmp_path / "download.bin"
+    f.write_bytes(b"%PDF-1.7\n...")
+    assert is_pdf(f)
+    g = tmp_path / "notes.txt"
+    g.write_text("১. প্রশ্ন", encoding="utf-8")
+    assert not is_pdf(g)

@@ -42,6 +42,7 @@ import com.shikhi.education.core.data.SettingsRepository
 import com.shikhi.education.core.data.StudyRepository
 import com.shikhi.education.core.designsystem.LoadingState
 import com.shikhi.education.core.designsystem.MessageState
+import com.shikhi.education.core.designsystem.RichTextView
 import com.shikhi.education.core.designsystem.ScreenScaffold
 import com.shikhi.education.core.designsystem.localizedNumber
 import com.shikhi.education.core.model.AppLanguage
@@ -122,13 +123,13 @@ fun WrittenDetailScreen(onBack: () -> Unit, viewModel: WrittenDetailViewModel = 
                     ElevatedCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp)) {
                             Text(stringResource(R.string.stimulus), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                            Text(it.resolve(lang), style = MaterialTheme.typography.bodyLarge)
+                            RichTextView(it.resolve(lang), style = MaterialTheme.typography.bodyLarge)
                         }
                     }
                 }
-                Text(q.question.resolve(lang), style = MaterialTheme.typography.titleMedium)
+                RichTextView(q.question.resolve(lang), style = MaterialTheme.typography.titleMedium)
                 q.parts?.forEach { part ->
-                    Text(
+                    RichTextView(
                         "${part.label}. ${part.text.resolve(lang)} (${localizedNumber(part.marks.toInt())})",
                         style = MaterialTheme.typography.bodyLarge,
                     )
@@ -180,5 +181,5 @@ private fun ModelAnswer(q: WrittenQuestion, lang: AppLanguage) {
 
 @Composable
 private fun AnswerText(text: LText, lang: AppLanguage) {
-    Text(text.resolve(lang), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSecondaryContainer)
+    RichTextView(text.resolve(lang), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSecondaryContainer)
 }

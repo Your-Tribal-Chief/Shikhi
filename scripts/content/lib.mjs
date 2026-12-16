@@ -255,7 +255,7 @@ export function buildPublishPlan(subjects) {
         }
         // Answer keys for every question (practice too) so the Worker can grade any pool.
         answerKey[q.id] = { correctOption: q.answer, ...(q.explanation ? { explanation: q.explanation } : {}) };
-        writes.push({ path: `questions/${q.id}`, data: doc });
+        writes.push({ path: `questions/${q.id}`, data: { ...doc, contentOrigin: 'repo' } });
         writes.push(ok ? queueDone('mcq', q.id) : queueItem('mcq', q.id, subjectId, ch.id));
       }
       if (mcqs.length) writes.push({ path: `answer_keys/${ch.id}`, data: answerKey, replace: true });
@@ -291,6 +291,7 @@ export function buildPublishPlan(subjects) {
             source: w.source,
             status: ok ? 'published' : 'pending_review',
             verified: ok,
+            contentOrigin: 'repo',
           },
         });
         writes.push(ok ? queueDone('written', w.id) : queueItem('written', w.id, subjectId, ch.id));
@@ -304,6 +305,7 @@ export function buildPublishPlan(subjects) {
           data: {
             subjectId, chapterId: ch.id, title: t.title, material: t.material, order: t.order ?? 0,
             source: t.source, status: ok ? 'published' : 'pending_review', verified: ok,
+            contentOrigin: 'repo',
           },
         });
         writes.push(ok ? queueDone('topic', t.id) : queueItem('topic', t.id, subjectId, ch.id));
@@ -338,6 +340,7 @@ export function buildPublishPlan(subjects) {
           counts: { mcq: bundle.mcq.length, written: bundle.written.length, topics: bundle.topics.length },
           ...(curriculum ? { curriculum } : {}),
           ...(ch.review?.url ? { source: { url: ch.review.url } } : {}),
+          contentOrigin: 'repo',
         },
       });
       if (chapterOk) stats.chaptersPublished++;
@@ -352,6 +355,24 @@ function queueItem(kind, refId, subjectId, chapterId) {
     path: `import_queue/${kind}_${refId}`,
     data: { kind, refId, subjectId, chapterId, reviewStatus: 'pending', reason: 'awaiting_human_review', origin: 'repo' },
   };
+}
+
+export const ARCHIVABLE = ['chapters', 'topics', 'questions', 'written_questions'];
+
+/**
+ * Documents previously published from the repository that no longer exist there.
+ * They are archived (hidden from students), never hard-deleted, so history is preserved.
+ */
+export function staleDocs(existingByCollection, writes) {
+  const planned = new Set(writes.filter((w) => !w.delete).map((w) => w.path));
+  const out = [];
+  for (const coll of ARCHIVABLE) {
+    for (const id of existingByCollection[coll] ?? []) {
+      const path = `${coll}/${id}`;
+      if (!planned.has(path)) out.push(path);
+    }
+  }
+  return out;
 }
 
 /** Removes a review-queue entry once the item is approved. */

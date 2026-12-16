@@ -1,6 +1,15 @@
 package com.shikhi.education.core.data
 
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreException
+import com.shikhi.education.core.di.ApplicationScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import java.util.Date
 import com.shikhi.education.core.database.BundleEntity
 import com.shikhi.education.core.database.CurriculumDao
 import com.shikhi.education.core.database.PracticeResultEntity
@@ -35,6 +44,8 @@ interface StudyRepository {
     )
     fun observeDraft(questionId: String): Flow<String>
     suspend fun saveDraft(questionId: String, text: String)
+    /** Uploads unsynced offline practice results (always marked unverified on the server). */
+    suspend fun syncPending(): Int
     suspend fun clearAll()
 }
 
@@ -43,7 +54,11 @@ class DefaultStudyRepository @Inject constructor(
     private val db: FirebaseFirestore,
     private val studyDao: StudyDao,
     private val curriculumDao: CurriculumDao,
+    private val authRepository: AuthRepository,
+    @ApplicationScope private val appScope: CoroutineScope,
 ) : StudyRepository {
+
+    private val syncMutex = Mutex()
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -98,6 +113,28 @@ class DefaultStudyRepository @Inject constructor(
                 completedAt = System.currentTimeMillis(),
             ),
         )
+        // Upload in the background; Firestore queues the write while offline.
+        appScope.launch { syncPending() }
+    }
+
+    override suspend fun syncPending(): Int = syncMutex.withLock {
+        val uid = authRepository.currentUid ?: return 0
+        var uploaded = 0
+        for (r in studyDao.unsyncedResults()) {
+            if (r.total < 1 || r.total > 200) { studyDao.markSynced(r.id); continue } // outside rule limits
+            val data = PracticeSync.toFirestore(r) + mapOf("syncedAt" to FieldValue.serverTimestamp())
+            try {
+                db.collection("users").document(uid).collection("practice_results").document(r.id).set(data).await()
+                studyDao.markSynced(r.id)
+                uploaded++
+            } catch (e: FirebaseFirestoreException) {
+                // Results are create-only: PERMISSION_DENIED means it was already uploaded (or can never be).
+                if (e.code == FirebaseFirestoreException.Code.PERMISSION_DENIED) studyDao.markSynced(r.id) else break
+            } catch (e: Exception) {
+                break // offline or transient; retry later
+            }
+        }
+        uploaded
     }
 
     override fun observeDraft(questionId: String): Flow<String> =
@@ -113,4 +150,21 @@ class DefaultStudyRepository @Inject constructor(
         studyDao.clearResults()
         studyDao.clearDrafts()
     }
+}
+
+/** Maps a local practice result to the fields allowed by firestore.rules (validPractice). */
+object PracticeSync {
+    fun toFirestore(r: PracticeResultEntity): Map<String, Any> = mapOf(
+        "subjectId" to r.subjectId,
+        "chapterId" to r.chapterId,
+        "total" to r.total,
+        "correct" to r.correct,
+        "incorrect" to r.incorrect,
+        "unanswered" to r.unanswered,
+        "durationSec" to r.durationSec.coerceIn(0, 86_400),
+        "completedAt" to Timestamp(Date(r.completedAt)),
+        "verified" to false,
+        "source" to "offline_practice",
+        "clientAttemptId" to r.id,
+    )
 }

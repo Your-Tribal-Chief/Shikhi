@@ -71,6 +71,7 @@ import com.shikhi.education.core.data.SettingsRepository
 import com.shikhi.education.core.data.StudyRepository
 import com.shikhi.education.core.designsystem.LoadingState
 import com.shikhi.education.core.designsystem.MessageState
+import com.shikhi.education.core.designsystem.RichTextView
 import com.shikhi.education.core.designsystem.ScreenScaffold
 import com.shikhi.education.core.designsystem.localizedNumber
 import com.shikhi.education.core.model.AppLanguage
@@ -279,7 +280,7 @@ private fun AnsweringContent(
                     Text(stringResource(if (marked) R.string.marked_for_review else R.string.mark_for_review))
                 }
             }
-            Text(q.mcq.text.resolve(state.language), style = MaterialTheme.typography.titleMedium)
+            RichTextView(q.mcq.text.resolve(state.language), style = MaterialTheme.typography.titleMedium)
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 q.displayOrder.forEachIndexed { i, key ->
                     val option = q.mcq.options.first { it.key == key }
@@ -348,7 +349,7 @@ private fun OptionCard(
                 }
             }
             Spacer(Modifier.width(12.dp))
-            Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            RichTextView(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         }
     }
 }
@@ -443,7 +444,7 @@ private fun ResultContent(state: PracticeUiState, onClose: () -> Unit) {
                             tint = if (outcome.correct) CorrectColor else MaterialTheme.colorScheme.error,
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text(
+                        RichTextView(
                             "${localizedNumber(i + 1)}. ${q.mcq.text.resolve(state.language)}",
                             style = MaterialTheme.typography.titleSmall,
                         )
@@ -452,7 +453,7 @@ private fun ResultContent(state: PracticeUiState, onClose: () -> Unit) {
                         val opt = q.mcq.options.first { it.key == key }
                         val isCorrect = key == q.mcq.correctOption
                         val isChosen = key == outcome.chosenKey
-                        Text(
+                        RichTextView(
                             "${optionLabel(idx)}. ${opt.text.resolve(state.language)}" +
                                 when {
                                     isCorrect -> "  ✓"
@@ -472,7 +473,7 @@ private fun ResultContent(state: PracticeUiState, onClose: () -> Unit) {
                     }
                     q.mcq.explanation?.let {
                         Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {
-                            Text(
+                            RichTextView(
                                 stringResource(R.string.explanation_prefix) + " " + it.resolve(state.language),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,

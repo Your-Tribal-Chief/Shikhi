@@ -56,6 +56,13 @@ class RootViewModel @Inject constructor(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SessionState.Loading)
 
+    init {
+        // Upload any offline practice results once a profile is ready.
+        viewModelScope.launch {
+            session.collect { if (it is SessionState.Ready) studyRepository.syncPending() }
+        }
+    }
+
     val themeMode: StateFlow<ThemeMode> = settingsRepository.themeMode
         .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
 

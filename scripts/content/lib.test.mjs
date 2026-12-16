@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  staleDocs,
   buildPublishPlan, chapterApproved, contentApproved, findDuplicates, loadRepoContent,
   normalizeText, validateMcq, validateWritten,
 } from './lib.mjs';
@@ -118,4 +119,14 @@ test('repository content is valid', () => {
   const plan = buildPublishPlan(loadRepoContent('content/subjects'));
   assert.deepEqual(plan.errors, []);
   assert.ok(plan.stats.mcq >= 20);
+});
+
+test('items removed from the repo are archived, others untouched', () => {
+  const plan = buildPublishPlan([subject({ mcq: { ssc_test_ch01: [mcq('ssc_test_ch01_q001')] } })]);
+  assert.ok(plan.writes.find((w) => w.path === 'questions/ssc_test_ch01_q001').data.contentOrigin === 'repo');
+  const stale = staleDocs(
+    { questions: ['ssc_test_ch01_q001', 'ssc_test_ch01_q999'], chapters: ['ssc_test_ch01', 'ssc_test_ch02'] },
+    plan.writes,
+  );
+  assert.deepEqual(stale.sort(), ['chapters/ssc_test_ch02', 'questions/ssc_test_ch01_q999']);
 });

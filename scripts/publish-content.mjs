@@ -1,6 +1,6 @@
 // Publishes repository content to Firestore. Only human-reviewed items become visible to students.
 // Usage: FIREBASE_SERVICE_ACCOUNT=... node scripts/publish-content.mjs [--dry-run]
-import { buildPublishPlan, loadRepoContent } from './content/lib.mjs';
+import { ARCHIVABLE, buildPublishPlan, loadRepoContent, staleDocs } from './content/lib.mjs';
 
 const dryRun = process.argv.includes('--dry-run');
 const plan = buildPublishPlan(loadRepoContent('content/subjects'));
@@ -33,10 +33,24 @@ for (let i = 0; i < plan.writes.length; i += 400) {
   }
   await batch.commit();
 }
+// Archive documents that were published from the repo earlier but have since been removed.
+const existing = {};
+for (const coll of ARCHIVABLE) {
+  const snap = await db.collection(coll).where('contentOrigin', '==', 'repo').select().get();
+  existing[coll] = snap.docs.map((d) => d.id);
+}
+const stale = staleDocs(existing, plan.writes);
+for (let i = 0; i < stale.length; i += 400) {
+  const batch = db.batch();
+  for (const path of stale.slice(i, i + 400)) batch.set(db.doc(path), { status: 'archived', updatedAt: now }, { merge: true });
+  await batch.commit();
+}
+console.log(`Archived ${stale.length} removed item(s).`);
+
 await db.collection('admin_logs').add({
   actorUid: 'system:publish-content',
   action: 'publish_content',
-  details: { ...plan.stats, commit: process.env.GITHUB_SHA ?? null },
+  details: { ...plan.stats, archived: stale.length, commit: process.env.GITHUB_SHA ?? null },
   at: now,
 });
 console.log('Published.');

@@ -50,7 +50,7 @@ def fetch(url: str, allowlist: dict, out_dir: str | Path, min_interval: float = 
     digest = hashlib.sha256(data).hexdigest()
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    suffix = Path(urlparse(url).path).suffix or ".bin"
+    suffix = ".pdf" if data[:5] == b"%PDF-" else (Path(urlparse(url).path).suffix or ".bin")
     path = out / f"{digest[:16]}{suffix}"
     path.write_bytes(data)
     return {
