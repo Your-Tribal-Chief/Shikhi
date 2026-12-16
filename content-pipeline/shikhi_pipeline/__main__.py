@@ -65,13 +65,21 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--content-root", default="content/subjects")
     g.add_argument("--start", type=int, default=1)
     g.add_argument("--out", required=True)
+    g.add_argument("--pages", default=None, help="PDF page range, e.g. 12-30")
+    g.add_argument("--text-out", default=None, help="also save the (converted) extracted text")
 
     a = ap.parse_args(argv)
     if a.cmd == "fetch":
         print(json.dumps(fetch(a.url, load_allowlist(a.allowlist), a.out), ensure_ascii=False, indent=1))
         return 0
 
-    text = extract_text(a.input)
+    text = extract_text(a.input, a.pages)
+    if a.text_out:
+        from .bijoy import bijoy_to_unicode
+        from .text import looks_like_legacy_bangla
+
+        saved = bijoy_to_unicode(text)[0] if looks_like_legacy_bangla(text) else text
+        Path(a.text_out).write_text(saved, encoding="utf-8")
     parsed = parse_mcqs(text)
     source = {"type": "extracted", "title": a.source_title}
     if a.source_url:

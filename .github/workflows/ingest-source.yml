@@ -1,0 +1,79 @@
+name: Ingest source
+
+# Downloads one permitted public source (allowlist + robots.txt), extracts MCQs into a review file
+# and pushes it to a branch "ingest/<chapter>". Nothing is published: every item is review: pending.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: https URL of a PDF on an allowlisted domain (content-pipeline/sources.json)
+        required: true
+      subject:
+        description: Subject id, e.g. ssc_physics
+        required: true
+      chapter:
+        description: Chapter id, e.g. ssc_physics_ch02
+        required: true
+      source_title:
+        description: Human-readable source title
+        required: true
+      pages:
+        description: Optional page range to keep, e.g. 12-30 (1-based, inclusive)
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r content-pipeline/requirements.txt
+      - name: Validate inputs
+        env:
+          SUBJECT: ${{ inputs.subject }}
+          CHAPTER: ${{ inputs.chapter }}
+          PAGES: ${{ inputs.pages }}
+        run: |
+          [[ "$SUBJECT" =~ ^[a-z0-9_]+$ ]] || { echo "::error::bad subject"; exit 1; }
+          [[ "$CHAPTER" =~ ^${SUBJECT}_ch[0-9]{2}$ ]] || { echo "::error::chapter must look like ${SUBJECT}_chNN"; exit 1; }
+          [[ -z "$PAGES" || "$PAGES" =~ ^[0-9]+-[0-9]+$ ]] || { echo "::error::pages must look like 12-30"; exit 1; }
+      - name: Fetch (allowlist + robots.txt)
+        id: fetch
+        working-directory: content-pipeline
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          python -m shikhi_pipeline fetch "$URL" --out downloads | tee fetch.json
+          echo "path=$(python -c 'import json;print(json.load(open("fetch.json"))["path"])')" >> "$GITHUB_OUTPUT"
+      - name: Extract and parse
+        working-directory: content-pipeline
+        env:
+          SUBJECT: ${{ inputs.subject }}
+          CHAPTER: ${{ inputs.chapter }}
+          TITLE: ${{ inputs.source_title }}
+          URL: ${{ inputs.url }}
+          PAGES: ${{ inputs.pages }}
+          SRC: ${{ steps.fetch.outputs.path }}
+        run: |
+          mkdir -p ../content/review
+          python -m shikhi_pipeline ingest --input "$SRC" ${PAGES:+--pages "$PAGES"} \
+            --subject "$SUBJECT" --chapter "$CHAPTER" --source-title "$TITLE" --source-url "$URL" \
+            --content-root ../content/subjects --out "../content/review/${CHAPTER}.review.json" \
+            --text-out "../content/review/${CHAPTER}.extracted.txt"
+      - name: Push review branch
+        env:
+          CHAPTER: ${{ inputs.chapter }}
+        run: |
+          git config user.name "shikhi-ingest-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "ingest/${CHAPTER}"
+          git add content/review
+          git commit -m "content(review): pipeline output for ${CHAPTER} (unverified)"
+          git push -f origin "ingest/${CHAPTER}"

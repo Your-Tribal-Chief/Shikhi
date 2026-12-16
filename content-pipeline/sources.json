@@ -1,9 +1,30 @@
 {
   "note": "Only these domains may be fetched automatically. robots.txt is checked before every request. Check each site's terms and licence before importing; record them in Firestore content_sources.",
   "sources": [
-    { "domain": "nctb.gov.bd", "publisher": "National Curriculum and Textbook Board", "kind": "official" },
-    { "domain": "educationboard.gov.bd", "publisher": "Education Board Bangladesh", "kind": "official" },
-    { "domain": "dhakaeducationboard.gov.bd", "publisher": "Board of Intermediate and Secondary Education, Dhaka", "kind": "official" },
-    { "domain": "teachers.gov.bd", "publisher": "Shikkhok Batayon (a2i)", "kind": "official-portal" }
+    {
+      "domain": "nctb.gov.bd",
+      "publisher": "National Curriculum and Textbook Board",
+      "kind": "official"
+    },
+    {
+      "domain": "educationboard.gov.bd",
+      "publisher": "Education Board Bangladesh",
+      "kind": "official"
+    },
+    {
+      "domain": "dhakaeducationboard.gov.bd",
+      "publisher": "Board of Intermediate and Secondary Education, Dhaka",
+      "kind": "official"
+    },
+    {
+      "domain": "teachers.gov.bd",
+      "publisher": "Shikkhok Batayon (a2i)",
+      "kind": "official-portal"
+    },
+    {
+      "domain": "drive.egovcloud.gov.bd",
+      "publisher": "Bangladesh Government Cloud (file host linked from NCTB's official 2026 textbook pages)",
+      "kind": "official-file-host"
+    }
   ]
 }

@@ -69,7 +69,8 @@ def test_legacy_font_detection():
     assert looks_like_legacy_bangla(legacy)
     assert not looks_like_legacy_bangla("ভৌত রাশি ও পরিমাপ কোনটি মৌলিক রাশি? বেগ বল ভর ক্ষেত্রফল")
     qs = parse_mcqs("১. " + legacy + "\nক. †eM খ. ej গ. fi ঘ. ‡¶Îdj\n")
-    assert "legacy_font" in qs[0].flags
+    assert "converted_from_legacy" in qs[0].flags
+    assert qs[0].text.startswith("ভৌত রাশি ও পরিমাপ")
 
 
 def test_dedupe():
@@ -108,3 +109,11 @@ def test_fetch_permissions():
         check_permitted("http://nctb.gov.bd/a.pdf", ALLOW, robots=_Robots(True))
     with pytest.raises(NotPermitted):
         check_permitted("https://nctb.gov.bd/a.pdf", ALLOW, robots=_Robots(False))
+
+
+def test_page_range_parsing():
+    from shikhi_pipeline.extract import parse_pages
+    assert parse_pages("12-30") == (12, 30)
+    assert parse_pages("") is None
+    with pytest.raises(ValueError):
+        parse_pages("5-2")

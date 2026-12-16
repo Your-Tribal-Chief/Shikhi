@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from .bijoy import bijoy_to_unicode
 from .text import BN_DIGITS, looks_like_legacy_bangla, to_ascii_digits
 
 NUM = r"[0-9০-৯]{1,3}"
@@ -43,8 +44,10 @@ class ParsedMcq:
             c -= 0.3
         if len(self.options) != 4:
             c -= 0.3
-        if "legacy_font" in self.flags:
+        if "conversion_partial" in self.flags:
             c -= 0.3
+        elif "converted_from_legacy" in self.flags:
+            c -= 0.1
         if len(self.text) < 5:
             c -= 0.2
         return round(max(c, 0.0), 2)
@@ -94,20 +97,33 @@ def parse_answer_table(text: str) -> dict[int, str]:
 
 
 def parse_mcqs(text: str) -> list[ParsedMcq]:
-    legacy = looks_like_legacy_bangla(text)
+    converted = False
+    partial_lines: set[int] = set()
+    if looks_like_legacy_bangla(text):
+        lines = []
+        for idx, line in enumerate(text.splitlines()):
+            new, unknown = bijoy_to_unicode(line)
+            if unknown:
+                partial_lines.add(idx)
+            lines.append(new)
+        text = "\n".join(lines)
+        converted = True
     table = parse_answer_table(text)
     blocks: list[tuple[int, list[str]]] = []
-    for line in text.splitlines():
+    block_partial: list[bool] = []
+    for idx, line in enumerate(text.splitlines()):
         if len(ANSWER_PAIR.findall(line)) >= 3:
             continue  # answer-table line; already parsed above
         m = Q_START.match(line)
         if m:
             blocks.append((int(to_ascii_digits(m.group(1))), [m.group(2)]))
+            block_partial.append(idx in partial_lines)
         elif blocks and line.strip():
             blocks[-1][1].append(line.strip())
+            block_partial[-1] = block_partial[-1] or idx in partial_lines
 
     out: list[ParsedMcq] = []
-    for number, lines in blocks:
+    for (number, lines), partial in zip(blocks, block_partial):
         body = " ".join(lines)
         first_opt = OPT_SPLIT.search(body)
         stem = body[: first_opt.start()].strip() if first_opt else body.strip()
@@ -122,8 +138,10 @@ def parse_mcqs(text: str) -> list[ParsedMcq]:
         q.board, q.year = detect_board_year(body)
         if q.board:
             q.text = _BOARD_FULL.sub("", _BOARD_ABBR.sub("", q.text)).strip(" [](),")
-        if legacy:
-            q.flags.append("legacy_font")
+        if converted:
+            q.flags.append("converted_from_legacy")
+        if partial:
+            q.flags.append("conversion_partial")
         if q.answer is None:
             q.flags.append("missing_answer")
         elif q.answer not in {k for k, _ in q.options}:
