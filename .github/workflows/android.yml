@@ -58,16 +58,39 @@ jobs:
             echo "No signing key secret: debug uses a temporary key, release stays unsigned."
             exit 0
           fi
-          printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/shikhi.jks"
+          # Secrets pasted in a browser often carry a trailing newline or spaces: trim them.
+          trim() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+          STORE_PW=$(trim "$KEYSTORE_PASSWORD")
+          ALIAS=$(trim "$KEY_ALIAS")
+          KEY_PW=$(trim "$KEY_PASSWORD")
+          KS="$RUNNER_TEMP/release-keystore.p12"
+          printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > "$KS" || { echo "::error::SHIKHI_KEYSTORE_BASE64 is not valid base64"; exit 1; }
+
+          if ! LIST=$(keytool -list -keystore "$KS" -storepass "$STORE_PW" 2>&1); then
+            echo "::error::Keystore could not be opened: SHIKHI_KEYSTORE_PASSWORD is wrong (or the base64 is not a keystore)"; exit 1
+          fi
+          echo "$LIST" | grep -E "Keystore type|Your keystore contains" || true
+          if ! keytool -list -keystore "$KS" -storepass "$STORE_PW" -alias "$ALIAS" > /dev/null 2>&1; then
+            echo "::error::Alias in SHIKHI_KEY_ALIAS was not found in the keystore"; exit 1
+          fi
+          # PKCS12 keystores (modern keytool default) use one password for store and key.
+          if echo "$LIST" | grep -qi "Keystore type: PKCS12"; then
+            if [ -n "$KEY_PW" ] && [ "$KEY_PW" != "$STORE_PW" ]; then
+              echo "::warning::SHIKHI_KEY_PASSWORD differs from SHIKHI_KEYSTORE_PASSWORD; using the keystore password (PKCS12)."
+            fi
+            KEY_PW="$STORE_PW"
+          fi
+          [ -n "$KEY_PW" ] || KEY_PW="$STORE_PW"
+          echo "::add-mask::$STORE_PW"
+          echo "::add-mask::$KEY_PW"
           {
-            echo "SHIKHI_KEYSTORE_PATH=$RUNNER_TEMP/shikhi.jks"
-            echo "SHIKHI_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
-            echo "SHIKHI_KEY_ALIAS=$KEY_ALIAS"
-            echo "SHIKHI_KEY_PASSWORD=$KEY_PASSWORD"
+            echo "SHIKHI_KEYSTORE_PATH=$KS"
+            echo "SHIKHI_KEYSTORE_PASSWORD=$STORE_PW"
+            echo "SHIKHI_KEY_ALIAS=$ALIAS"
+            echo "SHIKHI_KEY_PASSWORD=$KEY_PW"
           } >> "$GITHUB_ENV"
-          # Public fingerprints (needed in Firebase for Google Sign-In and App Check). Not secret.
-          keytool -list -v -keystore "$RUNNER_TEMP/shikhi.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" \
-            | grep -E "SHA1:|SHA256:" | sed 's/^\s*/Signing certificate /'
+          # Public certificate fingerprints (add these in Firebase). Not secret.
+          keytool -list -v -keystore "$KS" -storepass "$STORE_PW" -alias "$ALIAS" | grep -E "SHA1:|SHA256:" | sed 's/^[[:space:]]*/Signing certificate /'
 
       - name: Unit tests
         run: ./gradlew --stacktrace :app:testDebugUnitTest
