@@ -49,11 +49,14 @@ jobs:
 
       - name: Signing key from secrets (optional)
         env:
-          KEYSTORE_B64: ${{ secrets.SHIKHI_KEYSTORE_BASE64 }}
+          KEYSTORE_B64_PART1: ${{ secrets.SHIKHI_KEYSTORE_BASE64 }}
+          # Optional continuation for long keys pasted from a phone (clipboards may truncate).
+          KEYSTORE_B64_PART2: ${{ secrets.SHIKHI_KEYSTORE_BASE64_2 }}
           KEYSTORE_PASSWORD: ${{ secrets.SHIKHI_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.SHIKHI_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.SHIKHI_KEY_PASSWORD }}
         run: |
+          KEYSTORE_B64="${KEYSTORE_B64_PART1}${KEYSTORE_B64_PART2}"
           if [ -z "$KEYSTORE_B64" ]; then
             echo "No signing key secret: debug uses a temporary key, release stays unsigned."
             exit 0
