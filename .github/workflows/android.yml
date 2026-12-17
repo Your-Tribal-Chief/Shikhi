@@ -67,6 +67,12 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > "$KS" || { echo "::error::SHIKHI_KEYSTORE_BASE64 is not valid base64"; exit 1; }
 
           if ! LIST=$(keytool -list -keystore "$KS" -storepass "$STORE_PW" 2>&1); then
+            # Diagnostics without revealing values: lengths and short SHA-256 prefixes only.
+            B64=$(printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ')
+            echo "base64: ${#B64} chars, sha256 $(printf '%s' "$B64" | sha256sum | cut -c1-16)"
+            echo "keystore file: $(wc -c < "$KS") bytes, sha256 $(sha256sum "$KS" | cut -c1-16)"
+            echo "keystore password: ${#STORE_PW} chars, sha256 $(printf '%s' "$STORE_PW" | sha256sum | cut -c1-16)"
+            echo "$LIST" | grep -iE "password|tampered|error" | head -3
             echo "::error::Keystore could not be opened: SHIKHI_KEYSTORE_PASSWORD is wrong (or the base64 is not a keystore)"; exit 1
           fi
           echo "$LIST" | grep -E "Keystore type|Your keystore contains" || true
