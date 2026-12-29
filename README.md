@@ -3,27 +3,29 @@
 A Class 1–12 learning, examination and AI-tutor platform for students in Bangladesh.
 Bangla-first (English supported), built to run on free tiers.
 
-> **Status:** Phase 3 — Android foundation (auth, profile, navigation, subject browsing) builds and passes CI.
-> Exams, AI tutor and admin dashboard are in progress.
-> See [`docs/ROADMAP.md`](docs/ROADMAP.md).
+> **Status:** Android app 1.0.0 works end to end (see [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md)).
+> The admin dashboard, board questions and the shared AI tutor are not built yet; see [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
-## Features (planned)
+## What the app does today
 
-- Class → Group → Subject → Chapter → Topic content hierarchy (NCTB curriculum)
-- Chapter-wise MCQ bank, board questions, important questions, written / creative (সৃজনশীল) Q&A
-- Randomized exams with server-side, tamper-proof grading
-- Personal analytics (daily / weekly / monthly) and privacy-conscious leaderboards
-- AI Tutor (Groq) behind a secure Cloudflare Worker, with per-student limits
-- Offline practice with Room, synced when online
-- Web admin dashboard for content, verification, exams and students
+- Email and Google sign-in, class/group profile, Bangla (default) and English, light and dark theme
+- 3,668 practice questions in 32 subjects whose answers are calculated by code; usable offline
+- Daily challenge and weekly model test; the score is recomputed by Firestore Security Rules
+- Custom timed tests with optional negative marking
+- Leaderboards per class (today, week, month, all time) with opt-out; progress charts, streak and history
+- AI tutor (Groq) with the student's own key, stored encrypted on the phone
+- Daily reminder, account deletion from the app
+
+Lessons, written answers and MCQs written by AI stay hidden until a person reviews them
+(a Settings switch shows them, clearly marked as drafts).
 
 ## Repository layout
 
 | Path | What |
 |---|---|
 | `android/` | Android app — Kotlin, Jetpack Compose, Material 3 |
-| `worker/` | Cloudflare Worker — auth verification, exam engine, AI proxy |
-| `admin/` | Admin dashboard — React + TypeScript |
+| `scripts/bank/` | Generator and tests for the calculated question bank |
+| `scripts/exams/` | Creates daily and weekly exam papers |
 | `firebase/` | Firestore Security Rules, indexes, rules tests |
 | `content-pipeline/` | Content ingestion and verification tools |
 | `docs/` | Architecture, schema, setup and test reports |
@@ -41,7 +43,8 @@ Bangla-first (English supported), built to run on free tiers.
 
 The Android app is built by GitHub Actions (`.github/workflows/android.yml`). Locally:
 put `google-services.json` in `android/app/`, then run `./gradlew :app:assembleDebug` from `android/`.
-Debug APKs from CI are available under each workflow run's **Artifacts** (`shikhi-debug-apk`).
+Every push runs unit tests, lint, a minified release build and an end-to-end test of that build on an emulator.
+The unsigned release APK is on the `ci-apk` branch, screenshots are on `ci-screenshots`.
 
 ## Security
 

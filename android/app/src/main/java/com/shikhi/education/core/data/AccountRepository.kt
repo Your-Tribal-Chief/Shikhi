@@ -11,6 +11,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -45,8 +46,10 @@ class AccountRepository @Inject constructor(
     suspend fun delete(): DeleteOutcome {
         val user = auth.currentUser ?: return DeleteOutcome.FAILED
         // Firebase only lets a recently signed-in user delete the account; check before touching data.
-        val signedInAt = user.metadata?.lastSignInTimestamp ?: 0L
-        if (System.currentTimeMillis() - signedInAt > 4 * 60_000) return DeleteOutcome.NEEDS_RECENT_LOGIN
+        // Both times come from Google's servers: user.metadata can lag behind a fresh sign-in, and
+        // the phone's own clock may be wrong.
+        val token = runCatching { withTimeoutOrNull(20_000) { user.getIdToken(true).await() } }.getOrNull() ?: return DeleteOutcome.FAILED
+        if (token.issuedAtTimestamp - token.authTimestamp > 4 * 60) return DeleteOutcome.NEEDS_RECENT_LOGIN
         // Runs outside the screen's scope: the screen disappears as soon as the profile is gone.
         return scope.async {
             runCatching {

@@ -1,9 +1,32 @@
 # Test Report
 
-Updated: 2026-12-16 · Commit range: Phase 1–4 + limitation fixes
+Updated: 2026-12-29 · Version 1.0.0 (2)
 
 All builds and tests run on GitHub Actions (the development workspace cannot reach Google's
 Maven/SDK servers).
+
+## Version 1.0.0
+
+| Suite | Result |
+|---|---|
+| Question bank (`node --test scripts/bank`) | ✅ 6 / 6 |
+| Exam papers (`node --test scripts/exams`) | ✅ 3 / 3 |
+| Firestore Security Rules (emulator) | ✅ 50 / 50 |
+| Android unit tests, lint, R8 release build, APK secret scan | ✅ in every Android CI run |
+| End-to-end test of the release build, API 30 emulator, live Firebase project | see the latest Android CI run |
+
+The end-to-end test registers a new student, practises, takes the daily exam, compares the server
+result with the leaderboard, opens progress, asks the AI tutor, signs out and in, deletes the account
+and checks on the server that it is gone. It removes everything it created.
+
+Found and fixed by this test: account deletion refused right after a fresh sign-in; multi-line
+formulas shown as raw LaTeX in tutor replies; unreadable status bar with the in-app dark theme.
+
+Not tested: real phones, Android versions other than API 30, Google sign-in with a real account,
+the reminder notification, a full weekly exam, many students at once.
+
+Known limit: after submitting, a modified client can read the answer key of that exam. It cannot
+change its own score, but it could pass answers on while the exam is still open.
 
 ## Environment checks (manual workflows)
 
