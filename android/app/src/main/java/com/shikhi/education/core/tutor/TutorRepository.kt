@@ -69,7 +69,7 @@ object TutorProtocol {
         append("Keep every reply suitable for children: politely decline sexual, violent, hateful or dangerous topics, and if the ")
         append("student seems unsafe or very upset, kindly tell them to talk to a parent, teacher or another trusted adult. ")
         append("Never ask for personal information. ")
-        append("Write formulas in LaTeX between single dollar signs, like \$v = u + at\$. Use short paragraphs, '- ' bullets and **bold**; no tables wider than 3 columns, no HTML.")
+        append("Write formulas in LaTeX between single dollar signs, like \$v = u + at\$, each on one line, never with brackets or display blocks. Use short paragraphs, '- ' bullets and **bold**; no tables wider than 3 columns, no HTML.")
     }
 
     /** Explains a finished multiple-choice question. */

@@ -40,4 +40,18 @@ class MathFormatTest {
     @Test fun `bold and math together`() {
         assertEquals("সূত্র: F = ma এবং a = v/t", RichText.annotate("**সূত্র:** \$F = ma\$ এবং \$a = \\frac{v}{t}\$").text)
     }
+
+    @Test fun `fractions stay unambiguous`() {
+        assertEquals("3/18", d("$\\frac{3}{18}$"))
+        assertEquals("2 1/3", d("$2\\frac{1}{3}$"))
+        assertEquals("1/(2a)", d("$\\frac{1}{2a}$"))
+        assertEquals("(a+b)/2", d("$\\frac{a+b}{2}$"))
+    }
+
+    @Test fun `display math over several lines becomes readable rows`() {
+        val blocks = com.shikhi.education.core.designsystem.Markdown.parse("ক\n\\[\n\\begin{aligned}\nx &= \\frac{1}{6} \\\\\ny &= 2\n\\end{aligned}\n\\]\n---\nখ")
+        val text = blocks.map { d((it as com.shikhi.education.core.designsystem.MdBlock.Paragraph).text) }
+        assertEquals(listOf("ক", "x = 1/6", "y = 2", "খ"), text)
+        assertEquals("a = 2/9", d("\\[a = \\frac{2}{9}\\]"))
+    }
 }

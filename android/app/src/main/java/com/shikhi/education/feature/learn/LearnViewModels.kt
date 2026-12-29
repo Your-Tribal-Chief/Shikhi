@@ -52,8 +52,10 @@ class SubjectListViewModel @Inject constructor(
     val state: StateFlow<ListUiState<Subject>> = combine(
         key.filterNotNull().flatMapLatest { (level, group) -> repository.observeSubjects(level, group) },
         status,
-    ) { items, st -> ListUiState(items, st, settings.currentLanguage()) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ListUiState())
+    ) { items, st ->
+        // Subjects that already have questions come first; the curriculum order is kept otherwise.
+        ListUiState(items.sortedBy { if (bank.questionCount(it.id) > 0) 0 else 1 }, st, settings.currentLanguage())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ListUiState())
 
     fun questionCount(subjectId: String): Int = bank.questionCount(subjectId)
 

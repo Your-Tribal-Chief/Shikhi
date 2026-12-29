@@ -123,15 +123,18 @@ val ShikhiShapes = Shapes(
 )
 
 @Composable
+fun isDark(themeMode: ThemeMode): Boolean = when (themeMode) {
+    ThemeMode.SYSTEM -> isSystemInDarkTheme()
+    ThemeMode.LIGHT -> false
+    ThemeMode.DARK -> true
+}
+
+@Composable
 fun ShikhiTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     content: @Composable () -> Unit,
 ) {
-    val dark = when (themeMode) {
-        ThemeMode.SYSTEM -> isSystemInDarkTheme()
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
-    }
+    val dark = isDark(themeMode)
     MaterialTheme(
         colorScheme = if (dark) DarkColors else LightColors,
         typography = ShikhiTypography,

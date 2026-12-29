@@ -156,7 +156,9 @@ fun ChapterListScreen(
                                 headlineContent = { Text(title) },
                                 supportingContent = {
                                     Text(
-                                        if (chapter.mcqCount + chapter.writtenCount > 0) {
+                                        if (chapter.number == 0) {
+                                            stringResource(R.string.subject_question_count, localizedNumber(chapter.mcqCount))
+                                        } else if (chapter.mcqCount + chapter.writtenCount > 0) {
                                             stringResource(
                                                 R.string.chapter_counts,
                                                 localizedNumber(chapter.mcqCount),

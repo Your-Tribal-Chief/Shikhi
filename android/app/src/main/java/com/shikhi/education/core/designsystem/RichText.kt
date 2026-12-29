@@ -63,6 +63,7 @@ object MathFormat {
                 text.startsWith("$$", i) -> "$$" to "$$"
                 text[i] == '$' && (i == 0 || text[i - 1] != '\\') -> "$" to "$"
                 text.startsWith("\\(", i) -> "\\(" to "\\)"
+                text.startsWith("\\[", i) -> "\\[" to "\\]"
                 else -> null to null
             }
             if (open != null && close != null) {
@@ -170,8 +171,13 @@ object MathFormat {
                 name == "frac" || name == "dfrac" || name == "tfrac" -> {
                     val num = capture(script)
                     val den = capture(script)
-                    val wrapNum = num.sumOf { it.text.length } > 1
-                    val wrapDen = den.sumOf { it.text.length } > 1
+                    val numText = num.joinToString("") { it.text }
+                    val denText = den.joinToString("") { it.text }
+                    val wrapNum = numText.length > 1 && !numText.all { it.isLetterOrDigit() || it == '.' }
+                    // 3/18 is clear, but 1/(2a) would be ambiguous without brackets.
+                    val wrapDen = denText.length > 1 && !denText.all { it.isDigit() || it == '.' }
+                    // Mixed numbers: 2\frac{1}{3} must read "2 1/3", never "21/3".
+                    if (out.lastOrNull()?.text?.lastOrNull()?.isLetterOrDigit() == true) out += Run(" ", script)
                     if (wrapNum) out += Run("(", script)
                     out += num
                     if (wrapNum) out += Run(")", script)
@@ -179,6 +185,7 @@ object MathFormat {
                     if (wrapDen) out += Run("(", script)
                     out += den
                     if (wrapDen) out += Run(")", script)
+                    if (i < s.length && s[i].isLetterOrDigit()) out += Run(" ", script)
                 }
                 name == "sqrt" -> {
                     while (i < s.length && s[i] == ' ') i++

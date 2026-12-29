@@ -24,13 +24,24 @@ sealed interface MdBlock {
 }
 
 object Markdown {
+    private val displayMath = Regex("""(?<!\\)\\\[(.+?)\\]|\$\$(.+?)\$\$""", RegexOption.DOT_MATCHES_ALL)
+    private val environment = Regex("""\\(begin|end)\{[^}]*\}""")
+    private val rule = Regex("""(-{3,}|\*{3,}|_{3,})""")
+
+    /** Puts every row of a (possibly multi-line) display formula on its own line as inline math. */
+    private fun flattenDisplayMath(source: String): String = displayMath.replace(source) { m ->
+        val body = environment.replace(m.groupValues[1] + m.groupValues[2], "").replace("&", "")
+        val rows = body.split("\\\\").map { it.trim().replace(Regex("\\s+"), " ") }.filter { it.isNotEmpty() }
+        rows.joinToString("\n", "\n", "\n") { "\$$it\$" }
+    }
+
     fun parse(source: String): List<MdBlock> {
         val blocks = mutableListOf<MdBlock>()
         val table = mutableListOf<List<String>>()
         fun flushTable() {
             if (table.isNotEmpty()) { blocks += MdBlock.Table(table.toList()); table.clear() }
         }
-        for (raw in source.lines()) {
+        for (raw in flattenDisplayMath(source).lines()) {
             val line = raw.trim()
             when {
                 line.startsWith("|") -> {
@@ -41,7 +52,8 @@ object Markdown {
                 else -> {
                     flushTable()
                     when {
-                        line.isEmpty() -> Unit
+                        line.isEmpty() || rule.matches(line) -> Unit
+                        line.startsWith("#### ") -> blocks += MdBlock.Heading(3, line.removePrefix("#### "))
                         line.startsWith("### ") -> blocks += MdBlock.Heading(3, line.removePrefix("### "))
                         line.startsWith("## ") -> blocks += MdBlock.Heading(2, line.removePrefix("## "))
                         line.startsWith("# ") -> blocks += MdBlock.Heading(1, line.removePrefix("# "))
