@@ -19,7 +19,7 @@ data class Text(val bn: String, val en: String? = null) {
 }
 
 @Serializable
-data class Topic(val id: String, val title: Text, val material: Text, val order: Int = 0)
+data class Topic(val id: String, val title: Text, val material: Text, val order: Int = 0, val draft: Boolean = false)
 
 @Serializable
 data class McqOption(val key: String, val text: Text)
@@ -35,6 +35,8 @@ data class Mcq(
     val difficulty: String = "medium",
     val topic: String? = null,
     val qKind: String = "general",
+    /** "verified" (human review), "computed" (answer calculated by code) or "draft" (not reviewed). */
+    val origin: String = "verified",
 ) {
     val isImportant: Boolean get() = qKind == "important" || qKind == "board"
 }
@@ -53,4 +55,5 @@ data class WrittenQuestion(
     val modelAnswer: Text? = null,
     val board: String? = null,
     val year: Int? = null,
+    val draft: Boolean = false,
 )

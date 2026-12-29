@@ -24,6 +24,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -67,18 +68,23 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.shikhi.education.R
+import com.shikhi.education.core.data.FirestoreMappers
 import com.shikhi.education.core.data.SettingsRepository
 import com.shikhi.education.core.data.StudyRepository
 import com.shikhi.education.core.designsystem.LoadingState
 import com.shikhi.education.core.designsystem.MessageState
 import com.shikhi.education.core.designsystem.RichTextView
 import com.shikhi.education.core.designsystem.ScreenScaffold
+import com.shikhi.education.core.designsystem.localizedMarks
 import com.shikhi.education.core.designsystem.localizedNumber
 import com.shikhi.education.core.model.AppLanguage
 import com.shikhi.education.core.practice.PracticeEngine
 import com.shikhi.education.core.practice.PracticeMode
 import com.shikhi.education.core.practice.PracticeScore
+import com.shikhi.education.core.practice.QuestionOutcome
 import com.shikhi.education.core.practice.SessionQuestion
+import com.shikhi.education.core.tutor.TutorInbox
+import com.shikhi.education.core.tutor.TutorProtocol
 import com.shikhi.education.feature.chapter.modeLabel
 import com.shikhi.education.ui.navigation.PracticeRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -102,6 +108,8 @@ data class PracticeUiState(
     val current: Int = 0,
     val startedAt: Long = 0L,
     val durationSec: Int = 0,
+    /** 0 = untimed. */
+    val limitSec: Int = 0,
     val score: PracticeScore? = null,
     val language: AppLanguage = AppLanguage.BN,
 ) {
@@ -113,6 +121,7 @@ class PracticeViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: StudyRepository,
     private val settings: SettingsRepository,
+    private val inbox: TutorInbox,
 ) : ViewModel() {
     val route: PracticeRoute = savedStateHandle.toRoute()
     private val mode = runCatching { PracticeMode.valueOf(route.mode) }.getOrDefault(PracticeMode.RANDOM)
@@ -122,17 +131,23 @@ class PracticeViewModel @Inject constructor(
     init {
         // The session (selection + option order) is generated exactly once per attempt.
         viewModelScope.launch {
-            val bundle = repository.bundle(route.chapterId)
-            val stats = repository.stats(route.chapterId)
+            val subjectTest = route.chapterId.isEmpty()
+            val pool = if (subjectTest) repository.subjectQuestions(route.subjectId) else repository.bundle(route.chapterId)?.mcq.orEmpty()
+            val stats = if (subjectTest) repository.allStats() else repository.stats(route.chapterId)
             val recent = stats.filterValues { System.currentTimeMillis() - it.lastAnsweredAt < RECENT_MS }.keys
-            val selected = bundle?.let { PracticeEngine.select(it.mcq, stats, mode, route.count, recent) }.orEmpty()
+            val selected = PracticeEngine.select(pool, stats, mode, route.count, recent)
             val session = PracticeEngine.buildSession(selected)
             _state.value = PracticeUiState(
                 phase = if (session.isEmpty()) PracticePhase.EMPTY else PracticePhase.ANSWERING,
                 questions = session,
                 startedAt = System.currentTimeMillis(),
+                limitSec = route.durationSec,
                 language = settings.currentLanguage(),
             )
+            if (route.durationSec > 0 && session.isNotEmpty()) {
+                delay(route.durationSec * 1000L)
+                submit() // time is up
+            }
         }
     }
 
@@ -150,15 +165,18 @@ class PracticeViewModel @Inject constructor(
     fun submit() {
         val s = _state.value
         if (s.phase != PracticePhase.ANSWERING) return
-        val score = PracticeEngine.grade(s.questions, s.answers)
+        val score = PracticeEngine.grade(s.questions, s.answers, negativeMark = route.negativeMark.toDouble())
         val duration = ((System.currentTimeMillis() - s.startedAt) / 1000).toInt()
         _state.update { it.copy(phase = PracticePhase.RESULT, score = score, durationSec = duration) }
         viewModelScope.launch {
-            val previous = repository.stats(route.chapterId)
+            val previous = if (route.chapterId.isEmpty()) repository.allStats() else repository.stats(route.chapterId)
             val updated = PracticeEngine.updatedStats(previous, score, System.currentTimeMillis())
-            repository.savePractice(route.subjectId, route.chapterId, mode, score, duration, updated)
+            repository.savePractice(route.subjectId, route.chapterId.ifEmpty { route.subjectId }, mode, score, duration, updated)
         }
     }
+
+    /** Hands the question to the AI tutor screen. */
+    fun explain(outcome: QuestionOutcome) { inbox.pending.value = tutorPrompt(outcome, _state.value.language) }
 
     private companion object {
         const val RECENT_MS = 30 * 60 * 1000L
@@ -167,7 +185,7 @@ class PracticeViewModel @Inject constructor(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PracticeScreen(onClose: () -> Unit, viewModel: PracticeViewModel = hiltViewModel()) {
+fun PracticeScreen(onClose: () -> Unit, onExplain: () -> Unit, viewModel: PracticeViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var confirmSubmit by rememberSaveable { mutableStateOf(false) }
     var confirmExit by rememberSaveable { mutableStateOf(false) }
@@ -180,7 +198,7 @@ fun PracticeScreen(onClose: () -> Unit, viewModel: PracticeViewModel = hiltViewM
         onBack = { if (state.phase == PracticePhase.ANSWERING) confirmExit = true else onClose() },
         actions = {
             if (state.phase == PracticePhase.ANSWERING) {
-                ElapsedTimer(state.startedAt)
+                SessionTimer(state.startedAt, state.limitSec)
                 IconButton(onClick = { showGrid = true }) {
                     Icon(Icons.Outlined.GridView, contentDescription = stringResource(R.string.question_navigator))
                 }
@@ -198,7 +216,12 @@ fun PracticeScreen(onClose: () -> Unit, viewModel: PracticeViewModel = hiltViewM
                     onGoTo = viewModel::goTo,
                     onSubmit = { confirmSubmit = true },
                 )
-                PracticePhase.RESULT -> ResultContent(state, onClose)
+                PracticePhase.RESULT -> ResultContent(
+                    state = state,
+                    note = stringResource(R.string.practice_unverified_note),
+                    onClose = onClose,
+                    onExplain = { outcome -> viewModel.explain(outcome); onExplain() },
+                )
             }
         }
     }
@@ -233,22 +256,38 @@ fun PracticeScreen(onClose: () -> Unit, viewModel: PracticeViewModel = hiltViewM
     }
 }
 
+/** Counts up, or down when the session has a time limit. */
 @Composable
-private fun ElapsedTimer(startedAt: Long) {
+internal fun SessionTimer(startedAt: Long, limitSec: Int) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(startedAt) {
         while (true) { now = System.currentTimeMillis(); delay(1000) }
     }
-    val sec = ((now - startedAt) / 1000).coerceAtLeast(0)
+    val elapsed = ((now - startedAt) / 1000).coerceAtLeast(0)
+    val sec = if (limitSec > 0) (limitSec - elapsed).coerceAtLeast(0) else elapsed
     Text(
         "${localizedNumber((sec / 60).toInt())}:${localizedNumber((sec % 60).toInt()).padStart(2, localizedNumber(0).first())}",
         style = MaterialTheme.typography.labelLarge,
+        color = if (limitSec > 0 && sec < 60) MaterialTheme.colorScheme.error else Color.Unspecified,
         modifier = Modifier.padding(horizontal = 8.dp),
     )
 }
 
+/** Text sent to the AI tutor for one reviewed question. */
+fun tutorPrompt(outcome: QuestionOutcome, language: AppLanguage): String {
+    val q = outcome.question.mcq
+    fun text(key: String?) = q.options.firstOrNull { it.key == key }?.text?.resolve(language)
+    return TutorProtocol.explainPrompt(
+        question = q.text.resolve(language),
+        options = outcome.question.displayOrder.mapNotNull(::text),
+        chosen = text(outcome.chosenKey),
+        correct = text(q.correctOption).orEmpty(),
+        explanation = q.explanation?.resolve(language),
+    )
+}
+
 @Composable
-private fun AnsweringContent(
+internal fun AnsweringContent(
     state: PracticeUiState,
     onChoose: (String, String) -> Unit,
     onMark: (String) -> Unit,
@@ -281,6 +320,9 @@ private fun AnsweringContent(
                 }
             }
             RichTextView(q.mcq.text.resolve(state.language), style = MaterialTheme.typography.titleMedium)
+            if (q.mcq.origin == FirestoreMappers.ORIGIN_DRAFT) {
+                Text(stringResource(R.string.draft_label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            }
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 q.displayOrder.forEachIndexed { i, key ->
                     val option = q.mcq.options.first { it.key == key }
@@ -356,7 +398,7 @@ private fun OptionCard(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun QuestionGrid(state: PracticeUiState, onPick: (Int) -> Unit) {
+internal fun QuestionGrid(state: PracticeUiState, onPick: (Int) -> Unit) {
     Column(Modifier.padding(16.dp)) {
         Text(stringResource(R.string.question_navigator), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(4.dp))
@@ -396,7 +438,14 @@ private fun QuestionGrid(state: PracticeUiState, onPick: (Int) -> Unit) {
 private val CorrectColor = Color(0xFF2E7D32)
 
 @Composable
-private fun ResultContent(state: PracticeUiState, onClose: () -> Unit) {
+internal fun ResultContent(
+    state: PracticeUiState,
+    note: String,
+    onClose: () -> Unit,
+    onExplain: ((QuestionOutcome) -> Unit)?,
+    showReview: Boolean = true,
+    header: @Composable () -> Unit = {},
+) {
     val score = state.score ?: return
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
@@ -404,7 +453,7 @@ private fun ResultContent(state: PracticeUiState, onClose: () -> Unit) {
                 Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(stringResource(R.string.result_title), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "${localizedNumber(score.obtained.roundToInt())} / ${localizedNumber(score.totalMarks.roundToInt())}",
+                        "${localizedMarks(score.obtained)} / ${localizedMarks(score.totalMarks)}",
                         style = MaterialTheme.typography.displaySmall,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -424,7 +473,7 @@ private fun ResultContent(state: PracticeUiState, onClose: () -> Unit) {
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        stringResource(R.string.practice_unverified_note),
+                        note,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -432,8 +481,9 @@ private fun ResultContent(state: PracticeUiState, onClose: () -> Unit) {
                 }
             }
         }
-        item { Text(stringResource(R.string.review_answers), style = MaterialTheme.typography.titleMedium) }
-        itemsIndexed(score.outcomes, key = { _, o -> o.question.mcq.id }) { i, outcome ->
+        item { header() }
+        if (showReview) item { Text(stringResource(R.string.review_answers), style = MaterialTheme.typography.titleMedium) }
+        if (showReview) itemsIndexed(score.outcomes, key = { _, o -> o.question.mcq.id }) { i, outcome ->
             val q = outcome.question
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -479,6 +529,16 @@ private fun ResultContent(state: PracticeUiState, onClose: () -> Unit) {
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.padding(10.dp),
                             )
+                        }
+                    }
+                    if (q.mcq.origin == FirestoreMappers.ORIGIN_DRAFT) {
+                        Text(stringResource(R.string.draft_label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                    }
+                    if (onExplain != null) {
+                        FilledTonalButton(onClick = { onExplain(outcome) }) {
+                            Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.explain_with_ai))
                         }
                     }
                 }

@@ -20,6 +20,9 @@ import com.shikhi.education.core.model.UserProfile
  * free of Firebase types and is unit-testable.
  */
 object FirestoreMappers {
+    const val ORIGIN_COMPUTED = "computed"
+    const val ORIGIN_DRAFT = "draft"
+
 
     /** Profile fields a student is allowed to write (see firestore.rules validProfile). */
     fun profileFields(p: UserProfile): Map<String, Any?> = buildMap {

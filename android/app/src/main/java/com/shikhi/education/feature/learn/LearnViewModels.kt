@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.shikhi.education.core.bank.QuestionBank
 import com.shikhi.education.core.data.CurriculumRepository
 import com.shikhi.education.core.data.SettingsRepository
 import com.shikhi.education.core.model.AppLanguage
@@ -41,6 +42,7 @@ data class ListUiState<T>(
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class SubjectListViewModel @Inject constructor(
+    private val bank: QuestionBank,
     private val repository: CurriculumRepository,
     private val settings: SettingsRepository,
 ) : ViewModel() {
@@ -52,6 +54,8 @@ class SubjectListViewModel @Inject constructor(
         status,
     ) { items, st -> ListUiState(items, st, settings.currentLanguage()) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ListUiState())
+
+    fun questionCount(subjectId: String): Int = bank.questionCount(subjectId)
 
     fun load(classLevel: Int, group: StudentGroup?) {
         val newKey = classLevel to group

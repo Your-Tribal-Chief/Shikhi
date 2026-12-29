@@ -27,16 +27,24 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.shikhi.education.R
 import com.shikhi.education.core.designsystem.InitialsAvatar
 import com.shikhi.education.core.designsystem.classLabel
 import com.shikhi.education.core.designsystem.groupLabel
+import com.shikhi.education.core.designsystem.localizedNumber
+import com.shikhi.education.core.exam.ExamCalendar
 import com.shikhi.education.core.model.UserProfile
+import com.shikhi.education.core.stats.Period
+import com.shikhi.education.core.stats.ProgressStats
+import com.shikhi.education.feature.progress.ProgressViewModel
 
 @Composable
 fun HomeScreen(
@@ -44,7 +52,14 @@ fun HomeScreen(
     onOpenLearn: () -> Unit,
     onOpenExams: () -> Unit,
     onOpenTutor: () -> Unit,
+    onOpenExam: (String) -> Unit,
+    onOpenProgress: () -> Unit,
+    viewModel: ProgressViewModel = hiltViewModel(),
 ) {
+    val activity by viewModel.activity.collectAsStateWithLifecycle()
+    val now = System.currentTimeMillis()
+    val today = ProgressStats.summarize(ProgressStats.filter(activity.orEmpty(), Period.TODAY, now))
+    val streak = ProgressStats.streak(activity.orEmpty(), now)
     Column(
         Modifier
             .fillMaxSize()
@@ -70,18 +85,37 @@ fun HomeScreen(
         }
 
         // Today's progress — shows only real data; nothing is fabricated.
-        ElevatedCard(Modifier.fillMaxWidth()) {
+        ElevatedCard(onClick = onOpenProgress, modifier = Modifier.fillMaxWidth()) {
             Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Insights, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
                 Spacer(Modifier.width(16.dp))
                 Column {
                     Text(stringResource(R.string.home_today_title), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        stringResource(R.string.home_today_empty),
+                        if (today.sessions == 0) stringResource(R.string.home_today_empty)
+                        else stringResource(
+                            R.string.home_today_summary, localizedNumber(today.sessions), localizedNumber(today.correct), localizedNumber(today.questions),
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (streak > 0) Text(
+                        stringResource(R.string.home_streak, localizedNumber(streak)),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.tertiary,
+                    )
                 }
+            }
+        }
+
+        Card(
+            onClick = { onOpenExam(ExamCalendar.dailyExamId(System.currentTimeMillis(), profile.classLevel)) },
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(20.dp)) {
+                Text(stringResource(R.string.daily_challenge), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onPrimary)
+                Text(stringResource(R.string.daily_challenge_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimary)
             }
         }
 

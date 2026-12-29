@@ -1,0 +1,26 @@
+name: Register signing certificate
+
+# Manually triggered. Adds the public SHA fingerprints below to the Firebase Android app
+# (needed for Google Sign-In). Certificate fingerprints are public, not secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund firebase-admin@13
+      - run: node scripts/register-signing-cert.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          SHA1: AD:47:E9:D5:42:DA:A8:04:BA:4A:C4:5E:0B:3C:CF:64:F7:8F:29:DD
+          SHA256: 3F:83:8D:6E:57:8C:F8:2F:04:52:90:DE:9D:3D:1E:56:9E:82:C1:11:11:02:8D:32:65:67:23:95:D9:12:C6:36

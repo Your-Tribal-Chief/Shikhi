@@ -217,3 +217,18 @@ fun ScreenScaffold(
         content = content,
     )
 }
+
+/** Marks without a needless ".0", in the digits of the current language. */
+@Composable
+fun localizedMarks(value: Double): String {
+    val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
+    val plain = if (value % 1.0 == 0.0) value.toLong().toString() else String.format(java.util.Locale.US, "%.2f", value).trimEnd('0')
+    return if (language == "bn") plain.map { c -> if (c in '0'..'9') ('০' + (c - '0')) else c }.joinToString("") else plain
+}
+
+@Composable
+fun LabeledChip(text: String, container: androidx.compose.ui.graphics.Color, content: androidx.compose.ui.graphics.Color) {
+    Surface(color = container, shape = MaterialTheme.shapes.extraSmall) {
+        Text(text, style = MaterialTheme.typography.labelMedium, color = content, modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
+    }
+}

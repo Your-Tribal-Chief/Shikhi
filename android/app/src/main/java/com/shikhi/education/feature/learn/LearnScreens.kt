@@ -88,6 +88,13 @@ fun SubjectListScreen(
                         ) {
                             ListItem(
                                 headlineContent = { Text(name, style = MaterialTheme.typography.titleMedium) },
+                                supportingContent = {
+                                    val count = viewModel.questionCount(subject.id)
+                                    Text(
+                                        if (count > 0) stringResource(R.string.subject_question_count, localizedNumber(count))
+                                        else stringResource(R.string.chapter_content_soon_short),
+                                    )
+                                },
                                 leadingContent = { SubjectBadge(name) },
                                 trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
                                 colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -161,7 +168,10 @@ fun ChapterListScreen(
                                     )
                                 },
                                 overlineContent = {
-                                    Text(stringResource(R.string.chapter_number, localizedNumber(chapter.number)))
+                                    Text(
+                                        if (chapter.number > 0) stringResource(R.string.chapter_number, localizedNumber(chapter.number))
+                                        else stringResource(R.string.practice_set),
+                                    )
                                 },
                                 trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
                                 // Chapter detail (topics, MCQ, written questions) arrives with the content module.

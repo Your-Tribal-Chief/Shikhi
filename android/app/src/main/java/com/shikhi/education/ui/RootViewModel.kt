@@ -3,7 +3,6 @@ package com.shikhi.education.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.shikhi.education.core.data.AuthRepository
-import com.shikhi.education.core.data.CurriculumRepository
 import com.shikhi.education.core.data.ProfileRepository
 import com.shikhi.education.core.data.ProfileState
 import com.shikhi.education.core.data.SessionUser
@@ -34,8 +33,9 @@ sealed interface SessionState {
 class RootViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     profileRepository: ProfileRepository,
-    private val curriculumRepository: CurriculumRepository,
     private val studyRepository: com.shikhi.education.core.data.StudyRepository,
+    private val examRepository: com.shikhi.education.core.exam.ExamRepository,
+    private val accountRepository: com.shikhi.education.core.data.AccountRepository,
     settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
@@ -59,7 +59,12 @@ class RootViewModel @Inject constructor(
     init {
         // Upload any offline practice results once a profile is ready.
         viewModelScope.launch {
-            session.collect { if (it is SessionState.Ready) studyRepository.syncPending() }
+            session.collect {
+                if (it is SessionState.Ready) {
+                    studyRepository.syncPending()
+                    if (examRepository.results.value.isEmpty()) examRepository.refreshResults()
+                }
+            }
         }
     }
 
@@ -69,8 +74,9 @@ class RootViewModel @Inject constructor(
     /** Secure logout: signs out and clears locally cached content. */
     fun signOut() {
         viewModelScope.launch {
-            curriculumRepository.clearCache()
-            studyRepository.clearAll()
+            // Give unsynced practice results a last chance before the phone is cleared.
+            kotlinx.coroutines.withTimeoutOrNull(5_000) { studyRepository.syncPending() }
+            accountRepository.clearLocal()
             authRepository.signOut()
         }
     }

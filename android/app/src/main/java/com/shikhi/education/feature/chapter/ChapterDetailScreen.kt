@@ -136,6 +136,14 @@ fun ChapterDetailScreen(
             }
             val bundle = state.bundle
             if (state.failed && bundle != null) OfflineBanner()
+            if (bundle != null && bundle.hasDrafts()) {
+                Text(
+                    stringResource(R.string.draft_banner),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
             when {
                 bundle == null && state.loading -> LoadingState()
                 bundle == null -> ErrorState(stringResource(R.string.error_check_connection), onRetry = viewModel::refresh)
@@ -284,3 +292,5 @@ private fun WrittenTab(bundle: ChapterBundle, language: AppLanguage, onOpen: (St
         }
     }
 }
+
+private fun ChapterBundle.hasDrafts() = mcq.any { it.origin == "draft" } || written.any { it.draft } || topics.any { it.draft }

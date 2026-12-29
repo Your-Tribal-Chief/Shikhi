@@ -159,11 +159,10 @@ fun WrittenDetailScreen(onBack: () -> Unit, viewModel: WrittenDetailViewModel = 
 private fun ModelAnswer(q: WrittenQuestion, lang: AppLanguage) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // Only human-verified answers are ever published, so this label is accurate.
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Verified, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                if (!q.draft) Icon(Icons.Outlined.Verified, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
                 Text(
-                    " " + stringResource(R.string.verified_model_answer),
+                    " " + stringResource(if (q.draft) R.string.draft_model_answer else R.string.verified_model_answer),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )

@@ -72,6 +72,19 @@ data class PracticeResultEntity(
     val synced: Boolean = false,
 )
 
+/** Answers of a running exam, so nothing is lost if the app is closed. */
+@Entity(tableName = "exam_drafts", primaryKeys = ["examId"])
+data class ExamDraftEntity(val examId: String, val answersJson: String, val clockOffsetMs: Long)
+
+/** AI tutor conversation; stays on this phone. */
+@Entity(tableName = "tutor_messages")
+data class TutorMessageEntity(
+    @androidx.room.PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val role: String,
+    val text: String,
+    val createdAt: Long,
+)
+
 @Entity(tableName = "written_drafts", primaryKeys = ["questionId"])
 data class WrittenDraftEntity(val questionId: String, val text: String, val updatedAt: Long)
 
@@ -172,6 +185,33 @@ interface StudyDao {
     @Upsert
     suspend fun insertPracticeResult(result: PracticeResultEntity)
 
+    @Query("SELECT * FROM practice_results ORDER BY completedAt DESC")
+    fun observeResults(): Flow<List<PracticeResultEntity>>
+
+    @Query("SELECT * FROM question_stats")
+    suspend fun allStats(): List<QuestionStatEntity>
+
+    @Query("SELECT * FROM exam_drafts WHERE examId = :examId")
+    suspend fun examDraft(examId: String): ExamDraftEntity?
+
+    @Upsert
+    suspend fun upsertExamDraft(draft: ExamDraftEntity)
+
+    @Query("DELETE FROM exam_drafts")
+    suspend fun clearExamDrafts()
+
+    @Query("SELECT * FROM tutor_messages ORDER BY id")
+    fun observeTutorMessages(): Flow<List<TutorMessageEntity>>
+
+    @Query("SELECT * FROM tutor_messages ORDER BY id DESC LIMIT :limit")
+    suspend fun recentTutorMessages(limit: Int): List<TutorMessageEntity>
+
+    @androidx.room.Insert
+    suspend fun insertTutorMessage(message: TutorMessageEntity): Long
+
+    @Query("DELETE FROM tutor_messages")
+    suspend fun clearTutorMessages()
+
     @Query("SELECT * FROM practice_results WHERE synced = 0 ORDER BY completedAt LIMIT 50")
     suspend fun unsyncedResults(): List<PracticeResultEntity>
 
@@ -203,9 +243,9 @@ interface StudyDao {
 @Database(
     entities = [
         SubjectEntity::class, ChapterEntity::class, BundleEntity::class, QuestionStatEntity::class,
-        PracticeResultEntity::class, WrittenDraftEntity::class,
+        PracticeResultEntity::class, WrittenDraftEntity::class, ExamDraftEntity::class, TutorMessageEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class ShikhiDatabase : RoomDatabase() {

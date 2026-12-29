@@ -54,51 +54,25 @@ jobs:
           KEYSTORE_B64_PART2: ${{ secrets.SHIKHI_KEYSTORE_BASE64_2 }}
           KEYSTORE_PASSWORD: ${{ secrets.SHIKHI_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.SHIKHI_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.SHIKHI_KEY_PASSWORD }}
         run: |
-          KEYSTORE_B64="${KEYSTORE_B64_PART1}${KEYSTORE_B64_PART2}"
-          if [ -z "$KEYSTORE_B64" ]; then
-            echo "No signing key secret: debug uses a temporary key, release stays unsigned."
-            exit 0
-          fi
-          # Secrets pasted in a browser often carry a trailing newline or spaces: trim them.
+          # A missing or damaged key must not stop the build: the release APK then stays unsigned.
           trim() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
           STORE_PW=$(trim "$KEYSTORE_PASSWORD")
           ALIAS=$(trim "$KEY_ALIAS")
-          KEY_PW=$(trim "$KEY_PASSWORD")
           KS="$RUNNER_TEMP/release-keystore.p12"
-          printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > "$KS" || { echo "::error::SHIKHI_KEYSTORE_BASE64 is not valid base64"; exit 1; }
-
-          if ! LIST=$(keytool -list -keystore "$KS" -storepass "$STORE_PW" 2>&1); then
-            # Diagnostics without revealing values: lengths and short SHA-256 prefixes only.
-            B64=$(printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ')
-            echo "base64: ${#B64} chars, sha256 $(printf '%s' "$B64" | sha256sum | cut -c1-16)"
-            echo "keystore file: $(wc -c < "$KS") bytes, sha256 $(sha256sum "$KS" | cut -c1-16)"
-            echo "keystore password: ${#STORE_PW} chars, sha256 $(printf '%s' "$STORE_PW" | sha256sum | cut -c1-16)"
-            echo "$LIST" | grep -iE "password|tampered|error" | head -3
-            echo "::error::Keystore could not be opened: SHIKHI_KEYSTORE_PASSWORD is wrong (or the base64 is not a keystore)"; exit 1
+          printf '%s%s' "$KEYSTORE_B64_PART1" "$KEYSTORE_B64_PART2" | tr -d '\r\n ' | base64 -d > "$KS" 2>/dev/null || true
+          if [ ! -s "$KS" ] || ! keytool -list -keystore "$KS" -storepass "$STORE_PW" -alias "$ALIAS" > /dev/null 2>&1; then
+            echo "::warning::No usable signing key in the secrets; the release APK is unsigned."
+            exit 0
           fi
-          echo "$LIST" | grep -E "Keystore type|Your keystore contains" || true
-          if ! keytool -list -keystore "$KS" -storepass "$STORE_PW" -alias "$ALIAS" > /dev/null 2>&1; then
-            echo "::error::Alias in SHIKHI_KEY_ALIAS was not found in the keystore"; exit 1
-          fi
-          # PKCS12 keystores (modern keytool default) use one password for store and key.
-          if echo "$LIST" | grep -qi "Keystore type: PKCS12"; then
-            if [ -n "$KEY_PW" ] && [ "$KEY_PW" != "$STORE_PW" ]; then
-              echo "::warning::SHIKHI_KEY_PASSWORD differs from SHIKHI_KEYSTORE_PASSWORD; using the keystore password (PKCS12)."
-            fi
-            KEY_PW="$STORE_PW"
-          fi
-          [ -n "$KEY_PW" ] || KEY_PW="$STORE_PW"
           echo "::add-mask::$STORE_PW"
-          echo "::add-mask::$KEY_PW"
           {
             echo "SHIKHI_KEYSTORE_PATH=$KS"
             echo "SHIKHI_KEYSTORE_PASSWORD=$STORE_PW"
             echo "SHIKHI_KEY_ALIAS=$ALIAS"
-            echo "SHIKHI_KEY_PASSWORD=$KEY_PW"
+            echo "SHIKHI_KEY_PASSWORD=$STORE_PW"
           } >> "$GITHUB_ENV"
-          # Public certificate fingerprints (add these in Firebase). Not secret.
+          # Public certificate fingerprints. Not secret.
           keytool -list -v -keystore "$KS" -storepass "$STORE_PW" -alias "$ALIAS" | grep -E "SHA1:|SHA256:" | sed 's/^[[:space:]]*/Signing certificate /'
 
       - name: Unit tests
@@ -164,50 +138,69 @@ jobs:
             android/app/build/test-results/
           retention-days: 14
 
-  ui-smoke:
-    # Installs the real app on an Android emulator, launches it and checks the first screens.
+  e2e:
+    # Installs the minified release build on an emulator and walks through the app as a new student,
+    # against the live Firebase project. The temporary account and its data are removed afterwards.
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     needs: build
     if: github.event_name != 'pull_request'
+    concurrency:
+      group: android-e2e
     permissions:
       contents: write
-    defaults:
-      run:
-        working-directory: android
+    env:
+      E2E_EMAIL: e2e-${{ github.run_id }}-${{ github.run_attempt }}@example.com
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-node@v4
         with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund firebase-admin@13
+      - uses: actions/download-artifact@v4
+        with:
+          name: shikhi-release-apk
+          path: apk
+      - name: Sign a copy with a throwaway key for the emulator
+        run: |
+          echo "E2E_PASSWORD=$(openssl rand -hex 12)" >> "$GITHUB_ENV"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          keytool -genkeypair -keystore "$RUNNER_TEMP/t.p12" -storepass throwaway -alias t -keyalg RSA -validity 2 -dname CN=e2e 2>/dev/null
+          "${BT}zipalign" -f -p 4 apk/*.apk e2e.apk
+          "${BT}apksigner" sign --ks "$RUNNER_TEMP/t.p12" --ks-pass pass:throwaway e2e.apk
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Write google-services.json from secret
-        env:
-          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
-      - name: Smoke test on API 30 emulator
+      - name: End-to-end test on API 30 emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         with:
           api-level: 30
           target: google_apis
           arch: x86_64
+          profile: pixel_4
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          working-directory: android
-          script: bash scripts/smoke.sh
-      - name: Publish screenshots to the ci-screenshots branch
+          script: python3 android/scripts/e2e.py e2e.apk shots
+      - name: Remove the temporary student
+        if: always()
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/e2e-student.mjs clean
+      - name: Publish screenshots and the unsigned release APK
         if: always()
         run: |
-          [ -d smoke-output ] || exit 0
-          mkdir -p /tmp/shots && cp smoke-output/*.png smoke-output/*.xml /tmp/shots/ 2>/dev/null || true
-          cd /tmp/shots && git init -q && git checkout -q -b ci-screenshots
-          git config user.name "shikhi-ci" && git config user.email "actions@users.noreply.github.com"
-          echo "Emulator screenshots from ${GITHUB_SHA}" > README.md
-          git add -A && git commit -qm "screenshots for ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-screenshots
+          publish() { # branch, folder
+            cd "$2" && git init -q && git checkout -q -b "$1"
+            git config user.name "shikhi-ci" && git config user.email "actions@users.noreply.github.com"
+            echo "Built from ${GITHUB_SHA}. End-to-end test: ${{ job.status }}" > README.md
+            git add -A -f && git commit -qm "$1 for ${GITHUB_SHA}"
+            git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$1"
+          }
+          mkdir -p shots
+          (publish ci-screenshots shots)
+          (publish ci-apk apk)

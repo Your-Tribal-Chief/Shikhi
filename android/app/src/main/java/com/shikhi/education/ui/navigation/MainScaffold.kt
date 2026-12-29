@@ -35,8 +35,11 @@ import androidx.navigation.toRoute
 import com.shikhi.education.R
 import com.shikhi.education.core.model.UserProfile
 import com.shikhi.education.feature.chapter.ChapterDetailScreen
+import com.shikhi.education.feature.exams.ExamScreen
 import com.shikhi.education.feature.exams.ExamsScreen
+import com.shikhi.education.feature.leaderboard.LeaderboardScreen
 import com.shikhi.education.feature.practice.PracticeScreen
+import com.shikhi.education.feature.progress.ProgressScreen
 import com.shikhi.education.feature.written.WrittenDetailScreen
 import com.shikhi.education.feature.home.HomeScreen
 import com.shikhi.education.feature.learn.ChapterListScreen
@@ -55,7 +58,13 @@ import kotlin.reflect.KClass
 @Serializable data object ProfileRoute
 @Serializable data class ChaptersRoute(val subjectId: String, val subjectName: String)
 @Serializable data class ChapterDetailRoute(val chapterId: String, val subjectId: String, val title: String)
-@Serializable data class PracticeRoute(val chapterId: String, val subjectId: String, val mode: String, val count: Int)
+/** An empty chapterId means a test over the whole subject; durationSec 0 means untimed. */
+@Serializable data class PracticeRoute(
+    val chapterId: String, val subjectId: String, val mode: String, val count: Int, val durationSec: Int = 0, val negativeMark: Float = 0f,
+)
+@Serializable data class ExamRoute(val examId: String)
+@Serializable data object LeaderboardRoute
+@Serializable data object ProgressRoute
 @Serializable data class WrittenDetailRoute(val chapterId: String, val questionId: String)
 @Serializable data object EditProfileRoute
 @Serializable data object SettingsRoute
@@ -121,6 +130,8 @@ fun MainScaffold(profile: UserProfile, onSignOut: () -> Unit) {
                     onOpenLearn = { navigateTopLevel(LearnRoute) },
                     onOpenExams = { navigateTopLevel(ExamsRoute) },
                     onOpenTutor = { navigateTopLevel(TutorRoute) },
+                    onOpenExam = { navController.navigate(ExamRoute(it)) },
+                    onOpenProgress = { navController.navigate(ProgressRoute) },
                 )
             }
             composable<LearnRoute> {
@@ -150,18 +161,38 @@ fun MainScaffold(profile: UserProfile, onSignOut: () -> Unit) {
                 )
             }
             composable<PracticeRoute> {
-                PracticeScreen(onClose = { navController.popBackStack() })
+                PracticeScreen(onClose = { navController.popBackStack() }, onExplain = { navigateTopLevel(TutorRoute) })
             }
             composable<WrittenDetailRoute> {
                 WrittenDetailScreen(onBack = { navController.popBackStack() })
             }
-            composable<ExamsRoute> { ExamsScreen() }
-            composable<TutorRoute> { TutorScreen() }
+            composable<ExamsRoute> {
+                ExamsScreen(
+                    profile = profile,
+                    onOpenExam = { navController.navigate(ExamRoute(it)) },
+                    onStartTest = { navController.navigate(it) },
+                    onLeaderboard = { navController.navigate(LeaderboardRoute) },
+                    onProgress = { navController.navigate(ProgressRoute) },
+                )
+            }
+            composable<ExamRoute> {
+                ExamScreen(
+                    profile = profile,
+                    onClose = { navController.popBackStack() },
+                    onExplain = { navigateTopLevel(TutorRoute) },
+                    onLeaderboard = { navController.navigate(LeaderboardRoute) },
+                )
+            }
+            composable<LeaderboardRoute> { LeaderboardScreen(profile = profile, onBack = { navController.popBackStack() }) }
+            composable<ProgressRoute> { ProgressScreen(onBack = { navController.popBackStack() }) }
+            composable<TutorRoute> { TutorScreen(profile = profile, onOpenSettings = { navController.navigate(SettingsRoute) }) }
             composable<ProfileRoute> {
                 ProfileScreen(
                     profile = profile,
                     onEditProfile = { navController.navigate(EditProfileRoute) },
                     onOpenSettings = { navController.navigate(SettingsRoute) },
+                    onOpenProgress = { navController.navigate(ProgressRoute) },
+                    onOpenLeaderboard = { navController.navigate(LeaderboardRoute) },
                     onSignOut = onSignOut,
                 )
             }
@@ -169,7 +200,7 @@ fun MainScaffold(profile: UserProfile, onSignOut: () -> Unit) {
                 EditProfileScreen(profile = profile, onDone = { navController.popBackStack() })
             }
             composable<SettingsRoute> {
-                SettingsScreen(onBack = { navController.popBackStack() })
+                SettingsScreen(profile = profile, onBack = { navController.popBackStack() })
             }
         }
     }

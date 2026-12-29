@@ -26,15 +26,12 @@ android {
         applicationId = "com.shikhi.education"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
         // Bangla (default) and English only.
         resourceConfigurations += listOf("bn", "en")
-
-        // Public base URL of the Cloudflare Worker API (not a secret).
-        buildConfigField("String", "API_BASE_URL", "\"${cfg("SHIKHI_API_BASE_URL", "https://shikhi-api.invalid/")}\"")
     }
 
     // Release signing comes from environment variables (CI secrets) only.
@@ -60,7 +57,11 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            if (keystorePath.isNotBlank()) signingConfig = signingConfigs.getByName("release")
+            if (keystorePath.isNotBlank()) {
+                signingConfig = signingConfigs.getByName("release")
+            } else if (cfg("SHIKHI_TEST_SIGNING") == "1") {
+                signingConfig = signingConfigs.getByName("debug") // emulator tests of the release build
+            }
         }
     }
 
@@ -135,9 +136,8 @@ dependencies {
     implementation(libs.androidx.credentials.play.services)
     implementation(libs.googleid)
 
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.kotlinx.serialization)
     implementation(libs.okhttp)
+    implementation(libs.androidx.work)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
