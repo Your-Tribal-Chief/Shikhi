@@ -3,7 +3,7 @@ name: Firestore rules tests
 on:
   push:
     branches: [main]
-    paths: ['firebase/**', '.github/workflows/firebase-rules.yml']
+    paths: ['firebase/**', 'scripts/deploy-rules.mjs', '.github/workflows/firebase-rules.yml']
   pull_request:
     paths: ['firebase/**', '.github/workflows/firebase-rules.yml']
   workflow_dispatch:
@@ -42,3 +42,20 @@ jobs:
 
       - name: Run Security Rules tests
         run: npm test
+
+  deploy:
+    # Publishes the rules to the live project, only from main and only after the tests pass.
+    needs: rules
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund firebase-admin@13
+      - name: Publish rules
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/deploy-rules.mjs

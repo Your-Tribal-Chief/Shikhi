@@ -2,8 +2,9 @@ rules_version = '2';
 
 // Shikhi Firestore Security Rules
 // Principles:
-//  - Clients are untrusted. Scores, progress, leaderboards, AI usage and attempts are written
-//    only by the Cloudflare Worker (service account, which bypasses these rules).
+//  - Clients are untrusted. Exam scores are re-calculated here, on Google's servers, from the
+//    locked answers and the hidden answer key; a write with any other score is rejected.
+//  - Leaderboard points can only grow by a result that is being verified in the same batch.
 //  - Roles come only from Firebase Auth custom claims (token.role), never from documents.
 //  - Exam answer keys are never readable by students.
 //  - Only verified content can be published.
@@ -78,13 +79,14 @@ service cloud.firestore {
       allow update: if isOwner(userId)
                     && validProfile(request.resource.data)
                     && request.resource.data.createdAt == resource.data.createdAt;
-      allow delete: if false; // account deletion goes through the Worker
+      allow delete: if isOwner(userId); // account deletion
 
       // Offline practice results: client-written, always unverified.
       match /practice_results/{resultId} {
         allow read: if isOwner(userId);
         allow create: if isOwner(userId) && validPractice(request.resource.data);
-        allow update, delete: if false;
+        allow update: if false;
+        allow delete: if isOwner(userId); // account deletion
       }
 
       // AI tutor history: written by the Worker; owner may read and delete.
@@ -184,22 +186,102 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // ---------- exams (configuration) ----------
+    // ---------- exams ----------
+    function examDoc(examId) { return get(/databases/$(database)/documents/exams/$(examId)).data; }
+    function myProfile() { return get(/databases/$(database)/documents/users/$(uid())).data; }
+    // Attempts and results use the ID "<uid>_<examId>", so there is exactly one per student.
+    function isMine(docId) { return signedIn() && docId.matches('^' + uid() + '_.*$'); }
+
+    // Question paper without answers. Hidden until it opens.
     match /exams/{examId} {
-      allow read: if (signedIn() && isPublished()) || isEditor();
+      allow get: if isEditor()
+                 || (signedIn() && isPublished() && resource.data.opensAt <= request.time);
+      allow list: if isEditor();
       allow create, update: if isEditor() && validStatus(request.resource.data.get('status', ''));
       allow delete: if isAdmin();
     }
 
-    // ---------- Worker-owned data (read-only for clients) ----------
+    // Answer key: readable by a student only after their own answers are locked.
+    match /exam_keys/{examId} {
+      allow get: if isEditor()
+                 || (signedIn()
+                     && get(/databases/$(database)/documents/exam_attempts/$(uid() + '_' + examId)).data.status == 'submitted');
+      allow list, write: if isEditor();
+    }
+
+    function validStart(attemptId, d) {
+      let exam = examDoc(d.examId);
+      return d.keys().hasOnly(['userId', 'examId', 'status', 'startedAt'])
+        && attemptId == uid() + '_' + d.examId
+        && d.userId == uid()
+        && d.status == 'in_progress'
+        && d.startedAt == request.time
+        && exam.status == 'published'
+        && request.time >= exam.opensAt
+        && request.time < exam.closesAt
+        && myProfile().classLevel == exam.classLevel;
+    }
+    // Submitting locks the answers. 120 s of grace covers slow networks.
+    function validSubmit(d) {
+      let exam = examDoc(resource.data.examId);
+      return resource.data.status == 'in_progress'
+        && d.diff(resource.data).affectedKeys().hasOnly(['status', 'answers', 'submittedAt'])
+        && d.status == 'submitted'
+        && d.submittedAt == request.time
+        && d.answers is map
+        && d.answers.keys().hasOnly(exam.slots)
+        && request.time <= resource.data.startedAt + duration.value(exam.durationSec + 120, 's');
+    }
     match /exam_attempts/{attemptId} {
-      allow read: if ownsDoc() || isEditor();
-      allow write: if false;
+      allow get: if isMine(attemptId) || isEditor();
+      allow list: if isEditor();
+      allow create: if signedIn() && validStart(attemptId, request.resource.data);
+      allow update: if isMine(attemptId) && validSubmit(request.resource.data);
+      allow delete: if false;
     }
-    match /exam_results/{attemptId} {
-      allow read: if ownsDoc() || isEditor();
-      allow write: if false;
+
+    // ---------- verified results ----------
+    function hit(a, k, slot) { return a.get(slot, '') == k.get(slot, '-') ? 1 : 0; }
+    function hits(a, k) {
+      return hit(a, k, 's01') + hit(a, k, 's02') + hit(a, k, 's03') + hit(a, k, 's04') + hit(a, k, 's05')
+           + hit(a, k, 's06') + hit(a, k, 's07') + hit(a, k, 's08') + hit(a, k, 's09') + hit(a, k, 's10')
+           + hit(a, k, 's11') + hit(a, k, 's12') + hit(a, k, 's13') + hit(a, k, 's14') + hit(a, k, 's15')
+           + hit(a, k, 's16') + hit(a, k, 's17') + hit(a, k, 's18') + hit(a, k, 's19') + hit(a, k, 's20')
+           + hit(a, k, 's21') + hit(a, k, 's22') + hit(a, k, 's23') + hit(a, k, 's24') + hit(a, k, 's25');
     }
+    function validResult(resultId, d) {
+      let attempt = get(/databases/$(database)/documents/exam_attempts/$(resultId)).data;
+      let exam = examDoc(attempt.examId);
+      let key = get(/databases/$(database)/documents/exam_keys/$(attempt.examId)).data.answers;
+      let correct = hits(attempt.answers, key);
+      let answered = attempt.answers.size();
+      let raw = correct * exam.marksPerQuestion - (answered - correct) * exam.negativeMark;
+      return attempt.userId == uid()
+        && attempt.status == 'submitted'
+        && d.keys().hasOnly(['userId', 'examId', 'type', 'title', 'classLevel', 'subjectId', 'total', 'correct',
+                             'incorrect', 'unanswered', 'obtained', 'totalMarks', 'durationSec', 'submittedAt'])
+        && d.userId == uid()
+        && d.examId == attempt.examId
+        && d.submittedAt == attempt.submittedAt
+        && d.type == exam.type
+        && d.title == exam.title
+        && d.classLevel == exam.classLevel
+        && d.subjectId == exam.subjectId
+        && d.total == exam.slots.size()
+        && d.correct == correct
+        && d.incorrect == answered - correct
+        && d.unanswered == d.total - answered
+        && d.obtained == (raw < 0 ? 0 : raw)
+        && d.totalMarks == d.total * exam.marksPerQuestion
+        && intIn(d.durationSec, 0, exam.durationSec + 120);
+    }
+    match /exam_results/{resultId} {
+      allow get: if isMine(resultId) || isEditor();
+      allow list: if isEditor() || (signedIn() && resource.data.userId == uid());
+      allow create: if isMine(resultId) && validResult(resultId, request.resource.data);
+      allow update, delete: if false;
+    }
+
     match /student_progress/{userId} {
       allow read: if isOwner(userId) || isEditor();
       allow write: if false;
@@ -208,9 +290,47 @@ service cloud.firestore {
       allow read: if ownsDoc() || isEditor();
       allow write: if false;
     }
+
+    // ---------- leaderboards ----------
+    // Boards: c<class>_all, c<class>_d<day>, c<class>_w<week>, c<class>_m<yyyymm>, x_<examId>.
+    // Day = days since 1970-01-01 in Bangladesh time (UTC+6); weeks start on Saturday.
+    function boardsFor(r) {
+      let t = r.submittedAt + duration.value(6, 'h');
+      let day = int(t.toMillis() / 86400000);
+      let p = 'c' + string(r.classLevel) + '_';
+      return [p + 'all', p + 'd' + string(day), p + 'w' + string(int((day + 5) / 7)),
+              p + 'm' + string(t.year() * 100 + t.month()), 'x_' + r.examId];
+    }
+    // Points change only together with a result that is created (and verified) in the same batch.
+    function validPoints(boardId, d) {
+      let r = getAfter(/databases/$(database)/documents/exam_results/$(d.lastResultId)).data;
+      let me = myProfile();
+      return d.keys().hasOnly(['displayName', 'points', 'possible', 'exams', 'lastResultId', 'updatedAt'])
+        && !exists(/databases/$(database)/documents/exam_results/$(d.lastResultId))
+        && r.userId == uid()
+        && boardId in boardsFor(r)
+        && me.leaderboardOptIn == true
+        && d.displayName == me.displayName
+        && d.updatedAt == request.time
+        && d.points == (resource == null ? 0 : resource.data.points) + r.obtained
+        && d.possible == (resource == null ? 0 : resource.data.possible) + r.totalMarks
+        && d.exams == (resource == null ? 0 : resource.data.exams) + 1;
+    }
+    function validRename(d) {
+      return d.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+        && d.displayName == myProfile().displayName
+        && d.updatedAt == request.time;
+    }
     match /leaderboards/{boardId} {
       allow read: if signedIn();
       allow write: if false;
+      match /entries/{userId} {
+        allow read: if signedIn();
+        allow create: if isOwner(userId) && validPoints(boardId, request.resource.data);
+        allow update: if isOwner(userId)
+                      && (validPoints(boardId, request.resource.data) || validRename(request.resource.data));
+        allow delete: if isOwner(userId); // opting out or deleting the account
+      }
     }
     match /ai_usage/{usageId} {
       allow read: if ownsDoc() || isAdmin();

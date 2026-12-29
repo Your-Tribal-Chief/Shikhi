@@ -1,0 +1,37 @@
+name: Exams
+
+# Tests the computed question bank and keeps exam papers available for the next 120 days.
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/bank/**', 'scripts/exams/**', '.github/workflows/exams.yml']
+  pull_request:
+    paths: ['scripts/bank/**', 'scripts/exams/**']
+  schedule:
+    - cron: '17 21 * * 5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: exams
+  cancel-in-progress: false
+
+jobs:
+  exams:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/bank/bank.test.mjs scripts/exams/papers.test.mjs
+      - name: Create upcoming papers
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          npm install --no-save --no-audit --no-fund firebase-admin@13
+          node scripts/exams/seed-exams.mjs 120

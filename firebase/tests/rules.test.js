@@ -8,6 +8,10 @@ import {
 } from '@firebase/rules-unit-testing';
 import {
   addDoc,
+  getDocs,
+  query,
+  where,
+  writeBatch,
   collection,
   deleteDoc,
   doc,
@@ -128,9 +132,10 @@ describe('users', () => {
     await assertSucceeds(getDoc(doc(admin(), 'users', OTHER)));
   });
 
-  it('cannot delete own profile directly', async () => {
+  it('owner can delete own profile (account deletion); others cannot', async () => {
     await seed(`users/${STUDENT}`, { ...profile(), createdAt: Timestamp.now(), updatedAt: Timestamp.now() });
-    await assertFails(deleteDoc(doc(student(), 'users', STUDENT)));
+    await assertFails(deleteDoc(doc(other(), 'users', STUDENT)));
+    await assertSucceeds(deleteDoc(doc(student(), 'users', STUDENT)));
   });
 
   it('unauthenticated users cannot read profiles', async () => {
@@ -258,23 +263,23 @@ describe('written questions', () => {
 
 describe('worker-owned results (score tampering)', () => {
   beforeEach(async () => {
-    await seed('exam_results/att1', { userId: STUDENT, obtained: 12, total: 20 });
-    await seed('exam_attempts/att1', { userId: STUDENT, status: 'graded' });
+    await seed(`exam_results/${STUDENT}_e0`, { userId: STUDENT, obtained: 12, total: 20 });
+    await seed(`exam_attempts/${STUDENT}_e0`, { userId: STUDENT, examId: 'e0', status: 'submitted' });
     await seed(`student_progress/${STUDENT}`, { totalCorrect: 12 });
   });
 
   it('owner can read own result; others cannot', async () => {
-    await assertSucceeds(getDoc(doc(student(), 'exam_results', 'att1')));
-    await assertFails(getDoc(doc(other(), 'exam_results', 'att1')));
+    await assertSucceeds(getDoc(doc(student(), 'exam_results', `${STUDENT}_e0`)));
+    await assertFails(getDoc(doc(other(), 'exam_results', `${STUDENT}_e0`)));
   });
 
   it('owner cannot change own marks', async () => {
-    await assertFails(updateDoc(doc(student(), 'exam_results', 'att1'), { obtained: 20 }));
-    await assertFails(setDoc(doc(student(), 'exam_results', 'att2'), { userId: STUDENT, obtained: 20 }));
+    await assertFails(updateDoc(doc(student(), 'exam_results', `${STUDENT}_e0`), { obtained: 20 }));
+    await assertFails(setDoc(doc(student(), 'exam_results', `${STUDENT}_e9`), { userId: STUDENT, obtained: 20 }));
   });
 
   it('owner cannot reopen an attempt', async () => {
-    await assertFails(updateDoc(doc(student(), 'exam_attempts', 'att1'), { status: 'in_progress' }));
+    await assertFails(updateDoc(doc(student(), 'exam_attempts', `${STUDENT}_e0`), { status: 'in_progress' }));
   });
 
   it('owner cannot edit own progress', async () => {
@@ -282,7 +287,7 @@ describe('worker-owned results (score tampering)', () => {
   });
 
   it('even editors cannot write results directly', async () => {
-    await assertFails(updateDoc(doc(editor(), 'exam_results', 'att1'), { obtained: 20 }));
+    await assertFails(updateDoc(doc(editor(), 'exam_results', `${STUDENT}_e0`), { obtained: 20 }));
   });
 });
 
@@ -334,5 +339,176 @@ describe('default deny', () => {
   it('unknown collections are denied', async () => {
     await assertFails(setDoc(doc(admin(), 'random_stuff', 'x'), { a: 1 }));
     await assertFails(getDoc(doc(student(), 'random_stuff', 'x')));
+  });
+});
+
+describe('exams graded by the rules', () => {
+  const EXAM = 'd20000_c10';
+  const RID = `${STUDENT}_${EXAM}`;
+  const slots = Array.from({ length: 25 }, (_, i) => `s${String(i + 1).padStart(2, '0')}`);
+  const answers = Object.fromEntries(slots.map((s) => [s, 'b']));
+  const exam = (o = {}) => ({
+    type: 'daily', title: { bn: 'আজকের চ্যালেঞ্জ' }, classLevel: 10, subjectId: 'ssc_math', status: 'published',
+    slots, questions: [], durationSec: 600, marksPerQuestion: 1, negativeMark: 0,
+    opensAt: Timestamp.fromMillis(Date.now() - 3600e3), closesAt: Timestamp.fromMillis(Date.now() + 3600e3), ...o,
+  });
+  const start = () => ({ userId: STUDENT, examId: EXAM, status: 'in_progress', startedAt: serverTimestamp() });
+  const started = (agoSec = 60) => seed(`exam_attempts/${RID}`, {
+    userId: STUDENT, examId: EXAM, status: 'in_progress', startedAt: Timestamp.fromMillis(Date.now() - agoSec * 1000),
+  });
+  const SUBMITTED = Timestamp.fromMillis(Date.now() - 5000);
+  // 20 right, 3 wrong, 2 left blank
+  const given = Object.fromEntries(slots.slice(0, 23).map((s, i) => [s, i < 20 ? 'b' : 'a']));
+  const submitted = () => seed(`exam_attempts/${RID}`, {
+    userId: STUDENT, examId: EXAM, status: 'submitted', startedAt: Timestamp.fromMillis(Date.now() - 200e3), submittedAt: SUBMITTED, answers: given,
+  });
+  const result = (o = {}) => ({
+    userId: STUDENT, examId: EXAM, type: 'daily', title: { bn: 'আজকের চ্যালেঞ্জ' }, classLevel: 10, subjectId: 'ssc_math',
+    total: 25, correct: 20, incorrect: 3, unanswered: 2, obtained: 20, totalMarks: 25, durationSec: 195, submittedAt: SUBMITTED, ...o,
+  });
+  const boards = () => {
+    const t = new Date(SUBMITTED.toMillis() + 6 * 3600e3);
+    const day = Math.floor(t.getTime() / 86400e3);
+    return ['c10_all', `c10_d${day}`, `c10_w${Math.floor((day + 5) / 7)}`, `c10_m${t.getUTCFullYear() * 100 + t.getUTCMonth() + 1}`, `x_${EXAM}`];
+  };
+  const entry = (o = {}) => ({ displayName: 'Rahim', points: 20, possible: 25, exams: 1, lastResultId: RID, updatedAt: serverTimestamp(), ...o });
+  const setResult = (r) => setDoc(doc(student(), 'exam_results', RID), r);
+
+  beforeEach(async () => {
+    await seed(`exams/${EXAM}`, exam());
+    await seed(`exam_keys/${EXAM}`, { answers });
+    await seed(`users/${STUDENT}`, { ...profile(), createdAt: Timestamp.now(), updatedAt: Timestamp.now() });
+  });
+
+  it('paper is readable once open, hidden before', async () => {
+    await assertSucceeds(getDoc(doc(student(), 'exams', EXAM)));
+    await seed('exams/future', exam({ opensAt: Timestamp.fromMillis(Date.now() + 3600e3) }));
+    await assertFails(getDoc(doc(student(), 'exams', 'future')));
+    await assertFails(getDocs(collection(student(), 'exams')));
+  });
+
+  it('a student can check that no attempt or result exists yet', async () => {
+    await assertSucceeds(getDoc(doc(student(), 'exam_attempts', RID)));
+    await assertSucceeds(getDoc(doc(student(), 'exam_results', RID)));
+    await assertFails(getDoc(doc(other(), 'exam_attempts', RID)));
+  });
+
+  it('start: own class, open exam, server time, one attempt only', async () => {
+    const at = doc(student(), 'exam_attempts', RID);
+    await assertFails(setDoc(at, { ...start(), startedAt: Timestamp.fromMillis(Date.now() + 9e6) }));
+    await assertFails(setDoc(doc(student(), 'exam_attempts', `${STUDENT}_other`), start()));
+    await assertSucceeds(setDoc(at, start()));
+    await assertFails(setDoc(at, start()));
+    await assertFails(deleteDoc(at));
+  });
+
+  it('start is refused for another class and for a closed exam', async () => {
+    await seed(`exams/${EXAM}`, exam({ classLevel: 9 }));
+    await assertFails(setDoc(doc(student(), 'exam_attempts', RID), start()));
+    await seed(`exams/${EXAM}`, exam({ closesAt: Timestamp.fromMillis(Date.now() - 1000) }));
+    await assertFails(setDoc(doc(student(), 'exam_attempts', RID), start()));
+  });
+
+  it('answer key stays hidden until the answers are locked', async () => {
+    await assertFails(getDoc(doc(student(), 'exam_keys', EXAM)));
+    await started();
+    await assertFails(getDoc(doc(student(), 'exam_keys', EXAM)));
+    await assertSucceeds(updateDoc(doc(student(), 'exam_attempts', RID), { status: 'submitted', answers: given, submittedAt: serverTimestamp() }));
+    await assertSucceeds(getDoc(doc(student(), 'exam_keys', EXAM)));
+    await assertFails(getDoc(doc(other(), 'exam_keys', EXAM)));
+  });
+
+  it('answers cannot be changed after submitting, sent late, or contain unknown slots', async () => {
+    const at = doc(student(), 'exam_attempts', RID);
+    const send = (a) => updateDoc(at, { status: 'submitted', answers: a, submittedAt: serverTimestamp() });
+    await started();
+    await assertFails(send({ s99: 'a' }));
+    await assertFails(updateDoc(at, { startedAt: serverTimestamp() }));
+    await started(800);
+    await assertFails(send(given));
+    await submitted();
+    await assertFails(send(answers));
+  });
+
+  it('only the true score is accepted', async () => {
+    await submitted();
+    await assertFails(setResult(result({ correct: 25, incorrect: 0, unanswered: 0, obtained: 25 })));
+    await assertFails(setResult(result({ obtained: 21 })));
+    await assertFails(setResult(result({ correct: 21, incorrect: 2, obtained: 21 })));
+    await assertFails(setResult(result({ totalMarks: 20 })));
+    await assertSucceeds(setResult(result()));
+    await assertFails(setResult(result()));
+    await assertFails(updateDoc(doc(student(), 'exam_results', RID), { obtained: 25 }));
+    await assertFails(deleteDoc(doc(student(), 'exam_results', RID)));
+  });
+
+  it('no result before submitting', async () => {
+    await started();
+    await assertFails(setResult(result({ correct: 0, incorrect: 0, unanswered: 25, obtained: 0 })));
+  });
+
+  it('negative marking is applied and never goes below zero', async () => {
+    await seed(`exams/${EXAM}`, exam({ negativeMark: 0.25 }));
+    await submitted();
+    await assertFails(setResult(result()));
+    await assertSucceeds(setResult(result({ obtained: 19.25 })));
+  });
+
+  it('own results can be listed, other students\' cannot', async () => {
+    await seed(`exam_results/${RID}`, result());
+    await assertSucceeds(getDocs(query(collection(student(), 'exam_results'), where('userId', '==', STUDENT))));
+    await assertFails(getDocs(query(collection(other(), 'exam_results'), where('userId', '==', STUDENT))));
+  });
+
+  it('leaderboard points are accepted with the verified result, on all five boards', async () => {
+    await submitted();
+    const db = student();
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'exam_results', RID), result());
+    for (const id of boards()) batch.set(doc(db, `leaderboards/${id}/entries/${STUDENT}`), entry());
+    await assertSucceeds(batch.commit());
+    await assertSucceeds(getDocs(collection(other(), 'leaderboards/c10_all/entries')));
+    // The same result cannot be counted twice.
+    await assertFails(setDoc(doc(db, `leaderboards/c10_all/entries/${STUDENT}`), entry({ points: 40, possible: 50, exams: 2 })));
+  });
+
+  it('leaderboard cheating is refused', async () => {
+    await submitted();
+    const tryBatch = async (board, e, uid = STUDENT) => {
+      const db = student();
+      const batch = writeBatch(db);
+      batch.set(doc(db, 'exam_results', RID), result());
+      batch.set(doc(db, `leaderboards/${board}/entries/${uid}`), e);
+      await assertFails(batch.commit());
+    };
+    await tryBatch('c10_all', entry({ points: 25 }));
+    await tryBatch('c10_all', entry({ displayName: 'Someone Else' }));
+    await tryBatch('c9_all', entry());
+    await tryBatch('c10_d1', entry());
+    await tryBatch('c10_all', entry(), OTHER);
+    await assertFails(setDoc(doc(student(), `leaderboards/c10_all/entries/${STUDENT}`), entry()));
+  });
+
+  it('opted-out students cannot be put on a board, and anyone can remove their own entry', async () => {
+    await submitted();
+    await seed(`users/${STUDENT}`, { ...profile({ leaderboardOptIn: false }), createdAt: Timestamp.now(), updatedAt: Timestamp.now() });
+    const db = student();
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'exam_results', RID), result());
+    batch.set(doc(db, `leaderboards/c10_all/entries/${STUDENT}`), entry());
+    await assertFails(batch.commit());
+    await seed(`leaderboards/c10_all/entries/${STUDENT}`, { displayName: 'Rahim', points: 5, possible: 5, exams: 1 });
+    await assertFails(deleteDoc(doc(other(), `leaderboards/c10_all/entries/${STUDENT}`)));
+    await assertSucceeds(deleteDoc(doc(db, `leaderboards/c10_all/entries/${STUDENT}`)));
+  });
+
+  it('points add up on the next exam', async () => {
+    await submitted();
+    await seed(`leaderboards/c10_all/entries/${STUDENT}`, { displayName: 'Rahim', points: 7, possible: 10, exams: 1, lastResultId: 'old', updatedAt: Timestamp.now() });
+    const db = student();
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'exam_results', RID), result());
+    batch.set(doc(db, `leaderboards/c10_all/entries/${STUDENT}`), entry({ points: 27, possible: 35, exams: 2 }));
+    await assertSucceeds(batch.commit());
   });
 });
