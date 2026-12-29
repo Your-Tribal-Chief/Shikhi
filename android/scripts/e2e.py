@@ -83,6 +83,12 @@ def fill(index, value):
     time.sleep(0.6)
 
 
+def fill_label(label, value):
+    tap(label, exact=True, scroll=True)
+    adb("shell", "input", "text", value)
+    time.sleep(0.6)
+
+
 def shot(name):
     time.sleep(0.8)
     with open(f"{SHOTS}/{name}.png", "wb") as f:
@@ -120,18 +126,17 @@ step("login screen in Bangla")
 
 tap("অ্যাকাউন্ট খোলো", exact=True)
 find("নতুন অ্যাকাউন্ট খোলো")
-fill(0, EMAIL); fill(1, PASSWORD); fill(2, PASSWORD)
-tap("অ্যাকাউন্ট তৈরি করো", scroll=True)
-find("তোমার প্রোফাইল সাজাও", wait=60)
-step("registration")
-
-fill(0, "Test%sStudent"); fill(1, "Tester")
+fill_label("পূর্ণ নাম", "Test%sStudent")
+fill_label("ডাকনাম (লিডারবোর্ডে দেখাবে)", "Tester")
 tap("৮", exact=True, scroll=True)
-shot("02-profile-setup")
-tap("এগিয়ে যাও", exact=True, scroll=True)
+shot("02-register")
+fill_label("ইমেইল", EMAIL)
+fill_label("পাসওয়ার্ড", PASSWORD)
+fill_label("পাসওয়ার্ড আবার লেখো", PASSWORD)
+tap("অ্যাকাউন্ট তৈরি করো", exact=True, scroll=True)
 find("স্বাগতম", wait=60)
 shot("03-home")
-step("profile saved, home screen")
+step("registration and profile saved, home screen")
 
 tap("পড়া", exact=True)
 find("অনুশীলন প্রশ্ন", wait=40)

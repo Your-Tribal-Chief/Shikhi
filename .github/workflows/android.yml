@@ -163,7 +163,7 @@ jobs:
           path: apk
       - name: Sign a copy with a throwaway key for the emulator
         run: |
-          echo "E2E_PASSWORD=$(openssl rand -hex 12)" >> "$GITHUB_ENV"
+          PW=$(openssl rand -hex 12); echo "::add-mask::$PW"; echo "E2E_PASSWORD=$PW" >> "$GITHUB_ENV"
           BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
           keytool -genkeypair -keystore "$RUNNER_TEMP/t.p12" -storepass throwaway -alias t -keyalg RSA -validity 2 -dname CN=e2e 2>/dev/null
           "${BT}zipalign" -f -p 4 apk/*.apk e2e.apk
